@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="우리집 대시보드">
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="#1e3a5f"/>
+  <circle cx="96" cy="20" r="26" fill="#2c5282" opacity=".65"/>
+  <path d="M36 66h48v26a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4z" fill="#fffdf6"/>
+  <path d="M30 66L60 42l30 24z" fill="#ffd93d"/>
+  <rect x="54" y="76" width="12" height="20" rx="3" fill="#5bc0f8"/>
+  <path d="M92 20l3.2 7.6 7.6 3.2-7.6 3.2L92 41.6l-3.2-7.6-7.6-3.2 7.6-3.2z" fill="#ffd93d"/>
+  <path d="M26 20l1.8 4.3 4.3 1.8-4.3 1.8L26 32.2l-1.8-4.3-4.3-1.8 4.3-1.8z" fill="#ffe3a3"/>
+</svg>
