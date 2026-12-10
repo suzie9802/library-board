@@ -1299,57 +1299,88 @@ main{gap:16px}
 /* ================= ⭐ 별 저금통 ================= */
 :root{ --navh: 96px; }
 .starbar{
-  position:sticky; top:var(--navh); z-index:19; display:flex; align-items:center; gap:9px;
-  margin:2px 0 10px; padding:8px 11px 9px; border-radius:20px;
-  background:linear-gradient(135deg,#fff7d8,#fffdf6 68%); border:2px solid #ffe08a;
-  box-shadow:0 8px 20px -14px rgba(170,125,0,.65), 0 2px 0 rgba(255,255,255,.6) inset;
+  position:sticky; top:var(--navh); z-index:19; display:flex; align-items:center; gap:10px;
+  margin:2px 0 10px; padding:8px 12px 8px; border-radius:22px;
+  background:linear-gradient(135deg,#fff5c4 0%,#fff9e6 52%,#fffdf6 100%);
+  border:2.5px solid #ffcf4d;
+  box-shadow:0 10px 24px -14px rgba(170,125,0,.7), 0 2px 0 rgba(255,255,255,.75) inset;
 }
 @media (prefers-color-scheme: dark){
-  .starbar{background:linear-gradient(135deg,#2e2817,#221e17 68%); border-color:#4a3f1c; box-shadow:0 8px 20px -14px rgba(0,0,0,.9)}
+  .starbar{background:linear-gradient(135deg,#3a3115,#2a2418 62%,#221e17 100%); border-color:#8a6a12; box-shadow:0 10px 24px -14px rgba(0,0,0,.9)}
 }
 .sbjar{
-  flex:0 0 auto; display:flex; align-items:center; gap:6px; border:0; background:transparent;
-  font:inherit; color:inherit; cursor:pointer; padding:3px 5px 3px 3px; border-radius:16px; min-height:44px;
+  flex:0 0 auto; display:grid; grid-template-columns:auto auto; align-items:center; gap:0 5px;
+  border:0; background:transparent; font:inherit; color:inherit; cursor:pointer;
+  padding:3px 8px 3px 3px; border-radius:18px; min-height:50px;
 }
-.sbjar .sbj-emo{font-size:27px; line-height:1; filter:drop-shadow(0 2px 3px rgba(190,140,0,.4))}
+.sbjar:active{transform:scale(.97)}
+.sbjar .sbj-emo{grid-row:1 / span 2; width:46px; height:46px; line-height:0; filter:drop-shadow(0 3px 5px rgba(190,140,0,.45)); animation:starTwinkle 3.2s ease-in-out infinite}
+@keyframes starTwinkle{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.12) rotate(5deg)}}
 .sbjar .sbj-n{display:flex; align-items:baseline; gap:2px; font-family:Jua,Pretendard,sans-serif}
-.sbjar .sbj-n b{font-size:27px; line-height:1; color:#8a5b00; font-weight:400; font-variant-numeric:tabular-nums}
-.sbjar .sbj-n small{font-size:13px; font-weight:800; color:var(--sun-ink)}
-@media (prefers-color-scheme: dark){ .sbjar .sbj-n b{color:#ffe07a} }
+.sbjar .sbj-n b{font-size:40px; line-height:1; color:#8a5b00; font-weight:400; font-variant-numeric:tabular-nums; letter-spacing:-.5px; text-shadow:0 2px 0 #fff6c9, 0 0 12px rgba(255,200,0,.35)}
+.sbjar .sbj-n small{font-size:14px; font-weight:800; color:var(--sun-ink)}
+.sbjar .sbj-lbl{grid-column:2; font-size:10.5px; font-weight:900; color:var(--sun-ink); letter-spacing:-.2px; margin-top:-2px}
+@media (prefers-color-scheme: dark){ .sbjar .sbj-n b{color:#ffe07a; text-shadow:0 0 12px rgba(255,200,0,.35)} }
 .sbjar.bump .sbj-emo{animation:jarbump .6s cubic-bezier(.3,1.5,.5,1)}
 .sbjar.bump .sbj-n b{animation:jarnum .6s cubic-bezier(.3,1.5,.5,1)}
 @keyframes jarbump{0%{transform:scale(1) rotate(0)}28%{transform:scale(1.5) rotate(-12deg)}52%{transform:scale(.9) rotate(7deg)}76%{transform:scale(1.1) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes jarnum{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
 .sbmid{flex:1 1 auto; min-width:0}
-@media (min-width:700px){
-  .starbar{padding:10px 16px 11px; gap:14px}
-  .sbjar .sbj-emo{font-size:32px}
-  .sbjar .sbj-n b{font-size:34px}
-  .sbnext{font-size:14px}
-  .smtrack{height:14px}
-  .smnow{font-size:19px}
-  .smchip{font-size:11.5px; padding:3px 8px}
-}
-.sbline{display:flex; align-items:center; gap:6px; justify-content:space-between; margin-bottom:5px}
-.sbnext{font-size:12.5px; font-weight:800; color:var(--sun-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
-.sbnext b{color:var(--berry-ink)}
+.sbline{display:flex; align-items:center; gap:6px; justify-content:space-between; margin-bottom:1px}
+.sbnext{font-size:13px; font-weight:900; color:var(--sun-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.sbnext b{color:var(--berry-ink); font-size:15px}
 .sbround{flex:0 0 auto; font-size:10.5px; font-weight:900; color:var(--ink-soft); background:rgba(120,95,50,.1); border-radius:999px; padding:2px 7px; letter-spacing:-.2px}
-.smtrack{position:relative; height:12px; border-radius:999px; background:rgba(255,232,160,.75); box-shadow:inset 0 2px 4px rgba(120,95,50,.18); margin-bottom:7px}
-@media (prefers-color-scheme: dark){ .smtrack{background:#3a331d} }
-.smfill{height:100%; border-radius:999px; background:linear-gradient(90deg,#ffd93d,#ffb03a 70%,#ff9f45); transition:width .5s cubic-bezier(.3,1.5,.5,1); box-shadow:0 0 0 1px rgba(255,255,255,.45) inset}
-.smtick{position:absolute; top:-3px; bottom:-3px; width:2px; border-radius:2px; background:rgba(150,120,40,.35); transform:translateX(-50%)}
-.smtick.done{background:var(--leaf-deep)}
-.smnow{position:absolute; top:50%; transform:translate(-50%,-50%); font-size:16px; line-height:1; transition:left .5s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 2px 3px rgba(180,130,0,.4))}
+.smtrack{position:relative; height:24px; border-radius:999px; background:#fff3c9; border:1.5px solid #eec247; box-shadow:inset 0 2px 5px rgba(150,110,0,.18); margin:18px 0 6px}
+@media (prefers-color-scheme: dark){ .smtrack{background:#3a331d; border-color:#8a6a12} }
+.smfill{
+  position:relative; overflow:hidden; height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#ffe071,#ffc21f 65%,#ff9f1c);
+  transition:width .5s cubic-bezier(.3,1.5,.5,1);
+  box-shadow:0 0 0 2px rgba(255,255,255,.5) inset, 0 2px 6px rgba(230,160,0,.3);
+}
+.smfill::after{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 8px, rgba(255,255,255,.42) 8px 13px, rgba(255,255,255,0) 13px 22px);
+  animation:smShine 2.6s linear infinite;
+}
+@keyframes smShine{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+.smgift{
+  position:absolute; bottom:calc(100% + 1px); transform:translateX(-50%); z-index:2;
+  display:inline-flex; align-items:center; gap:2px; white-space:nowrap;
+  padding:1px 7px 2px; border-radius:999px; background:#fff; border:2px solid #eec247;
+  color:#8a5b00; font-family:Jua,Pretendard,sans-serif; font-size:12.5px; font-weight:400; line-height:1.2;
+  box-shadow:0 2px 6px rgba(150,110,0,.22);
+}
+.smgift i{font-style:normal; font-size:13px; line-height:1}
+.smgift.done{background:#ffe066; border-color:#e8a916; box-shadow:0 0 0 3px rgba(255,214,61,.32), 0 2px 6px rgba(150,110,0,.25)}
+.smgift.end{left:auto !important; right:-4px; transform:none}
+@media (prefers-color-scheme: dark){ .smgift{background:#2b2519; color:#ffe07a; border-color:#8a6a12} }
+.smnow{position:absolute; top:50%; z-index:3; width:26px; height:26px; line-height:0; transform:translate(-50%,-50%); transition:left .5s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 2px 4px rgba(180,130,0,.5))}
+.smnow svg{width:100%; height:100%; display:block}
 .smlegend{display:flex; gap:5px; flex-wrap:wrap}
-.smchip{font-size:10.5px; font-weight:900; color:var(--ink-mute); background:rgba(120,95,50,.08); border-radius:999px; padding:2px 6px; white-space:nowrap; letter-spacing:-.2px}
-.smchip.done{background:var(--sun); color:#6a4a00; box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
-@media (prefers-color-scheme: dark){ .smchip{background:rgba(255,255,255,.07)} .smchip.done{background:#ffd93d; color:#3a2c00} }
+.smchip{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:900; color:#7a5a00; background:rgba(255,214,61,.2); border:1.5px solid rgba(220,170,0,.35); border-radius:999px; padding:1px 8px; white-space:nowrap; letter-spacing:-.2px}
+.smchip.done{background:#ffe066; border-color:#e8a916; color:#5a3f00}
+@media (prefers-color-scheme: dark){ .smchip{background:rgba(255,214,61,.12); color:#ffe07a; border-color:rgba(255,214,61,.3)} .smchip.done{background:#ffd93d; border-color:#ffd93d; color:#3a2c00} }
+@media (min-width:700px){
+  .starbar{padding:11px 18px 12px; gap:16px}
+  .sbjar .sbj-emo{width:56px; height:56px}
+  .sbjar .sbj-n b{font-size:48px}
+  .sbnext{font-size:14.5px}
+  .smtrack{height:28px; margin-top:26px}
+  .smnow{width:32px; height:32px}
+  .smgift{font-size:14px; padding:2px 9px 3px}
+  .smgift i{font-size:15px}
+  .smchip{font-size:12.5px; padding:3px 10px}
+}
 
 /* 별이 날아가는 레이어 */
 .flylayer{position:fixed; inset:0; z-index:72; pointer-events:none; overflow:hidden}
-.flystar{position:absolute; left:0; top:0; will-change:transform,opacity; line-height:1; filter:drop-shadow(0 3px 5px rgba(190,140,0,.3))}
-.flystar.main{filter:drop-shadow(0 0 11px rgba(255,214,61,.95))}
-.starflash{position:fixed; z-index:73; transform:translate(-50%,-50%); font-size:19px; font-weight:900; color:#8d97a8; pointer-events:none; animation:starflash .95s ease forwards; text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.flystar{position:absolute; left:0; top:0; will-change:transform,opacity; line-height:0; filter:drop-shadow(0 3px 6px rgba(190,140,0,.45))}
+.flystar svg{width:100%; height:100%; display:block}
+.flystar.main{filter:drop-shadow(0 0 16px rgba(255,214,61,1)) drop-shadow(0 3px 7px rgba(180,130,0,.5))}
+.jarburst{position:fixed; z-index:73; width:30px; height:30px; border-radius:50%; border:5px solid #ffd93d; transform:translate(-50%,-50%); pointer-events:none; animation:jarburst .62s ease-out forwards}
+@keyframes jarburst{from{opacity:.95; transform:translate(-50%,-50%) scale(.35)}to{opacity:0; transform:translate(-50%,-50%) scale(3.4)}}
+.starflash{position:fixed; z-index:73; transform:translate(-50%,-50%); font-size:22px; font-weight:900; color:#8d97a8; pointer-events:none; animation:starflash .95s ease forwards; text-shadow:0 1px 0 rgba(255,255,255,.8)}
 @keyframes starflash{0%{opacity:0; transform:translate(-50%,-40%) scale(.7)}18%{opacity:1; transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0; transform:translate(-50%,-160%) scale(1)}}
 
 /* 내 쿠폰함 · 별 카드 */
@@ -1396,6 +1427,36 @@ main{gap:16px}
   .astar{background:rgba(255,210,60,.12)}
   .astar.on{color:#3a2c00; background:#ffd93d}
 }
+
+/* 한자·사자성어 세트 표시 */
+.setchip{
+  display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:900;
+  color:var(--berry-ink); background:var(--berry-soft); border:1.5px solid rgba(255,143,163,.55);
+  border-radius:999px; padding:2px 9px; white-space:nowrap; letter-spacing:-.2px;
+}
+.setchip i{font-style:normal; font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){ .setchip{background:rgba(255,159,177,.12); border-color:rgba(255,159,177,.35)} }
+
+/* 완료했어요! 영역 */
+.donezone{margin-top:14px; border-top:2px dashed var(--line2); padding-top:11px}
+.donezone-head{display:flex; align-items:center; gap:7px; margin-bottom:9px}
+.donezone-head .dztxt{font-family:Jua,Pretendard,sans-serif; font-size:17px; color:var(--leaf-ink)}
+.donezone-head .dn{
+  display:inline-flex; align-items:center; justify-content:center; min-width:25px; height:25px; padding:0 8px;
+  border-radius:999px; background:var(--leaf); border:1.5px solid var(--leaf-deep); color:#fff;
+  font-size:13px; font-weight:900; font-variant-numeric:tabular-nums;
+}
+.donezone-head .dzstar{font-size:15px; line-height:1}
+.donezone .rows{opacity:.95}
+.donezone .row{padding:8px 10px; border-style:dashed; animation:rowIn .3s ease}
+.donezone .row .tick{width:44px; height:44px; min-width:44px; font-size:24px; border-radius:14px}
+.donezone .rowname{font-size:19px}
+@keyframes rowIn{from{opacity:0; transform:translateY(-7px)}to{opacity:1; transform:translateY(0)}}
+.allclear{
+  text-align:center; font-size:16.5px; font-weight:900; color:var(--leaf-ink);
+  background:var(--leaf-soft); border:2px dashed #bfe7c4; border-radius:16px; padding:11px 10px;
+}
+@media (prefers-color-scheme: dark){ .allclear{border-color:#2c4a33} }
 
 
 /* ================= 아이패드 가로 전체화면 최적화 ================= */
@@ -1455,8 +1516,12 @@ button.hc:active{transform:translateY(1px)}
 .hc-starn b{font-size:46px; line-height:1; font-weight:400; font-variant-numeric:tabular-nums}
 .hc-starn small{font-size:16px; font-weight:800}
 @media (prefers-color-scheme: dark){ .hc-starn{color:#ffe07a} }
-.hc-starnext{font-size:13px; font-weight:800; color:var(--sun-ink)}
-.hc-starnext b{color:var(--berry-ink)}
+.hc-starnext{font-size:13px; font-weight:800; color:var(--sun-ink)}.hc-starnext b{color:var(--berry-ink)}
+.hc-starmiles{display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 2px}
+.hc-starmiles span{font-size:12px; font-weight:900; color:#8a5b00; background:rgba(255,214,61,.22);
+  border:1.5px solid rgba(220,170,0,.4); border-radius:999px; padding:2px 9px; white-space:nowrap}
+.hc-starmiles span.got{background:#ffe066; border-color:#e8a916; color:#5a3f00}
+@media (prefers-color-scheme: dark){ .hc-starmiles span{color:#ffe07a; background:rgba(255,214,61,.12); border-color:rgba(255,214,61,.3)} }
 .hc-starfoot{font-size:13px; font-weight:800; color:var(--hink2)}
 .hc-hjrow{display:flex; align-items:center; gap:12px; margin-top:2px}
 .hc-hjchar{flex:0 0 auto; width:76px; height:76px; display:flex; align-items:center; justify-content:center; border-radius:18px;
@@ -1554,8 +1619,9 @@ button.hc:active{transform:translateY(1px)}
     <!-- ⭐ 별 저금통: 완료 버튼에서 날아온 별이 쏙 들어오는 곳 -->
     <div class="starbar" id="starBar" aria-label="별 저금통">
       <button class="sbjar" type="button" id="starJar" data-act="coupons" aria-label="별 저금통 열기">
-        <span class="sbj-emo" aria-hidden="true">⭐</span>
+        <span class="sbj-emo" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jarStarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".42" stop-color="#ffd93d"/><stop offset="1" stop-color="#f6a01a"/></linearGradient></defs><path d="M50 3.5 62.2 36.2 96.5 38.2 69.6 60 78.9 93.6 50 74.1 21.1 93.6 30.4 60 3.5 38.2 37.8 36.2Z" fill="url(#jarStarGrad)" stroke="#e39a00" stroke-width="3.4" stroke-linejoin="round"/></svg></span>
         <span class="sbj-n"><b id="starCount">0</b><small>개</small></span>
+        <span class="sbj-lbl">모은 별</span>
       </button>
       <div class="sbmid">
         <div class="sbline">
@@ -2022,16 +2088,18 @@ function areaStatus(){
   return {
     hanja: m.hanja,
     idiom: m.idiom,
+    pair: !!(m.hanja && m.idiom),
+    pairN: (m.hanja ? 1 : 0) + (m.idiom ? 1 : 0),
     routine: m.routine.length > 0 && m.routine.every(function(x){ return x.done; }),
     hw: m.hw.length > 0 && m.hw.every(function(x){ return x.done; }),
     wb: m.wb.length > 0 && m.wb.every(function(x){ return x.done; })
   };
 }
-/* 하루 별은 5개 영역(한자·사자성어·아침루틴·유치원숙제·워크북)을 하나씩 다 끝낼 때 1개씩 */
+/* 하루 별은 4개 영역(한자·사자성어 세트·아침루틴·오늘의숙제·워크북)을 다 끝낼 때 1개씩
+   — 한자와 사자성어는 둘 다 해야 세트 1개(별 1개)예요 */
 function starUnits(){
   var a = areaStatus(), n = 0;
-  if(a.hanja) n++;
-  if(a.idiom) n++;
+  if(a.pair) n++;
   if(a.routine) n++;
   if(a.hw) n++;
   if(a.wb) n++;
@@ -2083,15 +2151,15 @@ function dayModel(){
   });
   var hw = getHW().map(function(h){ return {it:h, done:isChk('h:'+h.id)}; });
   var wb = getWB(dow).map(function(w){ return {it:w, done:isChk('w:'+dow+':'+w.id)}; });
-  /* ✍️ 오늘의 한자, 📜 사자성어 따라 읽기도 각각 1개 항목·별 1개로 집계 */
+  /* ✍️ 오늘의 한자 + 📜 사자성어는 '한자·사자성어' 한 세트 — 둘 다 해야 별 1개 */
   var hanja = hanjaDoneToday();
   var idiom = lsGet(K.idiomRead(todayKey()), '0') === '1';
-  var total = routine.length + hw.length + wb.length + 1 + 1;
+  var total = routine.length + hw.length + wb.length + 1;
   var done = routine.filter(function(x){return x.done;}).length
            + hw.filter(function(x){return x.done;}).length
            + wb.filter(function(x){return x.done;}).length
-           + (hanja ? 1 : 0) + (idiom ? 1 : 0);
-  return {dow:dow, routine:routine, hw:hw, wb:wb, hanja:hanja, idiom:idiom, total:total, done:done};
+           + ((hanja && idiom) ? 1 : 0);
+  return {dow:dow, routine:routine, hw:hw, wb:wb, hanja:hanja, idiom:idiom, pairDone:(hanja && idiom), total:total, done:done};
 }
 function targetCount(total){
   var t = lsGet(K.target, 'all');
@@ -2471,8 +2539,53 @@ function areaStarBadge(done, left, has){
   if(left === 1) return '<span class="astar near" title="한 개만 더 하면 별 1개!">⭐ 1개 남았어요!</span>';
   return '<span class="astar" title="이 영역을 모두 끝내면 별 1개">모두 하면 ⭐+1</span>';
 }
+/* ✍️ 한자 + 📜 사자성어 = 한 세트: 둘 다 완료해야 별 1개 */
+function pairStarBadge(n, both){
+  if(both) return '<span class="astar on" title="한자·사자성어 세트 완수! 별 1개 받았어요">⭐ +1 받았어요</span>';
+  if(n >= 1) return '<span class="astar near" title="둘 중 하나만 더 하면 별 1개!">⭐ 1개 남았어요!</span>';
+  return '<span class="astar" title="한자와 사자성어를 둘 다 하면 별 1개">둘 다 하면 ⭐+1</span>';
+}
+function setChip(n){
+  return '<span class="setchip" title="오늘의 한자·사자성어는 한 세트예요">🧩 세트 <i>' + n + '/2</i></span>';
+}
+/* 체크한 항목은 아래 '완료했어요!' 영역으로, 남은 일만 위에 */
+function rowsWithDone(list, makeHtml, emptyMsg, allMsg){
+  var open = list.filter(function(x){ return !x.done; });
+  var done = list.filter(function(x){ return x.done; });
+  var h = '', i;
+  if(open.length){
+    h += '<div class="rows">';
+    for(i = 0; i < open.length; i++) h += makeHtml(open[i]);
+    h += '</div>';
+  } else if(!done.length){
+    h += '<div class="empty">' + emptyMsg + '</div>';
+  } else {
+    h += '<div class="allclear">' + (allMsg || '오늘 몫은 다 끝냈어요! 🎉') + '</div>';
+  }
+  if(done.length){
+    h += '<div class="donezone">'
+       + '<div class="donezone-head"><span class="dzstar">🌟</span><span class="dztxt">완료했어요!</span><span class="dn">' + done.length + '</span></div>'
+       + '<div class="rows">';
+    for(i = 0; i < done.length; i++) h += makeHtml(done[i]);
+    h += '</div></div>';
+  }
+  return h;
+}
 
 /* ---------------------------------------------------------------- ⭐ 별 화면·애니메이션 */
+/* 어떤 기기에서도 선명한 노란 별이 보이도록 SVG로 그린다 */
+var _starGradN = 0;
+function starSvg(){
+  var id = 'sg' + (++_starGradN);
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+    + '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0" stop-color="#fff6b0"/><stop offset=".42" stop-color="#ffd93d"/><stop offset="1" stop-color="#f6a01a"/>'
+    + '</linearGradient></defs>'
+    + '<path d="M50 3.5 62.2 36.2 96.5 38.2 69.6 60 78.9 93.6 50 74.1 21.1 93.6 30.4 60 3.5 38.2 37.8 36.2Z" fill="url(#' + id + ')" stroke="#e39a00" stroke-width="3.4" stroke-linejoin="round"/></svg>';
+}
+function sparkSvg(c){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2q8 40 48 48-40 8-48 48-8-40-48-48 40-8 48-48z" fill="' + (c || '#ffe066') + '"/></svg>';
+}
 function renderStarUI(showCount){
   var real = getStars();
   var s = (showCount == null) ? real : Math.max(0, Math.round(showCount));
@@ -2492,9 +2605,13 @@ function renderStarUI(showCount){
   if(track){
     var th = '<div class="smfill" style="width:' + prog + '%"></div>';
     for(var i = 0; i < STAR_MILESTONES.length; i++){
-      th += '<span class="smtick' + (prog >= STAR_MILESTONES[i].at ? ' done' : '') + '" style="left:' + STAR_MILESTONES[i].at + '%"></span>';
+      var ms = STAR_MILESTONES[i];
+      var ok = prog >= ms.at || hasStarCoupon(ms.kind, round);
+      var endCls = (ms.at >= STAR_GOAL) ? ' end' : '';
+      th += '<span class="smgift' + (ok ? ' done' : '') + endCls + '" style="left:' + ms.at + '%" title="' + esc(ms.label) + '">'
+          + '<i>' + ms.em + '</i>' + ms.at + '</span>';
     }
-    th += '<span class="smnow" style="left:' + Math.max(2, Math.min(98, prog)) + '%">⭐</span>';
+    th += '<span class="smnow" style="left:' + Math.max(4, Math.min(96, prog)) + '%">' + starSvg() + '</span>';
     track.innerHTML = th;
   }
   var legend = document.getElementById('smLegend');
@@ -2502,8 +2619,8 @@ function renderStarUI(showCount){
     var lh = '';
     for(var j = 0; j < STAR_MILESTONES.length; j++){
       var m = STAR_MILESTONES[j];
-      var done = hasStarCoupon(m.kind, round);
-      lh += '<span class="smchip' + (done ? ' done' : '') + '">' + m.em + ' ' + m.at + '·' + m.won + (done ? ' ✓' : '') + '</span>';
+      var got = hasStarCoupon(m.kind, round);
+      lh += '<span class="smchip' + (got ? ' done' : '') + '">' + m.em + ' ' + esc(m.won) + (got ? ' ✓' : '') + '</span>';
     }
     legend.innerHTML = lh;
   }
@@ -2569,23 +2686,32 @@ function jarSparkle(){
   var p = jarPoint();
   if(!p || reducedMotion()) return;
   var layer = starLayer();
-  for(var i = 0; i < 7; i++){
+  /* 저금통에 별이 도착하는 순간 반짝 터지는 금빛 고리 */
+  var ring = document.createElement('span');
+  ring.className = 'jarburst';
+  ring.style.left = p.x + 'px';
+  ring.style.top = p.y + 'px';
+  document.body.appendChild(ring);
+  setTimeout(function(){ if(ring.parentNode) ring.parentNode.removeChild(ring); }, 700);
+  for(var i = 0; i < 9; i++){
     (function(i){
       var el = document.createElement('span');
       el.className = 'flystar';
-      el.textContent = (i % 2) ? '✨' : '⭐';
-      el.style.fontSize = (10 + Math.random() * 9).toFixed(0) + 'px';
+      el.innerHTML = (i % 2) ? sparkSvg('#fff3a0') : starSvg();
+      var sz = 14 + Math.random() * 10;
+      el.style.width = sz.toFixed(0) + 'px';
+      el.style.height = sz.toFixed(0) + 'px';
       layer.appendChild(el);
-      var a = (i * 1.9) + Math.random() * 0.6, dist = 24 + Math.random() * 24;
+      var a = (i * 1.9) + Math.random() * 0.6, dist = 30 + Math.random() * 30;
       var frames = [];
       for(var k = 0; k <= 8; k++){
         var t = k / 8;
         frames.push({
-          transform:'translate(' + (p.x + Math.cos(a) * dist * t).toFixed(1) + 'px,' + (p.y + Math.sin(a) * dist * t + 16 * t * t).toFixed(1) + 'px) translate(-50%,-50%) scale(' + (1 - 0.55 * t).toFixed(3) + ')',
+          transform:'translate(' + (p.x + Math.cos(a) * dist * t).toFixed(1) + 'px,' + (p.y + Math.sin(a) * dist * t + 16 * t * t).toFixed(1) + 'px) translate(-50%,-50%) scale(' + (1.15 - 0.6 * t).toFixed(3) + ')',
           opacity:1 - t
         });
       }
-      var dur = 480 + Math.random() * 200;
+      var dur = 520 + Math.random() * 220;
       if(el.animate){
         var an = el.animate(frames, {duration:dur, easing:'ease-out'});
         an.onfinish = function(){ if(el.parentNode) el.parentNode.removeChild(el); };
@@ -2613,15 +2739,17 @@ function flyStars(pt, n){
   if(reducedMotion()) return false;
   var layer = starLayer();
   n = Math.max(1, n || 1);
-  var particles = 1 + Math.min(6, 2 + n);
-  var mainDur = 760;
+  var particles = 2 + Math.min(8, 3 + n);
+  var mainDur = 860;
   for(var i = 0; i < particles; i++){
     (function(i){
       var isMain = (i === 0);
       var el = document.createElement('span');
       el.className = 'flystar' + (isMain ? ' main' : '');
-      el.textContent = isMain ? '⭐' : ((i % 2) ? '✨' : '⭐');
-      el.style.fontSize = (isMain ? 31 : 12 + Math.random() * 8).toFixed(0) + 'px';
+      el.innerHTML = isMain ? starSvg() : ((i % 2) ? sparkSvg('#fff3a0') : starSvg());
+      var sz = isMain ? 46 : 16 + Math.random() * 10;
+      el.style.width = sz.toFixed(0) + 'px';
+      el.style.height = sz.toFixed(0) + 'px';
       layer.appendChild(el);
       var x0 = pt.x + (isMain ? 0 : Math.random() * 44 - 22);
       var y0 = pt.y + (isMain ? 0 : Math.random() * 34 - 17);
@@ -2751,7 +2879,7 @@ function renderMain(){
   if(pairCh && id && HANJA_WORD[id.hanja]) idSub = '4자 한자어 · 한자 ' + pairCh;
   html += '<section class="card berry full idiom-card">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">📜</span>오늘의 사자성어</h2>'
-       + doodle('spark') + '<span class="card-sub">' + esc(idSub) + '</span>' + areaStarBadge(read, 1, true) + '</div>';
+       + doodle('spark') + '<span class="card-sub">' + esc(idSub) + '</span>' + setChip(aSt.pairN) + pairStarBadge(aSt.pairN, aSt.pair) + '</div>';
   if(!id){
     html += '<div class="empty">등록된 사자성어가 없어요. 부모 관리에서 추가해 주세요.</div>';
   } else {
@@ -2775,7 +2903,7 @@ function renderMain(){
     html += '<div class="card-head"><h2 class="card-title"><span class="ico">✍️</span>오늘의 한자</h2>'
          + '<span class="hjt-tags"><span class="card-sub">9급 기초</span>'
          + '<span class="hjt-count">' + (hanjaIndex() + 1) + ' / ' + HANJA.length + '자</span></span>'
-         + areaStarBadge(aSt.hanja, 1, true) + '</div>';
+         + setChip(aSt.pairN) + pairStarBadge(aSt.pairN, aSt.pair) + '</div>';
     html += '<div class="hjt-grid">';
     html += '<div class="hjt-info"><div class="hjt-char">' + esc(hjd.hanja) + '</div>'
          + '<div class="hjt-read">' + esc(hjd.reading) + '</div>'
@@ -2804,15 +2932,13 @@ function renderMain(){
   if(!m.routine.length){
     html += '<div class="empty">아침 루틴 항목이 없어요.</div>';
   } else {
-    html += '<div class="rows">';
-    m.routine.forEach(function(x){
-      html += rowHtml({uid:'r:'+x.it.id, color:'sun', emoji:x.it.emoji, name:x.it.name, done:x.done, subs:x.it.subs, praise:true});
-    });
-    html += '</div>';
+    html += rowsWithDone(m.routine, function(x){
+      return rowHtml({uid:'r:'+x.it.id, color:'sun', emoji:x.it.emoji, name:x.it.name, done:x.done, subs:x.it.subs, praise:true});
+    }, '아침 루틴 항목이 없어요.', '오늘 아침 루틴 다 끝냈어요! 🎉');
   }
   html += '</section>';
 
-  /* 2) kindergarten homework */
+  /* 2) today's homework */
   html += '<section class="card sky r-hw">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">🎒</span>오늘의 숙제</h2>'
        + doodle('pencil') + '<span class="card-sub">' + m.hw.filter(function(x){return x.done;}).length + ' / ' + m.hw.length + '</span>'
@@ -2820,11 +2946,9 @@ function renderMain(){
   if(!m.hw.length){
     html += '<div class="empty">오늘은 숙제가 없어요 🎉</div>';
   } else {
-    html += '<div class="rows">';
-    m.hw.forEach(function(x){
-      html += rowHtml({uid:'h:'+x.it.id, color:'sky', emoji:'✏️', name:x.it.text, done:x.done, subs:[], praise:true});
-    });
-    html += '</div>';
+    html += rowsWithDone(m.hw, function(x){
+      return rowHtml({uid:'h:'+x.it.id, color:'sky', emoji:'✏️', name:x.it.text, done:x.done, subs:[], praise:true});
+    }, '오늘은 숙제가 없어요 🎉', '오늘 숙제 다 끝냈어요! 🎉');
   }
   html += '</section>';
 
@@ -2838,13 +2962,9 @@ function renderMain(){
   } else if(!m.wb.length){
     html += '<div class="empty">오늘은 워크북 쉬는 날!</div>';
   } else {
-    html += '<div class="rows">';
-    m.wb.forEach(function(x){
-      var pgBadge = null;
-      if(isMathBook(x.it.name)){ var pg = mathPageRange(); if(pg) pgBadge = pg.label; }
-      html += rowHtml({uid:'w:'+m.dow+':'+x.it.id, color:'leaf', emoji:x.it.emoji||'📘', name:x.it.name, done:x.done, subs:[], praise:true, badge:pgBadge});
-    });
-    html += '</div>';
+    html += rowsWithDone(m.wb, function(x){
+      return rowHtml({uid:'w:'+m.dow+':'+x.it.id, color:'leaf', emoji:x.it.emoji||'📘', name:x.it.name, done:x.done, subs:[], praise:true});
+    }, '오늘은 워크북 쉬는 날!', '오늘 워크북 다 끝냈어요! 🎉');
   }
   html += '</section>';
 
@@ -3006,7 +3126,7 @@ function parentHwHtml(){
      + '</div>';
   h += '<div class="pblock"><h3>✏️ 오늘 등록된 숙제 (' + hw.length + '개)</h3>';
   if(!hw.length){
-    h += '<p class="hint">오늘 등록된 숙제가 없어요. 아이 화면에는 “오늘은 유치원 숙제가 없어요 🎉”로 보여요.</p>';
+    h += '<p class="hint">오늘 등록된 숙제가 없어요. 아이 화면에는 “오늘은 숙제가 없어요 🎉”로 보여요.</p>';
   } else {
     hw.forEach(function(x){
       h += '<div class="mgrow"><div class="mgname">' + esc(x.text) + '</div>'
@@ -3107,7 +3227,7 @@ function parentSettingsHtml(){
   var st = getStars(), stProg = starProgOf(st), stRound = starRoundOf(st);
   var h = '';
   h += '<div class="pblock"><h3>⭐ 별 저금통</h3>'
-     + '<p class="hint">한자·사자성어·아침 루틴·유치원 숙제·오늘의 워크북, 이 5개 영역을 하나씩 <b>모두 끝낼 때</b> 별 1개가 쌓여요(하루 최고 5개). 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
+     + '<p class="hint">한자·사자성어 세트 · 아침 루틴 · 오늘의 숙제 · 오늘의 워크북, 이 4개 영역을 하나씩 <b>모두 끝낼 때</b> 별 1개가 쌓여요(하루 최고 4개). 한자와 사자성어는 둘 다 해야 세트 1개로 별 1개예요. 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
      + '<div class="staradmin"><b>' + st + '</b><small>개 · ' + stRound + '회차 (' + stProg + ' / ' + STAR_GOAL + ')</small></div>'
      + '<div class="btnrow"><button class="btn ghost" data-pact="starMinus">− 별 1개</button><button class="btn leaf" data-pact="starPlus">＋ 보너스 별 1개</button></div></div>';
 
@@ -3874,8 +3994,7 @@ function renderHomeBody(){
      + '<div class="hc-head"><span class="hci">✅</span><b>오늘의 할 일</b><span class="hc-tag">' + m.done + ' / ' + m.total + '</span></div>'
      + '<div class="hc-bar"><i style="width:' + pct + '%"></i></div>'
      + '<div class="hc-areas">'
-     + hAreaRow('✍️', '오늘의 한자', aSt.hanja, '')
-     + hAreaRow('📜', '오늘의 사자성어', aSt.idiom, '')
+     + hAreaRow('✍️', '한자·사자성어 세트', aSt.pair, (aSt.pairN || 0) + ' / 2')
      + hAreaRow('🌅', '아침 루틴', aSt.routine, rDone + ' / ' + rTotal)
      + hAreaRow('🎒', '오늘의 숙제', aSt.hw, hDone + ' / ' + m.hw.length)
      + hAreaRow('📚', '오늘의 워크북', aSt.wb, wDone + ' / ' + m.wb.length)
@@ -3887,6 +4006,10 @@ function renderHomeBody(){
      + '<div class="hc-head"><span class="hci">⭐</span><b>별 저금통</b><span class="hc-tag">' + round + '회차</span></div>'
      + '<div class="hc-starn"><b>' + stars + '</b><small>개</small></div>'
      + '<div class="hc-bar"><i style="width:' + prog + '%"></i></div>'
+     + '<div class="hc-starmiles">'
+     + '<span' + (prog >= 30 ? ' class="got"' : '') + '>🏪 30</span>'
+     + '<span' + (prog >= 50 ? ' class="got"' : '') + '>🛍 50</span>'
+     + '<span' + (prog >= 100 ? ' class="got"' : '') + '>💰 100</span></div>'
      + '<div class="hc-starnext">' + (nx ? (nx.m.em + ' ' + esc(nx.m.goal) + '까지 <b>' + nx.left + '개</b>') : '이번 바퀴 완주! 🎉') + '</div>'
      + '<div class="hc-starfoot">쓸 수 있는 쿠폰 <b>' + cpN + '장</b></div>'
      + '<button class="hc-btn" type="button" data-act="coupons">쿠폰함 열기 ›</button></div>';
@@ -3905,21 +4028,18 @@ function renderHomeBody(){
   }
   h += '<div class="hc-go">따라 쓰러 가기 ›</div></button>';
 
-  /* 5) 이번 주 계획 */
+  /* 5) 이번 주 계획 (쪽수 표시 없이 요일·완료만) */
   h += '<div class="hcard hc hc-week">'
-     + '<div class="hc-head"><span class="hci">🗓️</span><b>이번 주 계획</b><span class="hc-tag">수학리더 하루 5쪽</span></div>'
+     + '<div class="hc-head"><span class="hci">🗓️</span><b>이번 주 계획</b><span class="hc-tag">이번 주</span></div>'
      + '<div class="hc-weekgrid">';
   weekDates().forEach(function(d){
     var ds = dateKey(d), dw = d.getDay();
-    var pg = mathPageRange(d);
     var ok = lsGet(K.day(ds), '0') === '1';
     var isT = (ds === t);
-    var label = (dw === 0 || dw === 6) ? '쉬는 날' : (pg ? (pg.over ? '완북' : pg.label) : '-');
     h += '<div class="hc-day' + (isT ? ' now' : '') + (ok ? ' ok' : '') + '">'
        + '<div class="hdw">' + DOW_KR[dw] + '</div>'
        + '<div class="hdd">' + d.getDate() + '</div>'
-       + '<div class="hpg">' + esc(label) + '</div>'
-       + '<div class="hmk">' + (ok ? '⭐' : '') + '</div></div>';
+       + '<div class="hmk">' + (ok ? '⭐' : ((dw === 0 || dw === 6) ? '쉼' : '')) + '</div></div>';
   });
   h += '</div>'
      + '<div class="hc-weekfoot">'
@@ -4177,7 +4297,7 @@ function hCandRow(t, i){
 function openHModalNoticeResult(text){
   var found = parseNotice(text);
   if(!found.length) found = [''];
-  var body = '<p class="muted">찾은 항목을 고치거나 지운 뒤 등록하세요.<br>오늘의 유치원 숙제에 들어가요.</p><div id="candRows">';
+  var body = '<p class="muted">찾은 항목을 고치거나 지운 뒤 등록하세요.<br>오늘의 숙제에 들어가요.</p><div id="candRows">';
   found.forEach(function(t, i){ body += hCandRow(t, i); });
   body += '</div><div class="btnrow"><button class="btn ghost sm" type="button" data-addcand="1">＋ 칸 추가</button></div>';
   hCandSeq = found.length;
