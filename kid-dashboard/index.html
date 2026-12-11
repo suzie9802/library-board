@@ -1735,6 +1735,21 @@ button.hc:active{transform:translateY(1px)}
   .hcatcard .ccpv-txt b{color:#ffc9e2}
   .hcatcard .ccpv-txt small{color:#b9a3b3}
 }
+/* 아주 좁은 화면(≤360px)에서는 카드를 한 단계 조밀하게 */
+@media (max-width:360px){
+  .hcatcard{padding:12px 13px 10px; border-radius:22px}
+  .hcatcard .cc-head{font-size:15.5px; gap:5px}
+  .hcatcard .cc-head .cc-em{font-size:15px}
+  .hcatcard .cc-lv{font-size:10px; padding:3px 7px}
+  .hcatcard .cc-art, .hcatcard .cc-art svg{width:86px; height:86px}
+  .hcatcard .cc-desc{font-size:12.5px}
+  .hcatcard .cc-bar{height:11px}
+  .hcatcard .cc-next{font-size:11.5px}
+  .hcatcard .cc-next b.n{font-size:13px}
+  .hcatcard .cc-step{font-size:11px}
+  .hcatcard .cc-foot{font-size:11.5px; margin-top:4px}
+  .hcatcard .cc-go{font-size:11.5px}
+}
 </style>
 </head>
 <body class="hv-home">
