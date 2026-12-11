@@ -1590,6 +1590,151 @@ button.hc:active{transform:translateY(1px)}
   #viewTodo .date{font-size:34px}
 }
 
+/* ================= 🐱 별을 모으면 자라는 고양이 '모모' ================= */
+.hcatcard{
+  display:block; width:100%; margin:0 0 14px; padding:13px 16px 11px; border-radius:24px;
+  background:linear-gradient(150deg,var(--cc1,#f0e4ff) 0%,var(--cc2,#ffe2f1) 100%);
+  border:1.5px solid var(--cce,#e0cdf6); box-shadow:var(--hshadow);
+  position:relative; overflow:hidden; color:var(--hink);
+}
+.hcatcard::after{
+  content:""; position:absolute; right:-46px; top:-46px; width:152px; height:152px; border-radius:50%;
+  background:rgba(255,255,255,.42); pointer-events:none;
+}
+.hcatcard .cc-head{
+  position:relative; z-index:1; display:flex; align-items:center; gap:7px;
+  font-family:Jua,Pretendard,sans-serif; font-size:18px; color:var(--cci,#7a5ea8); line-height:1.2;
+}
+.hcatcard .cc-em{font-size:18px}
+.hcatcard .cc-lv{
+  margin-left:auto; font-family:Pretendard,sans-serif; font-size:11.5px; font-weight:900; color:#fff;
+  background:var(--cci,#7a5ea8); border-radius:999px; padding:3px 10px; white-space:nowrap;
+}
+.hcatcard .cc-body{position:relative; z-index:1; display:flex; align-items:center; gap:8px; margin-top:1px}
+.hcatcard .cc-art{flex:0 0 auto; width:104px; height:104px}
+.hcatcard .cc-art svg{width:104px; height:104px; display:block; filter:drop-shadow(0 8px 10px rgba(150,110,150,.18))}
+.hcatcard .cc-info{flex:1 1 auto; min-width:0}
+.hcatcard .cc-desc{font-size:13.5px; font-weight:800; color:#6b5578; line-height:1.35}
+.hcatcard .cc-bar{
+  height:13px; border-radius:999px; background:rgba(150,110,180,.16); margin:7px 0 5px;
+  overflow:hidden; border:1px solid rgba(255,255,255,.85);
+}
+.hcatcard .cc-bar i{
+  display:block; height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#ffc2e0,#ff9fc0 48%,#ffd93d); transition:width .55s cubic-bezier(.3,1.4,.5,1);
+}
+.hcatcard .cc-next{font-size:12.5px; font-weight:800; color:#6b5578}
+.hcatcard .cc-next b{color:var(--cci,#7a5ea8); font-weight:900}
+.hcatcard .cc-next b.n{font-size:14.5px}
+.hcatcard .cc-steps{display:flex; gap:5px; margin-top:6px}
+.hcatcard .cc-step{font-size:12.5px; line-height:1; filter:grayscale(1); opacity:.4}
+.hcatcard .cc-step.on{filter:none; opacity:.9}
+.hcatcard .cc-step.now{filter:none; opacity:1; transform:scale(1.18)}
+.hcatcard .cc-foot{
+  position:relative; z-index:1; display:flex; align-items:center; gap:6px;
+  margin-top:5px; font-size:12px; font-weight:800; color:#7d6588;
+}
+.hcatcard .cc-foot b{color:var(--cci,#7a5ea8); font-size:13px}
+.hcatcard .cc-go{margin-left:auto; font-weight:900; color:var(--cci,#7a5ea8)}
+@media (prefers-color-scheme: dark){
+  .hcatcard{background:linear-gradient(150deg,#251f35 0%,#2c2029 100%); border-color:#433554}
+  .hcatcard::after{background:rgba(255,255,255,.06)}
+  .hcatcard .cc-head, .hcatcard .cc-next b, .hcatcard .cc-go, .hcatcard .cc-foot b{color:#ffc9e2}
+  .hcatcard .cc-lv{background:rgba(255,255,255,.16); color:#ffe3f1}
+  .hcatcard .cc-desc, .hcatcard .cc-next, .hcatcard .cc-foot{color:#ddc9d8}
+  .hcatcard .cc-bar{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.08)}
+}
+@media (min-width:720px){
+  .hcatcard{padding:16px 20px 13px; margin-bottom:16px}
+  .hcatcard .cc-head{font-size:20px}
+  .hcatcard .cc-art, .hcatcard .cc-art svg{width:124px; height:124px}
+  .hcatcard .cc-desc{font-size:15px}
+  .hcatcard .cc-next{font-size:14px}
+  .hcatcard .cc-step{font-size:14px}
+}
+@media (min-width:1040px){
+  .hcatcard .cc-art, .hcatcard .cc-art svg{width:150px; height:150px}
+  .hcatcard .cc-desc{font-size:16px}
+  .hcatcard .cc-foot{font-size:13px}
+}
+/* 응원 고양이 (오늘의 할 일 화면) */
+#viewTodo .cheer{width:94px}
+#viewTodo .cheer .cminimeter{
+  width:66px; height:8px; border-radius:999px; background:#ffeaf3;
+  border:1.5px solid #ffc9dd; overflow:hidden; margin-top:3px; box-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+#viewTodo .cheer .cminimeter i{display:block; height:100%; width:0; border-radius:999px;
+  background:linear-gradient(90deg,#ffc2e0,#ff8fb6); transition:width .5s ease}
+#viewTodo .cheer .cminin{font-size:9.5px; font-weight:900; color:var(--berry-ink); margin-top:3px; white-space:nowrap}
+#viewTodo .stampzone .palsvg{width:62px; height:62px}
+/* 폴짝 애니메이션 · 하트 파티클 */
+@keyframes catHopK{
+  0%,100%{transform:translateY(0) scale(1)}
+  22%{transform:translateY(-11px) scale(1.07)}
+  46%{transform:translateY(2px) scale(.97)}
+  70%{transform:translateY(-4px) scale(1.02)}
+}
+.hcatcard .cc-art.hop svg{animation:catHopK .85s cubic-bezier(.3,1.3,.4,1)}
+#viewTodo .cheer .cheerart.hop svg{animation:catHopK .85s cubic-bezier(.3,1.3,.4,1)}
+.catp{position:fixed; z-index:70; pointer-events:none; transform:translate(-50%,-50%); line-height:1; will-change:transform}
+/* 성장 축하 팝업 */
+.catupglow{
+  width:132px; height:132px; margin:0 auto; position:relative;
+  background:radial-gradient(circle,rgba(255,224,120,.6),rgba(255,224,120,0) 70%); border-radius:50%;
+}
+.catupglow svg{width:132px; height:132px; display:block; animation:stampIn .6s cubic-bezier(.2,1.5,.4,1)}
+.celebrate .catupdesc{font-size:14px; margin-bottom:4px}
+/* 성장 도감 */
+.catbook{display:flex; flex-direction:column; gap:7px; margin:2px 0 4px}
+.cbr{display:flex; align-items:center; gap:9px; padding:5px 10px 5px 6px; border-radius:16px;
+  background:var(--bg); border:2px solid var(--line); text-align:left}
+.cbr.now{background:linear-gradient(135deg,#fff2fa,#fff8e3); border-color:#ffb3d1; box-shadow:0 0 0 3px rgba(255,150,190,.14)}
+@media (prefers-color-scheme: dark){ .cbr.now{background:linear-gradient(135deg,#33222c,#332c1c); border-color:#8a5570} }
+.cbr.lock{opacity:.66}
+.cbrart{position:relative; flex:0 0 auto; width:54px; height:54px}
+.cbrart svg{width:54px; height:54px; display:block}
+.cbr.lock .cbrart svg{filter:grayscale(1) brightness(0) invert(.72); opacity:.85}
+.cbrlock{position:absolute; right:0; bottom:0; font-size:14px; line-height:1}
+.cbrtxt{min-width:0; flex:1 1 auto}
+.cbrtxt b{display:block; font-family:Jua,Pretendard,sans-serif; font-size:16px; font-weight:400; color:var(--ink)}
+.cbrtxt small{display:block; font-size:12px; font-weight:800; color:var(--ink-mute); margin-top:1px}
+.cbrnow{flex:0 0 auto; font-size:11.5px; font-weight:900; color:#fff; background:#ff7fae; border-radius:999px; padding:3px 9px}
+.cbrdone{flex:0 0 auto; font-size:16px; color:#2f9e6e; font-weight:900}
+.catbooktop,.catbooktip{font-size:13.5px; font-weight:800; color:var(--ink-soft); text-align:center; margin:0 0 8px; line-height:1.45}
+.catbooktip{font-size:12.5px; color:var(--ink-mute); margin:8px 0 0}
+/* 아이패드 가로: 응원 고양이가 숨지 않고 날짜 옆에 서도록 */
+@media (min-width:900px){
+  #viewTodo .cheer{display:flex; width:116px; align-self:center; margin-left:18px}
+  #viewTodo .cheer .cheerart svg{width:70px; height:70px}
+  #viewTodo .cheer .cbub{font-size:12px; padding:3px 9px}
+  #viewTodo .cheer .cminimeter{width:78px; height:8px}
+  #viewTodo .cheer .cminin{font-size:11px; margin-top:4px}
+}
+
+/* 넓은 화면: 다음 단계 미리보기로 카드 오른쪽을 채운다 */
+.hcatcard .cc-preview{display:none}
+@media (min-width:900px){
+  .hcatcard .cc-info{max-width:600px}
+  .hcatcard .cc-preview{
+    display:flex; align-items:center; gap:12px; margin-left:auto; padding:4px 6px 4px 20px;
+    border-left:2px dashed rgba(150,110,180,.28);
+  }
+  .hcatcard .ccpv-art{
+    width:82px; height:82px; flex:0 0 auto; border-radius:50%; background:rgba(255,255,255,.6);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hcatcard .ccpv-art svg{width:74px; height:74px; display:block; opacity:.92}
+  .hcatcard .ccpv-txt{font-size:13px; font-weight:800; color:#7d6588; line-height:1.45}
+  .hcatcard .ccpv-txt b{color:var(--cci,#7a5ea8); font-weight:900}
+  .hcatcard .ccpv-txt small{font-size:11.5px; color:#9b86a4}
+}
+@media (prefers-color-scheme: dark){
+  .hcatcard .cc-preview{border-left-color:rgba(255,255,255,.16)}
+  .hcatcard .ccpv-art{background:rgba(255,255,255,.1)}
+  .hcatcard .ccpv-txt{color:#ddc9d8}
+  .hcatcard .ccpv-txt b{color:#ffc9e2}
+  .hcatcard .ccpv-txt small{color:#b9a3b3}
+}
 </style>
 </head>
 <body class="hv-home">
@@ -1645,9 +1790,11 @@ button.hc:active{transform:translateY(1px)}
           <div class="date" id="dateLine">오늘</div>
           <div class="hello">오늘도 힘내자! <span class="wiggle">💪</span></div>
         </div>
-        <div class="cheer" aria-hidden="true">
-          <div class="cbub">오늘도 화이팅!</div>
-          <div class="cheerart" id="cheerArt"></div>
+        <div class="cheer">
+          <div class="cbub" id="catBub">같이 힘내자!</div>
+          <div class="cheerart" id="cheerArt" data-cat-art="mini"></div>
+          <div class="cminimeter"><i id="catMiniFill"></i></div>
+          <div class="cminin"><span id="catMiniName">Lv.1 아기</span> · <span id="catMiniNext">⭐5</span></div>
         </div>
       </div>
       <div class="gauge">
@@ -2624,6 +2771,7 @@ function renderStarUI(showCount){
     }
     legend.innerHTML = lh;
   }
+  renderCatUI();
 }
 
 var flyLayer = null;
@@ -2811,6 +2959,7 @@ function bumpStars(delta, pt, opts){
     starFlashText('−' + Math.abs(delta));
   }
   renderStarUI(delta > 0 && flew ? before : null);
+  if(delta > 0) catAfterStar(before, after);
   if(opts.render !== false) renderCoupons();
   if(delta > 0 && flew){
     setTimeout(function(){ checkStarAwards(); if(opts.after) opts.after(); }, 800);
@@ -2849,7 +2998,7 @@ function checkStarAwards(){
 }
 function starCelebrate(got){
   var s = getStars();
-  var body = '<div class="celebrate starcele"><div class="chpair">' + H_SVG_LUNA + H_SVG_MOMO + '</div>'
+  var body = '<div class="celebrate starcele"><div class="chpair solo">' + catSvgNow() + '</div>'
     + '<div class="ct">⭐ 별 ' + s + '개!</div>'
     + '<div class="cs">별을 모아서 쿠폰을 받았어요</div>';
   var wrapDone = false;
@@ -2980,7 +3129,7 @@ function renderMain(){
        + doodle('star') + '<span class="card-sub">목표 ' + (eff||0) + '개</span></div>';
   html += '<div class="reward-top">';
   html += '<div class="stampzone' + (complete?' on':'') + '">'
-       + '<div class="big palsvg">' + H_SVG_MOMO + '</div>'
+       + '<div class="big palsvg">' + catSvgNow() + '</div>'
        + '<div class="txt"><h3>' + (complete ? '오늘의 할 일 완료!' : '조금만 더 힘내요') + '</h3>'
        + '<p>' + (complete ? '모모가 꽃을 들고 축하해요! 🎉' : m.done + '개 했어요 · ' + Math.max(0, eff - m.done) + '개 남았어요') + '</p></div></div>';
   html += '<div class="couponbar"><div class="left"><span class="em">⭐</span><div><b>별 ' + getStars() + '개 모았어요</b><small>내 쿠폰 ' + unusedCnt + '장 · ' + (nx ? (nx.m.em + ' ' + nx.m.goal + '까지 ' + nx.left + '개') : '이번 바퀴 완주!') + '</small></div></div>'
@@ -3295,9 +3444,9 @@ function checkRoutinePopup(){
   lsSet(K.popup(t), '1');
   showModal({
     title:'',
-    body:'<div class="celebrate"><div class="chpair solo">' + H_SVG_LUNA + '</div>'
+    body:'<div class="celebrate"><div class="chpair solo">' + catSvgNow() + '</div>'
        + '<div class="ct">아침 루틴 완료!</div>'
-       + '<div class="cs">루나가 별을 들고 응원해요! 📺</div></div>',
+       + '<div class="cs">' + CAT_NAME + '가 같이 기뻐해요! 💗</div></div>',
     buttons:[{label:'확인', kind:'primary'}]
   });
 }
@@ -3970,8 +4119,11 @@ function renderHomeBody(){
   h += '<div class="hdate2">' + (now.getMonth()+1) + '월 ' + now.getDate() + '일 ' + DOW_KR[now.getDay()] + '요일</div>';
   h += '<div class="hsub2">' + (pct >= 100 ? '오늘 할 일을 모두 끝냈어요! 🎉' : '오늘 ' + m.done + ' / ' + m.total + ' 완료') + '</div>';
   h += '</div>';
-  h += '<div class="hhero-r">' + H_SVG_LUNA + H_SVG_MOMO + '</div>';
+  h += '<div class="hhero-r">' + catSvgNow() + '</div>';
   h += '</div>';
+
+  /* 🐱 별을 모으면 자라는 고양이 */
+  h += catCardHtml();
 
   h += '<div class="hhome">';
 
@@ -4050,6 +4202,441 @@ function renderHomeBody(){
   h += '</div>';  /* /hhome */
 
   box.innerHTML = h;
+}
+
+/* ===== 🐱 고양이 성장 모듈 ===== */
+/* ================================================================
+   🐱 별을 모으면 자라는 고양이 '모모' — 5단계 성장 캐릭터
+   ================================================================ */
+var CAT_NAME = '모모';
+var CAT_STAGES = [
+  {lv:1, min:0,  name:'아기 고양이',     em:'🍼', short:'아기',   desc:'별빛 이불에 포근하게 누워 있어요',
+   tone1:'#f0e4ff', tone2:'#ffe2f1', ink:'#7a5ea8', edge:'#e0cdf6'},
+  {lv:2, min:5,  name:'꼬마 고양이',     em:'🎀', short:'꼬마',   desc:'분홍 리본을 달고 눈이 반짝반짝!',
+   tone1:'#ffe9f4', tone2:'#ffe0ea', ink:'#b0446f', edge:'#f7c8dc'},
+  {lv:3, min:15, name:'요정 고양이',     em:'🧚', short:'요정',   desc:'작은 천사 날개와 하트 목걸이를 했어요',
+   tone1:'#e8f6ff', tone2:'#ece3ff', ink:'#45689f', edge:'#cbe4f7'},
+  {lv:4, min:30, name:'마법사 고양이',   em:'🪄', short:'마법사', desc:'별빛 망토와 마법 지팡이로 별을 불러요',
+   tone1:'#e9e2ff', tone2:'#d9e8ff', ink:'#4b3d99', edge:'#cfc2f5'},
+  {lv:5, min:50, name:'별빛 공주 고양이', em:'👑', short:'공주',   desc:'황금 왕관을 쓰고 별자리 사이를 걸어요',
+   tone1:'#fff4d9', tone2:'#ffe3f3', ink:'#a1751a', edge:'#f5dfa8'}
+];
+function catStageOf(stars){
+  var n = (typeof stars === 'number' && !isNaN(stars)) ? stars : 0;
+  var lv = 1;
+  for(var i = 0; i < CAT_STAGES.length; i++){ if(n >= CAT_STAGES[i].min) lv = CAT_STAGES[i].lv; }
+  return lv;
+}
+function catStage(lv){ return CAT_STAGES[Math.max(0, Math.min(4, (lv || 1) - 1))]; }
+function catNextOf(stars){
+  var lv = catStageOf(stars), nx = CAT_STAGES[lv];
+  if(!nx) return null;
+  var base = CAT_STAGES[lv - 1].min, span = nx.min - base;
+  return {lv:nx.lv, name:nx.name, min:nx.min, left:Math.max(0, nx.min - stars),
+          pct:Math.max(0, Math.min(100, Math.round((stars - base) / span * 100))), base:base, span:span};
+}
+function catProgPct(stars){ var nx = catNextOf(stars); return nx ? nx.pct : 100; }
+function catSpark(x, y, s, c, o){
+  return '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0 -6 1.9 -1.9 6 0 1.9 1.9 0 6 -1.9 1.9 -6 0 -1.9 -1.9z" fill="' + (c || '#ffe066') + '" opacity="' + (o == null ? 1 : o) + '"/>';
+}
+function catStar(x, y, s, c){
+  return '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0 -7 2.2 -2.2 7 0 2.2 2.2 0 7 -2.2 2.2 -7 0 -2.2 -2.2z" fill="' + (c || '#ffd93d') + '" stroke="#f0b429" stroke-width="1.1" stroke-linejoin="round"/>';
+}
+function catHeart(x, y, s, c){
+  return '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0 3.2C-3 0.9-6.4 2.2-6.4 5c0 2.6 3.4 4.7 6.4 6.3 3-1.6 6.4-3.7 6.4-6.3 0-2.8-3.4-4.1-6.4-1.8z" fill="' + (c || '#ff9fc0') + '"/>';
+}
+/* 고양이 얼굴 (2~5단계 공통) */
+function catFace(){
+  return '<ellipse cx="51" cy="59.5" rx="4.8" ry="5.6" fill="#5b3f57"/>'
+    + '<ellipse cx="69" cy="59.5" rx="4.8" ry="5.6" fill="#5b3f57"/>'
+    + '<circle cx="49.4" cy="57.4" r="2" fill="#fff"/>'
+    + '<circle cx="67.4" cy="57.4" r="2" fill="#fff"/>'
+    + '<circle cx="52.8" cy="61.6" r="1" fill="#fff" opacity=".8"/>'
+    + '<circle cx="70.8" cy="61.6" r="1" fill="#fff" opacity=".8"/>'
+    + '<ellipse cx="43.2" cy="66" rx="4.8" ry="3.2" fill="#ffb0c8" opacity=".72"/>'
+    + '<ellipse cx="76.8" cy="66" rx="4.8" ry="3.2" fill="#ffb0c8" opacity=".72"/>'
+    + '<path d="M58.4 63.4h3.2l-1.6 2z" fill="#e0938f"/>'
+    + '<path d="M56.2 66.6q1.9 2 3.8 0 1.9 2 3.8 0" stroke="#c9707f" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+}
+function catBodyMomo(opt){
+  opt = opt || {};
+  return '<ellipse cx="60" cy="112.6" rx="24" ry="3.6" fill="#e6b8d0" opacity=".38"/>'
+    + (opt.hideTail ? '' : '<path d="M83.4 99.6c9.4 1.4 13.6-4.4 10.8-10.2" stroke="#f6dcc4" stroke-width="5.4" stroke-linecap="round" fill="none"/>')
+    + '<path d="M41 44.5 36.5 21l17.5 8.6z" fill="#fbe4d1" stroke="#eec9ae" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M42.7 41.5 40 29l10.4 5.1z" fill="#ffc7d8"/>'
+    + '<path d="M79 44.5 83.5 21 66 29.6z" fill="#fbe4d1" stroke="#eec9ae" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M77.3 41.5 80 29l-10.4 5.1z" fill="#ffc7d8"/>'
+    + '<circle cx="60" cy="60" r="22" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1.4"/>'
+    + '<path d="M53 38.5q7-3 14 0" stroke="#f6e3d2" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+    + catFace()
+    + '<path d="M60 72.5c-8.2 0-13.8 4.4-16.2 10.8L38.4 99c5.8 3.6 13.4 5.4 21.6 5.4s15.8-1.8 21.6-5.4l-5.4-15.7C73.8 76.9 68.2 72.5 60 72.5z" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1.4" stroke-linejoin="round"/>'
+    + (opt.hideArms ? '' : '<path d="M46.4 79.6c-4.6 3-7 6.8-7.4 10.8" stroke="#fff7ee" stroke-width="5.6" stroke-linecap="round" fill="none"/>'
+      + '<circle cx="38.4" cy="92.6" r="3.6" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1"/>'
+      + '<path d="M73.6 79.6c4.6 3 7 6.8 7.4 10.8" stroke="#fff7ee" stroke-width="5.6" stroke-linecap="round" fill="none"/>'
+      + '<circle cx="81.6" cy="92.6" r="3.6" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1"/>')
+    + (opt.hideBelly ? '' : '<ellipse cx="60" cy="88" rx="9.6" ry="8" fill="#fffdf8"/>')
+    + (opt.hideFeet ? '' : '<ellipse cx="54.6" cy="107.4" rx="5" ry="3.4" fill="#ffc0d8" stroke="#f3a7c4" stroke-width=".9"/>'
+      + '<ellipse cx="65.4" cy="107.4" rx="5" ry="3.4" fill="#ffc0d8" stroke="#f3a7c4" stroke-width=".9"/>');
+}
+
+/* 1단계 — 아기 고양이 (별빛 이불 · 아기 젖병) */
+function catSvg1(){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true" class="catsvg">'
+    + '<defs>'
+    + '<linearGradient id="catB1" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#f4e9ff"/><stop offset=".55" stop-color="#ffe4f3"/><stop offset="1" stop-color="#ffd6ea"/></linearGradient>'
+    + '<radialGradient id="catG1"><stop offset="0" stop-color="#fffbe2" stop-opacity=".95"/><stop offset="1" stop-color="#fff8d0" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<circle cx="22" cy="20" r="17" fill="url(#catG1)"/>'
+    + '<circle cx="22" cy="20" r="7.8" fill="#fff6c8"/>'
+    + '<circle cx="24.6" cy="17.4" r="1.5" fill="#f7e8a0"/>'
+    + '<ellipse cx="60" cy="113" rx="28" ry="3.6" fill="#e6b8d0" opacity=".34"/>'
+    + catSpark(34, 38, .55, '#fff3b0', .9) + catSpark(99, 50, .45, '#ffd9ec', .95)
+    + catSpark(90, 22, .5, '#ffe9a8', .9) + catSpark(15, 70, .4, '#ffe3f2', .9)
+    /* 이불 */
+    + '<path d="M28.6 111.5c-1.6-12.4 1.2-21.6 8.8-27.4 5.4-4.2 13-6.4 22.6-6.4s17.2 2.2 22.6 6.4c7.6 5.8 10.4 15 8.8 27.4z" fill="url(#catB1)" stroke="#e2c6ef" stroke-width="1.5"/>'
+    + '<path d="M33 89.4q6.2-5.2 12.4 0t12.4 0 12.4 0 12.4 0" stroke="#fff" stroke-width="3" opacity=".6" fill="none" stroke-linecap="round"/>'
+    + catSpark(45, 98, .7, '#fff8d0', .95) + catSpark(72, 95, .6, '#fff', .9)
+    + catSpark(60, 104, .75, '#ffe9a8', .95) + catSpark(83, 101, .55, '#fff', .85)
+    /* 베개 */
+    + '<rect x="35" y="56" width="50" height="26" rx="13" fill="#fffdfa" stroke="#ecdff6" stroke-width="1.3"/>'
+    + '<path d="M42 62q18 5 36 0" stroke="#f4ebfa" stroke-width="2" fill="none"/>'
+    /* 아기 고양이 얼굴 */
+    + '<path d="M47.6 43 43 25.4l14.2 6.6z" fill="#fbe4d1" stroke="#eec9ae" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M49 40.6 47 29.4l8.2 4z" fill="#ffc7d8"/>'
+    + '<path d="M72.4 43 77 25.4l-14.2 6.6z" fill="#fbe4d1" stroke="#eec9ae" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M71 40.6 73 29.4l-8.2 4z" fill="#ffc7d8"/>'
+    + '<circle cx="60" cy="53.6" r="17.4" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1.4"/>'
+    + '<path d="M53.6 38q6.4-2.6 12.8 0" stroke="#f6e3d2" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+    /* 감은 눈 */
+    + '<path d="M51.2 53.8q3.4-3.6 6.8 0" stroke="#5b3f57" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    + '<path d="M62 53.8q3.4-3.6 6.8 0" stroke="#5b3f57" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    + '<ellipse cx="47.6" cy="60" rx="3.6" ry="2.4" fill="#ffb0c8" opacity=".78"/>'
+    + '<ellipse cx="72.4" cy="60" rx="3.6" ry="2.4" fill="#ffb0c8" opacity=".78"/>'
+    + '<path d="M58.7 56.8h2.6l-1.3 1.7z" fill="#e0938f"/>'
+    + '<path d="M56.9 60q1.55 1.7 3.1 0 1.55 1.7 3.1 0" stroke="#c9707f" stroke-width="1.5" stroke-linecap="round" fill="none"/>'
+    /* 아기 젖병 */
+    + '<g transform="rotate(13 97 95)">'
+    + '<rect x="90" y="85" width="13.6" height="22" rx="5" fill="#fff" stroke="#cfdcf0" stroke-width="1.4"/>'
+    + '<rect x="92.6" y="94" width="8.4" height="11.6" rx="3" fill="#ffe3ae"/>'
+    + '<rect x="94.6" y="78.4" width="4.6" height="7.6" rx="2.2" fill="#ffd3e4"/>'
+    + '<rect x="92.4" y="76.4" width="9" height="3.4" rx="1.7" fill="#ffa9c9"/>'
+    + '</g>'
+    + '</svg>';
+}
+
+/* 2단계 — 꼬마 고양이 (분홍 리본) */
+function catSvg2(){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true" class="catsvg">'
+    + '<defs><linearGradient id="catB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f7"/><stop offset="1" stop-color="#ffe0ec"/></linearGradient></defs>'
+    + catBodyMomo()
+    /* 리본 (오른쪽 귀에 콕) */
+    + '<g transform="translate(0 -7) rotate(-14 82 32)">'
+    + '<path d="M82 32c-5.4-5.6-11.4-4.4-11.4 1.4 0 5.6 6.4 6.4 11.4 1.2z" fill="url(#catB2)" stroke="#f39bc0" stroke-width="1.4"/>'
+    + '<path d="M82 32c5.4-5.6 11.4-4.4 11.4 1.4 0 5.6-6.4 6.4-11.4 1.2z" fill="url(#catB2)" stroke="#f39bc0" stroke-width="1.4"/>'
+    + '<path d="M76.6 35.4c-1.4 3.4-3.6 4.8-6 4.8" stroke="#f39bc0" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+    + '<path d="M87.4 35.4c1.4 3.4 3.6 4.8 6 4.8" stroke="#f39bc0" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="82" cy="32.6" r="3.6" fill="#ff7fae" stroke="#ef5f97" stroke-width="1.1"/>'
+    + '</g>'
+    + catSpark(30, 34, .6, '#ffe066') + catSpark(96, 66, .5, '#ffd9ec')
+    + catHeart(24, 58, .85, '#ff9fc0') + catHeart(100, 44, .6, '#ffc2d6')
+    + '</svg>';
+}
+
+/* 3단계 — 요정 고양이 (천사 날개 · 하트 목걸이) */
+function catSvg3(){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true" class="catsvg">'
+    + '<defs>'
+    + '<linearGradient id="catW3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f1ff"/></linearGradient>'
+    + '<linearGradient id="catB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f7"/><stop offset="1" stop-color="#ffe0ec"/></linearGradient>'
+    + '</defs>'
+    /* 날개 (몸 뒤, 위로 펼친 깃털) */
+    + '<g fill="url(#catW3)" stroke="#c9ddf2" stroke-width="1.3" stroke-linejoin="round">'
+    + '<path d="M47.6 72.6C42 60.4 32.4 52.6 23 51.4c1.6 9.4 7 16.4 16.6 20.6z"/>'
+    + '<path d="M46.4 75.6C38.2 68.6 27.4 66.6 18.6 69.6c4 8 11.4 12.4 21.4 12.6z"/>'
+    + '<path d="M46.6 79.4c-6.4 2.4-11 7-13.6 13.4 8.4.6 14.6-3.2 18-10.6z"/>'
+    + '<path d="M72.4 72.6C78 60.4 87.6 52.6 97 51.4c-1.6 9.4-7 16.4-16.6 20.6z"/>'
+    + '<path d="M73.6 75.6c8.2-7 19-9 27.8-6-4 8-11.4 12.4-21.4 12.6z"/>'
+    + '<path d="M73.4 79.4c6.4 2.4 11 7 13.6 13.4-8.4.6-14.6-3.2-18-10.6z"/>'
+    + '</g>'
+    + catBodyMomo()
+    /* 하트 목걸이 */
+    + '<path d="M47.6 76.6q12.4 7.2 24.8 0" stroke="#e9b64c" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="60" cy="82.4" r="5.4" fill="#fff3d0" stroke="#e9b64c" stroke-width="1.4"/>'
+    + catHeart(60, 79.4, .62, '#ff8fb6')
+    /* 반짝 가루 */
+    + catSpark(28, 40, .55, '#fff3b0') + catSpark(93, 30, .6, '#d9f0ff')
+    + catSpark(99, 78, .5, '#ffe9a8') + catSpark(22, 88, .45, '#e8dbff')
+    + '<circle cx="34" cy="62" r="1.8" fill="#cfe6ff"/><circle cx="88" cy="56" r="1.6" fill="#ffe7f2"/>'
+    + '</svg>';
+}
+
+/* 4단계 — 마법사 고양이 (별빛 망토 · 마법 지팡이) */
+function catSvg4(){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true" class="catsvg">'
+    + '<defs>'
+    + '<linearGradient id="catC4" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#7b6be0"/><stop offset="1" stop-color="#3f3287"/></linearGradient>'
+    + '<linearGradient id="catH4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7cf0"/><stop offset="1" stop-color="#5b4bbf"/></linearGradient>'
+    + '<linearGradient id="catGold4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e8b64a"/></linearGradient>'
+    + '</defs>'
+    /* 망토 */
+    + '<path d="M60 65c-12 0-20.6 6.2-24 15L24.6 101c10.4 5.4 22.6 8 35.4 8s25-2.6 35.4-8L84 80c-3.4-8.8-12-15-24-15z" fill="url(#catC4)" stroke="#3a2f7a" stroke-width="1.5" stroke-linejoin="round"/>'
+    + catSpark(41, 90, .5, '#ffe9a8', .95) + catSpark(78, 95, .45, '#fff', .9)
+    + catSpark(60, 101, .5, '#ffe066', .9) + '<circle cx="50" cy="97" r="1.2" fill="#fff" opacity=".9"/>'
+    + '<circle cx="70" cy="90" r="1.1" fill="#fff" opacity=".9"/><circle cx="84" cy="88" r="1" fill="#fff" opacity=".8"/>'
+    + catBodyMomo()
+    /* 망토 여밈 (가슴 아래) */
+    + '<path d="M52.6 80.4q7.4 5 14.8 0" stroke="#ffe9a8" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="60" cy="86.6" r="2.8" fill="url(#catGold4)" stroke="#c9922a" stroke-width=".9"/>'
+    /* 마법사 모자 */
+    + '<path d="M51 39.4C54 24 61.6 13 71.4 8.4c3.2 8.6.6 18-6.4 25.6z" fill="url(#catH4)" stroke="#463a94" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M55.6 35c1.6-7.4 6-13.6 12-18" stroke="#b3a6ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>'
+    + '<ellipse cx="58.6" cy="40.4" rx="20.4" ry="5.4" fill="url(#catH4)" stroke="#463a94" stroke-width="1.5"/>'
+    + '<path d="M43 40.4q15.6 3.4 31.2 0" stroke="#ffe9a8" stroke-width="2.4" fill="none"/>'
+    + catStar(64.6, 24, .62, '#ffd93d')
+    /* 지팡이 */
+    + '<path d="M84.6 96.6 95.4 68" stroke="#c79a52" stroke-width="3.2" stroke-linecap="round"/>'
+    + '<circle cx="95.8" cy="65.4" r="7.4" fill="#fff6d0" opacity=".75"/>'
+    + catStar(95.8, 64.6, 1.02, '#ffe066')
+    + catSpark(104, 54, .5, '#fff3b0') + catSpark(88, 58, .4, '#e8dbff')
+    + '</svg>';
+}
+
+/* 5단계 — 별빛 공주 고양이 (황금 왕관 · 후광 · 별자리) */
+function catSvg5(){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true" class="catsvg">'
+    + '<defs>'
+    + '<linearGradient id="catD5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3f6"/><stop offset=".5" stop-color="#f7d9ff"/><stop offset="1" stop-color="#ddd0ff"/></linearGradient>'
+    + '<linearGradient id="catG5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#e8b64a"/></linearGradient>'
+    + '<radialGradient id="catHalo5"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".55" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    /* 별자리 */
+    + '<g opacity=".8">'
+    + '<path d="M12 96 24 84 30 96 44 88" stroke="#dcc7f2" stroke-width=".9" fill="none"/>'
+    + '<path d="M88 20 100 28 96 40" stroke="#dcc7f2" stroke-width=".9" fill="none"/>'
+    + '<circle cx="12" cy="96" r="1.5" fill="#c9b3ea"/><circle cx="24" cy="84" r="1.8" fill="#c9b3ea"/>'
+    + '<circle cx="30" cy="96" r="1.3" fill="#c9b3ea"/><circle cx="44" cy="88" r="1.5" fill="#c9b3ea"/>'
+    + '<circle cx="88" cy="20" r="1.6" fill="#c9b3ea"/><circle cx="100" cy="28" r="1.3" fill="#c9b3ea"/>'
+    + '<circle cx="96" cy="40" r="1.5" fill="#c9b3ea"/>'
+    + '</g>'
+    /* 후광 */
+    + '<circle cx="60" cy="30" r="20" fill="url(#catHalo5)"/>'
+    + '<ellipse cx="60" cy="26.6" rx="12.4" ry="4.6" fill="none" stroke="#ffe9a8" stroke-width="2.6" opacity=".95"/>'
+    + catBodyMomo({hideFeet:true, hideTail:true, hideArms:true, hideBelly:true})
+    /* 드레스 */
+    + '<path d="M60 74c-8.6 0-15 4.2-18 10.6L31.6 105c8.6 4.6 18.4 6.8 28.4 6.8s19.8-2.2 28.4-6.8L76 84.6C73 78.2 68.6 74 60 74z" fill="url(#catD5)" stroke="#eab2d8" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M60 74c-4.4 0-7.8 3.4-9.2 8.4 2.6 2 5.8 3 9.2 3s6.6-1 9.2-3C67.8 77.4 64.4 74 60 74z" fill="#fff" opacity=".6"/>'
+    + '<path d="M36.6 99.4q6 3.8 12 0t12 0 12 0 12 0" stroke="#fff" stroke-width="2.6" opacity=".9" fill="none" stroke-linecap="round"/>'
+    + catSpark(48, 103, .5, '#ffe066') + catSpark(60, 105, .45, '#fff') + catSpark(73, 101, .5, '#ffd9ec')
+    /* 허리 리본 */
+    + '<path d="M45 87.4q15 4.6 30 0" stroke="#ff9fc0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    + catHeart(60, 88.4, .5, '#ff8fb6')
+    /* 앞발 */
+    + '<ellipse cx="45.6" cy="92.6" rx="4.6" ry="3.4" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1"/>'
+    + '<ellipse cx="74.6" cy="92.6" rx="4.6" ry="3.4" fill="#fff7ee" stroke="#f0d6bd" stroke-width="1"/>'
+    /* 황금 왕관 */
+    + '<path d="M47.4 44.6 45 30.4l8.4 5.8L60 27l6.6 9.2 8.4-5.8-2.4 14.2z" fill="url(#catG5)" stroke="#c9922a" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<circle cx="60" cy="34.6" r="2.6" fill="#ff85ab" stroke="#d4477a" stroke-width=".9"/>'
+    + '<circle cx="50.6" cy="38.4" r="1.5" fill="#8fd6ff"/><circle cx="69.4" cy="38.4" r="1.5" fill="#8fd6ff"/>'
+    + '<path d="M47.4 44.6h25.2" stroke="#c9922a" stroke-width="2.4" stroke-linecap="round"/>'
+    /* 홀 */
+    + '<path d="M82.4 97.4 89.6 72.6" stroke="#e8b64a" stroke-width="2.6" stroke-linecap="round"/>'
+    + catHeart(90.4, 67.4, .82, '#ff8fb6')
+    + '<circle cx="90.4" cy="67.4" r="1.5" fill="#fff" opacity=".9"/>'
+    + catSpark(22, 52, .6, '#ffe066') + catSpark(100, 52, .55, '#ffd9ec')
+    + catSpark(28, 74, .45, '#fff3b0') + catSpark(96, 102, .5, '#fff')
+    + '<circle cx="16" cy="64" r="1.4" fill="#ffd93d"/><circle cx="106" cy="76" r="1.4" fill="#ffd93d"/>'
+    + '</svg>';
+}
+function catSvg(lv){
+  switch(lv){
+    case 1: return catSvg1();
+    case 3: return catSvg3();
+    case 4: return catSvg4();
+    case 5: return catSvg5();
+    default: return catSvg2();
+  }
+}
+function catSvgNow(){ return catSvg(catStageOf(getStars())); }
+
+/* ---------------------------------------------------------------- 🐱 연동 UI */
+var KC = { catMax:'dtk.cat.max', catSeen:'dtk.cat.seen' };
+function catBubble(lv){
+  switch(lv){
+    case 1: return '포근포근~';
+    case 2: return '같이 힘내자!';
+    case 3: return '내가 응원할게!';
+    case 4: return '별 마법 보여 줄까?';
+    default: return '반짝반짝 빛나요!';
+  }
+}
+/* 처음 켤 때 지금 단계는 조용히 기록 (축하 팝업 없이) */
+function catInit(){
+  if(!window.__catKeyBound){
+    window.__catKeyBound = 1;
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var el = e.target && e.target.closest ? e.target.closest('[data-hact="catbook"]') : null;
+      if(el){ e.preventDefault(); openCatBook(); }
+    });
+  }
+  var lv = catStageOf(getStars());
+  if(!lsHas(KC.catSeen)){
+    lsSet(KC.catMax, String(lv));
+    lsSet(KC.catSeen, '1');
+    return;
+  }
+  var mx = parseInt(lsGet(KC.catMax, '0'), 10);
+  if(isNaN(mx) || mx < lv) lsSet(KC.catMax, String(lv));
+}
+function catCardStyle(st){
+  return '--cc1:' + st.tone1 + ';--cc2:' + st.tone2 + ';--cce:' + st.edge + ';--cci:' + st.ink;
+}
+function catCardBody(){
+  var s = getStars(), lv = catStageOf(s), st = catStage(lv), nx = catNextOf(s);
+  var pct = nx ? nx.pct : 100;
+  var h = '<div class="cc-head"><span class="cc-em">' + st.em + '</span><b>나의 고양이 ' + CAT_NAME + '</b>'
+     + '<span class="cc-lv">Lv.' + lv + ' ' + st.name + '</span></div>';
+  h += '<div class="cc-body">';
+  h += '<div class="cc-art" data-cat-art="home">' + catSvg(lv) + '</div>';
+  h += '<div class="cc-info">';
+  h += '<div class="cc-desc">' + st.desc + '</div>';
+  h += '<div class="cc-bar"><i style="width:' + pct + '%"></i></div>';
+  h += '<div class="cc-next">' + (nx
+      ? '다음 <b>' + nx.name + '</b>까지 <b class="n">' + nx.left + '개</b> ⭐'
+      : '별빛 공주 완성! 🎉') + '</div>';
+  h += '<div class="cc-steps">';
+  for(var i = 0; i < CAT_STAGES.length; i++){
+    var g = CAT_STAGES[i];
+    h += '<span class="cc-step' + (lv > g.lv ? ' on' : '') + (lv === g.lv ? ' now' : '') + '">' + g.em + '</span>';
+  }
+  h += '</div></div>';
+  var nlv = (lv < 5) ? lv + 1 : lv, nst = catStage(nlv);
+  h += '<div class="cc-preview"><div class="ccpv-art">' + catSvg(nlv) + '</div><div class="ccpv-txt">'
+     + (lv < 5 ? ('다음은 <b>' + nst.em + ' ' + nst.name + '</b><br><small>별 ' + nst.min + '개부터</small>')
+               : ('<b>별빛 공주 완성!</b><br><small>모든 단계를 열었어요</small>'))
+     + '</div></div>';
+  h += '</div>';
+  h += '<div class="cc-foot"><span>별 <b>' + s + '개</b> 모았어요</span><span class="cc-go">성장 도감 보기 ›</span></div>';
+  return h;
+}
+function catCardHtml(){
+  var st = catStage(catStageOf(getStars()));
+  return '<button class="hcard hcatcard" type="button" data-hact="catbook" style="' + catCardStyle(st) + '">'
+    + catCardBody() + '</button>';
+}
+/* 상단 응원 고양이 · 성장 게이지 (오늘의 할 일 화면) */
+function renderCatUI(){
+  var s = getStars(), lv = catStageOf(s), nx = catNextOf(s);
+  var art = document.getElementById('cheerArt');
+  if(art && art.getAttribute('data-lv') !== String(lv)){
+    art.innerHTML = catSvg(lv);
+    art.setAttribute('data-lv', String(lv));
+  }
+  var bub = document.getElementById('catBub');
+  if(bub) bub.textContent = catBubble(lv);
+  var fill = document.getElementById('catMiniFill');
+  if(fill) fill.style.width = (nx ? nx.pct : 100) + '%';
+  var lab = document.getElementById('catMiniNext');
+  if(lab) lab.textContent = nx ? ('⭐' + nx.left) : '👑';
+  var ttl = document.getElementById('catMiniName');
+  if(ttl) ttl.textContent = 'Lv.' + lv + ' ' + catStage(lv).short;
+}
+/* 별을 먹으면 고양이가 폴짝! 하트도 팡팡 */
+function catHop(){
+  var hosts = document.querySelectorAll('[data-cat-art], #cheerArt');
+  for(var i = 0; i < hosts.length; i++){
+    (function(el){
+      if(!el || !el.getBoundingClientRect) return;
+      el.classList.remove('hop');
+      void el.offsetWidth;
+      el.classList.add('hop');
+      setTimeout(function(){ el.classList.remove('hop'); }, 1000);
+      catHearts(el);
+    })(hosts[i]);
+  }
+}
+function catHearts(el){
+  if(reducedMotion()) return;
+  var r = el.getBoundingClientRect();
+  if(r.width < 4 || r.height < 4) return;
+  var layer = starLayer();
+  var cx = r.left + r.width / 2, cy = r.top + r.height * 0.4;
+  var glyphs = ['💗', '✨', '💖', '⭐', '💕', '✨'];
+  for(var i = 0; i < 6; i++){
+    (function(i){
+      var sp = document.createElement('span');
+      sp.className = 'catp';
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.left = cx + 'px';
+      sp.style.top = cy + 'px';
+      sp.style.fontSize = (15 + Math.random() * 11).toFixed(0) + 'px';
+      layer.appendChild(sp);
+      var dx = (Math.random() * 110 - 55), dy = -(46 + Math.random() * 54);
+      var dur = 900 + Math.random() * 320;
+      if(sp.animate){
+        var an = sp.animate([
+          {transform:'translate(-50%,-50%) scale(.5)', opacity:0},
+          {transform:'translate(calc(-50% + ' + (dx * 0.45).toFixed(1) + 'px), calc(-50% + ' + (dy * 0.65).toFixed(1) + 'px)) scale(1.12)', opacity:1, offset:.35},
+          {transform:'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + dy.toFixed(1) + 'px)) scale(.85)', opacity:0}
+        ], {duration:dur, delay:i * 60, easing:'ease-out'});
+        an.onfinish = function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); };
+      }
+      setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, dur + 500);
+    })(i);
+  }
+}
+/* 별이 바뀐 직후: 고양이 반응 + 단계가 올라가면 축하 */
+function catAfterStar(before, after){
+  renderCatUI();
+  catHop();
+  var lv = catStageOf(after);
+  if(after > before && lv > catStageOf(before)){
+    var mx = parseInt(lsGet(KC.catMax, '0'), 10);
+    if(!(mx >= lv)){
+      lsSet(KC.catMax, String(lv));
+      catStageUp(lv);
+    }
+  } else if(lv > (parseInt(lsGet(KC.catMax, '0'), 10) || 0)){
+    lsSet(KC.catMax, String(lv));
+  }
+}
+/* 성장 축하 팝업 */
+function catStageUp(lv){
+  var st = catStage(lv);
+  var body = '<div class="celebrate catup">'
+    + '<div class="catupglow">' + catSvg(lv) + '</div>'
+    + '<div class="ct">' + CAT_NAME + '가 자랐어요!</div>'
+    + '<div class="cs">Lv.' + lv + ' ' + st.em + ' ' + st.name + '</div>'
+    + '<div class="cs catupdesc">' + st.desc + '</div>'
+    + '</div>';
+  showModal({
+    title:'',
+    body:body,
+    buttons:[{label:'좋아요!', kind:'primary'},
+             {label:'성장 도감', kind:'ghost', onClick:function(){ setTimeout(openCatBook, 160); }}]
+  });
+}
+/* 성장 도감 */
+function openCatBook(){
+  var s = getStars(), cur = catStageOf(s), nx = catNextOf(s);
+  var h = '<p class="catbooktop">별 <b>' + s + '개</b> · '
+    + (nx ? ('다음 <b>' + nx.name + '</b>까지 <b>' + nx.left + '개</b> 남았어요') : '별빛 공주 완성! 🎉') + '</p>';
+  h += '<div class="catbook">';
+  for(var i = 0; i < CAT_STAGES.length; i++){
+    var st = CAT_STAGES[i], open = cur >= st.lv, now = cur === st.lv;
+    var range;
+    if(i === CAT_STAGES.length - 1) range = '별 ' + st.min + '개부터';
+    else range = '별 ' + st.min + '~' + (CAT_STAGES[i + 1].min - 1) + '개';
+    h += '<div class="cbr' + (open ? '' : ' lock') + (now ? ' now' : '') + '">'
+      + '<div class="cbrart">' + catSvg(st.lv) + (open ? '' : '<span class="cbrlock">🔒</span>') + '</div>'
+      + '<div class="cbrtxt"><b>Lv.' + st.lv + ' ' + st.em + ' ' + st.name + '</b>'
+      + '<small>' + range + '</small></div>'
+      + (now ? '<span class="cbrnow">지금!</span>' : (open ? '<span class="cbrdone">✓</span>' : ''))
+      + '</div>';
+  }
+  h += '</div>';
+  h += '<p class="catbooktip">할 일을 하나 끝낼 때마다 별 1개! 별이 쌓이면 ' + CAT_NAME + '가 한 단계씩 자라요.</p>';
+  showModal({title:'🐱 ' + CAT_NAME + ' 성장 도감', body:h, buttons:[{label:'닫기', kind:'primary'}]});
 }
 
 var H_SVG_LUNA =
@@ -4380,6 +4967,7 @@ document.addEventListener('click', function(e){
   var act = el.getAttribute('data-hact');
   if(act === 'view'){ switchView(el.getAttribute('data-view')); return; }
   if(act === 'gotoTodo'){ switchView('todo'); return; }
+  if(act === 'catbook'){ openCatBook(); return; }
 });
 
 /* ---------------- 오늘의 숙제: homework.json 자동 연동 ---------------- */
@@ -4426,8 +5014,8 @@ function boot(){
   init();
   homeSeed();
   hjBind();
-  var cheer = document.getElementById('cheerArt');
-  if(cheer) cheer.innerHTML = H_SVG_LUNA;
+  catInit();
+  renderCatUI();
   switchView('home');
   /* 자정이 지나면 오늘의 한자가 다음 자로 자동으로 바뀝니다 (두 화면 모두) */
   var hjDay = todayKey();
