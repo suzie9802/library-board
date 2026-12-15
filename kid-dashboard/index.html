@@ -1545,6 +1545,42 @@ button.hc:active{transform:translateY(1px)}
 .hc-day .hmk{font-size:14px; height:18px; line-height:1}
 .hc-weekfoot{display:flex; gap:8px; margin-top:auto; padding-top:8px}
 .hc-weekfoot .hc-btn{flex:1 1 0; margin-top:0}
+.hc-notices{grid-column:1 / -1; background:linear-gradient(160deg,#fffdf9,var(--hcard) 55%); border-color:#e5dccb}
+@media (prefers-color-scheme: dark){ .hc-notices{background:linear-gradient(160deg,#24211b,var(--hcard) 55%); border-color:#3d372c} }
+.ncols{display:grid; gap:12px; grid-template-columns:1fr}
+@media (min-width:720px){ .ncols{grid-template-columns:1fr 1fr} }
+.ncol{background:rgba(0,0,0,.02); border:1px solid var(--hline); border-radius:14px; padding:10px 11px; min-width:0}
+@media (prefers-color-scheme: dark){ .ncol{background:rgba(255,255,255,.035)} }
+.ncol-head{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:900; color:var(--hink); margin-bottom:7px}
+.ncol-head .ncnt{margin-left:auto; font-size:11px; font-weight:800; color:var(--hmute)}
+.nitem{
+  display:flex; align-items:flex-start; gap:7px; padding:7px 9px; border-radius:10px; background:var(--hcard);
+  border:1px solid var(--hline); cursor:pointer; margin-bottom:5px; min-width:0;
+}
+.nitem:last-child{margin-bottom:0}
+.nitem.on{background:var(--hbsoft); border-color:#c4dbf1; opacity:.78}
+@media (prefers-color-scheme: dark){ .nitem.on{border-color:#2b4761} }
+.nitem .bk{
+  flex:0 0 auto; width:18px; height:18px; border-radius:5px; border:2px dashed var(--line2);
+  display:flex; align-items:center; justify-content:center; font-size:10.5px; color:transparent; margin-top:2px;
+}
+.nitem.on .bk{border:2px solid var(--hgreen); background:var(--hgreen); color:#fff; border-style:solid}
+.nitem .nbody{flex:1 1 auto; min-width:0}
+.nitem .ntop{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.nitem .ntitle{font-size:13px; font-weight:800; color:var(--hink); line-height:1.35; overflow-wrap:anywhere}
+.nitem.on .ntitle{text-decoration:line-through; color:var(--hmute)}
+.nitem .nbadge{
+  font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; white-space:nowrap;
+  background:#e8f1fb; color:#2b6cb0;
+}
+.nitem .nbadge.urg{background:#fde8ec; color:#c53030}
+@media (prefers-color-scheme: dark){
+  .nitem .nbadge{background:#1f344d; color:#8fc2f5}
+  .nitem .nbadge.urg{background:#472027; color:#fca5a5}
+}
+.nitem .ndetail{font-size:11.5px; font-weight:600; color:var(--hmute); margin-top:2px; line-height:1.4; overflow-wrap:anywhere}
+.nsub{font-size:10.5px; font-weight:900; color:var(--hmute); margin:8px 0 4px}
+.nempty{font-size:12px; color:var(--hmute); font-weight:700; padding:4px 2px}
 
 @media (min-width:720px){
   .hhome{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
@@ -4184,7 +4220,7 @@ function measureNav(){
      home.xmas          '1' | '0'
    ================================================================ */
 var HK = {
-  events:'home.events', memos:'home.memos', supplies:'home.supplies',
+  events:'home.events', memos:'home.memos', supplies:'home.supplies', notices:'home.notices',
   weather:'home.weather', photo:'home.photo', caption:'home.photoCaption', xmas:'home.xmas'
 };
 
@@ -4200,6 +4236,8 @@ function getHMemos(){ var v = lsJSON(HK.memos, []); return Array.isArray(v) ? v 
 function saveHMemos(v){ lsSetJSON(HK.memos, v); }
 function getHSupplies(){ var v = lsJSON(HK.supplies, []); return Array.isArray(v) ? v : []; }
 function saveHSupplies(v){ lsSetJSON(HK.supplies, v); }
+function getHNotices(){ var v = lsJSON(HK.notices, []); return Array.isArray(v) ? v : []; }
+function saveHNotices(v){ lsSetJSON(HK.notices, v); }
 
 /* ---------------- date helpers ---------------- */
 function hFmt(dstr){
@@ -4335,9 +4373,52 @@ function renderHomeBody(){
      + '<button class="hc-btn ghost" type="button" data-act="parent">부모 관리</button>'
      + '</div></div>';
 
+  /* 6) 유치원 · 초등학교 소식 & 준비물 한눈에 */
+  h += noticesCardHtml();
+
   h += '</div>';  /* /hhome */
 
   box.innerHTML = h;
+}
+
+function nItemHtml(n){
+  var on = isChk('nt:' + n.id);
+  return '<div class="nitem' + (on ? ' on' : '') + '" data-hact="bt" data-kind="nt" data-id="' + esc(n.id) + '">'
+       + '<span class="bk">✓</span>'
+       + '<div class="nbody"><div class="ntop"><span class="ntitle">' + esc(n.title) + '</span>'
+       + (n.badge ? '<span class="nbadge' + (n.urgent ? ' urg' : '') + '">' + esc(n.badge) + '</span>' : '')
+       + '</div>' + (n.detail ? '<div class="ndetail">' + esc(n.detail) + '</div>' : '') + '</div></div>';
+}
+function noticesCardHtml(){
+  var list = getHNotices();
+  var kn = list.filter(function(x){ return x.source === 'kidsnote'; });
+  var sc = list.filter(function(x){ return x.source === 'school'; });
+  var sup = getHSupplies();
+  var upd = '';
+  list.forEach(function(x){ if(x.updated && x.updated > upd) upd = x.updated; });
+  var tag = upd ? (upd.slice(5).replace('-','/') + ' 업데이트') : '실시간 연동';
+
+  var h = '<div class="hcard hc hc-notices">'
+        + '<div class="hc-head"><span class="hci">📌</span><b>유치원 · 초등학교 소식 한눈에</b><span class="hc-tag">' + esc(tag) + '</span></div>'
+        + '<div class="ncols">';
+
+  h += '<div class="ncol"><div class="ncol-head"><span>🎒 유치원 중요사항 · 준비물</span><span class="ncnt">' + (kn.length + sup.length) + '건</span></div>';
+  if(!kn.length) h += '<div class="nempty">등록된 중요사항이 없어요.</div>';
+  kn.forEach(function(n){ h += nItemHtml(n); });
+  h += '<div class="nsub">준비물</div>';
+  if(!sup.length) h += '<div class="nempty">준비물이 없어요.</div>';
+  sup.forEach(function(s){
+    var on = isChk('sup:' + s.id);
+    h += '<div class="nitem' + (on ? ' on' : '') + '" data-hact="bt" data-kind="sup" data-id="' + esc(s.id) + '">'
+       + '<span class="bk">✓</span><div class="nbody"><div class="ntop"><span class="ntitle">' + esc(s.text) + '</span></div></div></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="ncol"><div class="ncol-head"><span>🏫 초등학교 공지 · 입학 준비</span><span class="ncnt">' + sc.length + '건</span></div>';
+  if(!sc.length) h += '<div class="nempty">등록된 공지가 없어요.</div>';
+  sc.forEach(function(n){ h += nItemHtml(n); });
+  h += '</div></div></div>';
+  return h;
 }
 
 /* ===== 🐱 고양이 성장 모듈 ===== */
@@ -5104,6 +5185,17 @@ document.addEventListener('click', function(e){
   if(act === 'view'){ switchView(el.getAttribute('data-view')); return; }
   if(act === 'gotoTodo'){ switchView('todo'); return; }
   if(act === 'catbook'){ openCatBook(); return; }
+  if(act === 'bt'){
+    var kind = el.getAttribute('data-kind'), id = el.getAttribute('data-id');
+    if(kind === 'nt'){
+      setChk('nt:' + id, !isChk('nt:' + id));
+      renderHome(); return;
+    }
+    if(kind === 'sup'){
+      setChk('sup:' + id, !isChk('sup:' + id));
+      renderHome(); return;
+    }
+  }
 });
 
 /* ---------------- 오늘의 숙제: homework.json 자동 연동 ---------------- */
