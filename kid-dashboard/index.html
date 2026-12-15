@@ -1869,13 +1869,134 @@ var K = {
 };
 var DEFAULT_PASS = '0000';
 
-function lsGet(k, def){
+function rawLsGet(k, def){
   try{ var v = localStorage.getItem(k); return (v === null || v === undefined) ? def : v; }catch(e){ return def; }
 }
-function lsSet(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+function rawLsSet(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+function rawLsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+var FB_KV_URL = 'https://home-sync-board-default-rtdb.firebaseio.com/sync_7a9d3f2c8e1b46a05d92/kv.json';
+var SYNC_TS_KEY = 'dtk.__sync_ts';
+var syncSuppress = false;
+var syncPending = {};
+var syncPushTimer = null;
+var syncRenderTimer = null;
+function syncLoadTsMap(){
+  try{ var r = rawLsGet(SYNC_TS_KEY, null); return r ? JSON.parse(r) : {}; }catch(e){ return {}; }
+}
+function syncSaveTsMap(m){ try{ rawLsSet(SYNC_TS_KEY, JSON.stringify(m)); }catch(e){} }
+function syncSafeKey(k){ return String(k).replace(/\./g,'__').replace(/[#$[\]/]/g,'_'); }
+function syncQueuePush(k, v){
+  if(syncSuppress || k === SYNC_TS_KEY) return;
+  var ts = Date.now();
+  var m = syncLoadTsMap(); m[k] = ts; syncSaveTsMap(m);
+  syncPending[syncSafeKey(k)] = { k: k, v: (v === null ? null : String(v)), ts: ts };
+  clearTimeout(syncPushTimer);
+  syncPushTimer = setTimeout(syncFlushPush, 120);
+}
+function syncFlushPush(){
+  var keys = Object.keys(syncPending);
+  if(!keys.length) return;
+  var batch = syncPending; syncPending = {};
+  try{
+    fetch(FB_KV_URL, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(batch)
+    }).catch(function(){});
+  }catch(e){}
+}
+function syncScheduleRender(){
+  clearTimeout(syncRenderTimer);
+  syncRenderTimer = setTimeout(function(){
+    var ae = document.activeElement;
+    if(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')){
+      syncScheduleRender(); return;
+    }
+    try{
+      if(typeof renderMain === 'function') renderMain();
+      if(typeof renderStarUI === 'function') renderStarUI();
+      if(typeof renderCatUI === 'function') renderCatUI();
+      if(typeof renderHMini === 'function') renderHMini();
+      if(typeof hView !== 'undefined' && hView === 'home' && typeof renderHome === 'function') renderHome();
+      var cs = document.getElementById('couponSheet');
+      if(cs && cs.classList.contains('open') && typeof renderCoupons === 'function') renderCoupons();
+    }catch(e){}
+  }, 60);
+}
+function syncApplyRemoteKV(kv){
+  if(!kv || typeof kv !== 'object') return false;
+  var m = syncLoadTsMap();
+  var changed = false, tsDirty = false;
+  Object.keys(kv).forEach(function(sk){
+    var item = kv[sk];
+    if(!item || !item.k || typeof item.ts !== 'number') return;
+    var k = item.k, ts = item.ts;
+    var cur = m[k] || 0;
+    if(ts > cur){
+      m[k] = ts; tsDirty = true;
+      if(item.v === null || item.v === undefined){
+        if(rawLsGet(k, null) !== null){ rawLsDel(k); changed = true; }
+      }else{
+        var sv = String(item.v);
+        if(rawLsGet(k, null) !== sv){ rawLsSet(k, sv); changed = true; }
+      }
+    }
+  });
+  if(tsDirty) syncSaveTsMap(m);
+  if(changed) syncScheduleRender();
+  return changed;
+}
+function syncPullNow(){
+  try{
+    fetch(FB_KV_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(kv){ if(kv) syncApplyRemoteKV(kv); })
+      .catch(function(){});
+  }catch(e){}
+}
+function syncStartSSE(){
+  if(typeof EventSource === 'undefined') return;
+  try{
+    var es = new EventSource(FB_KV_URL);
+    var handleEvt = function(e){
+      try{
+        var msg = JSON.parse(e.data);
+        if(!msg || msg.data === null || msg.data === undefined) return;
+        if(msg.path === '/'){ syncApplyRemoteKV(msg.data); }
+        else if(msg.path && msg.path.length > 1){
+          var obj = {}; obj[msg.path.slice(1)] = msg.data;
+          syncApplyRemoteKV(obj);
+        }
+      }catch(err){}
+    };
+    es.addEventListener('put', handleEvt);
+    es.addEventListener('patch', handleEvt);
+  }catch(e){}
+}
+
+function lsGet(k, def){ return rawLsGet(k, def); }
+function lsSet(k, v){
+  var sv = String(v);
+  if(rawLsGet(k, null) === sv) return;
+  rawLsSet(k, sv);
+  syncQueuePush(k, sv);
+}
 function lsHas(k){ try{ return localStorage.getItem(k) !== null; }catch(e){ return false; } }
-function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
-function lsKeys(){ var out=[]; try{ for(var i=0;i<localStorage.length;i++){ out.push(localStorage.key(i)); } }catch(e){} return out; }
+function lsDel(k){
+  if(!lsHas(k)) return;
+  rawLsDel(k);
+  syncQueuePush(k, null);
+}
+function lsKeys(){
+  var out=[];
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var key = localStorage.key(i);
+      if(key !== SYNC_TS_KEY) out.push(key);
+    }
+  }catch(e){}
+  return out;
+}
 function lsJSON(k, def){
   var raw = lsGet(k, null); if(raw === null) return def;
   try{ var v = JSON.parse(raw); return (v === null || v === undefined) ? def : v; }catch(e){ return def; }
@@ -5026,12 +5147,20 @@ function loadHomeworkJson(){
 }
 
 function boot(){
+  syncSuppress = true;
   init();
   homeSeed();
   hjBind();
   catInit();
   renderCatUI();
   switchView('home');
+  syncSuppress = false;
+  syncPullNow();
+  syncStartSSE();
+  setInterval(syncPullNow, 4000);
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) syncPullNow();
+  });
   /* 자정이 지나면 오늘의 한자가 다음 자로 자동으로 바뀝니다 (두 화면 모두) */
   var hjDay = todayKey();
   setInterval(function(){
