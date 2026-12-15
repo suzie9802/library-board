@@ -122,25 +122,6 @@
   .card-sub{font-size:13.5px; font-weight:800; color:var(--ink-mute); padding:3px 10px; border-radius:999px; background:rgba(0,0,0,.04)}
   @media (prefers-color-scheme: dark){ .card-sub{background:rgba(255,255,255,.07)} }
 
-  /* ---------- idiom ---------- */
-  .idiom-wrap{text-align:center; padding:4px 2px 2px}
-  .hanja{font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-size:44px; line-height:1.15; letter-spacing:.06em; color:var(--berry-ink); font-weight:700}
-  .hangul{font-family:Jua,Pretendard,sans-serif; font-size:26px; margin-top:4px; color:var(--ink)}
-  .mean{
-    margin:12px auto 0; font-size:20px; line-height:1.55; color:var(--ink);
-    background:var(--paper); border:2px dashed var(--line2); border-radius:18px; padding:12px 14px; text-align:left;
-  }
-  .ex{margin:9px auto 0; font-size:20px; line-height:1.5; color:var(--ink-soft); text-align:left; padding:0 2px}
-  .ex b{color:var(--berry-ink)}
-  .readbtn{
-    margin-top:14px; width:100%; min-height:56px; border-radius:18px; border:3px dashed var(--berry);
-    background:var(--paper); color:var(--berry-ink); font:inherit; font-size:20px; font-weight:900; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-  }
-  .readbtn .box{font-size:22px}
-  .readbtn.done{border-style:solid; border-color:var(--leaf); background:var(--leaf-soft); color:var(--leaf-ink)}
-  .readbtn:active{transform:translateY(1px)}
-
   /* ---------- rows ---------- */
   .rows{display:grid; gap:9px}
   .row{
@@ -332,11 +313,6 @@
   .radiorow.on .dot{border-color:var(--leaf-deep); box-shadow:inset 0 0 0 4px var(--leaf)}
   .radiorow input[type=number]{width:78px; font:inherit; font-size:16px; padding:7px 9px; border-radius:10px; border:2px solid var(--line2); background:var(--paper); color:var(--ink)}
   .searchbox{margin-bottom:8px}
-  .idiomrow{display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line)}
-  .idiomrow:first-child{border-top:0}
-  .idiomrow .iname{flex:1 1 auto; min-width:0}
-  .idiomrow .iname b{font-size:17px}
-  .idiomrow .iname small{display:block; font-size:13.5px; color:var(--ink-mute); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
   /* ---------- modal ---------- */
   .modalroot{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:18px}
@@ -485,130 +461,6 @@ button.hcard{font:inherit; text-align:left; cursor:pointer; display:block; width
   .hgrid-top{grid-template-columns:1.02fr .82fr 1.42fr}
   .weathercard{grid-column:auto}
 }
-
-.idiomcard{background:linear-gradient(158deg, var(--hbsoft), var(--hcard) 74%); border-color:#cadcf0}
-@media (prefers-color-scheme: dark){ .idiomcard{border-color:#2a3d52} }
-.idiomcard .ih{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:900; color:var(--hblue)}
-.idiomcard .ih .igo{margin-left:auto; font-size:11.5px; color:var(--hmute); font-weight:800}
-.idiomcard .ipair{
-  display:none; margin-top:4px; font-size:11px; font-weight:900; letter-spacing:.01em;
-  color:#1f7a5a; background:rgba(31,122,90,.10); border:1px solid rgba(31,122,90,.16);
-  border-radius:999px; padding:2px 8px; width:fit-content;
-}
-@media (prefers-color-scheme: dark){
-  .idiomcard .ipair{color:#8fe0bd; background:rgba(143,224,189,.12); border-color:rgba(143,224,189,.22)}
-}
-.idiomcard .ihanja{
-  font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-size:27px; line-height:1.2; letter-spacing:.06em;
-  color:var(--hblue); font-weight:700; margin-top:5px;
-}
-.idiomcard .ihangul{font-family:Jua,Pretendard,sans-serif; font-size:19px; margin-top:1px; color:var(--hink)}
-.idiomcard .imean{
-  font-size:12.5px; line-height:1.5; color:var(--hink2); margin-top:6px; font-weight:600;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-}
-.idiomcard .iex{
-  margin-top:6px; padding:6px 8px 7px; border-radius:11px; text-align:left;
-  font-size:12.5px; line-height:1.45; font-weight:700; color:#7a5a2c;
-  background:linear-gradient(180deg,#fff8e6,#fdf0d4); border:1px solid #f2dfb4;
-  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
-}
-.idiomcard .iex:empty{display:none}
-.idiomcard .iex b{font-weight:900; color:#b07a25; margin-right:3px}
-.idiomcard .iex b::after{content:"·"; margin-left:5px; color:#dcc08a}
-@media (prefers-color-scheme: dark){
-  .idiomcard .iex{background:linear-gradient(180deg,#2a2317,#241e13); border-color:#4a3f22; color:#e7d6b4}
-  .idiomcard .iex b{color:#f0c680}
-  .idiomcard .iex b::after{color:#6a5a34}
-}
-
-/* ---------- ✍️ 오늘의 한자 (9급 기초) ---------- */
-.hanjacard{
-  margin-top:11px; border-color:#cfe8de;
-  background:linear-gradient(152deg,#eef9f3 0%, #fffdf7 68%);
-}
-@media (prefers-color-scheme: dark){
-  .hanjacard{border-color:#24413a; background:linear-gradient(152deg,#16241f 0%, #1a1f19 72%)}
-}
-.hanjacard .hcard-head{margin-bottom:10px}
-.hanjacard .hjsmall{
-  font-family:Pretendard,sans-serif; font-size:10.5px; font-weight:900; letter-spacing:.02em;
-  color:#1f7a5a; background:rgba(31,122,90,.11); border:1px solid rgba(31,122,90,.18);
-  border-radius:999px; padding:2px 7px; margin-left:5px; vertical-align:middle;
-}
-@media (prefers-color-scheme: dark){
-  .hanjacard .hjsmall{color:#8fe0bd; background:rgba(143,224,189,.12); border-color:rgba(143,224,189,.22)}
-}
-.hjbody{display:grid; gap:12px; grid-template-columns:1fr; align-items:center}
-@media (min-width:680px){
-  .hjbody{grid-template-columns:minmax(0,440px) 262px; justify-content:center; gap:26px}
-}
-.hjinfo{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:13px; row-gap:2px; align-items:center; min-width:0}
-.hjchar{
-  grid-column:1; grid-row:1 / span 2; width:92px; height:92px; display:flex; align-items:center; justify-content:center;
-  border-radius:20px; background:rgba(255,255,255,.92); border:2px dashed #b9dfd1; color:#1c3f34;
-  font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-size:56px; font-weight:700; line-height:1;
-  box-shadow:0 8px 16px -14px rgba(20,70,55,.9);
-}
-@media (prefers-color-scheme: dark){
-  .hjchar{background:#1d2b25; border-color:#33584b; color:#e9f5ef; box-shadow:none}
-}
-@media (min-width:680px){
-  .hjchar{width:112px; height:112px; font-size:68px; border-radius:24px}
-  .hjread{font-size:31px}
-  .hjmeaning{font-size:15.5px}
-}
-.hjread{
-  grid-column:2; grid-row:1; align-self:end;
-  font-family:Jua,Pretendard,sans-serif; font-size:26px; line-height:1.15; color:#16332a;
-}
-@media (prefers-color-scheme: dark){ .hjread{color:#eaf6f0} }
-.hjmeaning{grid-column:2; grid-row:2; align-self:start; font-size:14.5px; font-weight:700; line-height:1.45; color:var(--hink2)}
-.hjwords{grid-column:1 / -1; grid-row:3; display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; min-width:0}
-.hjword{flex:1 1 132px; min-width:0; background:rgba(255,255,255,.86); border:1.5px solid #d3ebe1; border-radius:13px; padding:7px 10px 8px}
-@media (min-width:680px){ .hjword{flex:1 1 0} }
-@media (prefers-color-scheme: dark){ .hjword{background:rgba(255,255,255,.045); border-color:#2c4a3f} }
-.hjword b{display:block; font-family:Jua,Pretendard,sans-serif; font-size:16.5px; font-weight:400; line-height:1.25; color:#16332a}
-@media (prefers-color-scheme: dark){ .hjword b{color:#e9f5ef} }
-.hjword small{display:block; font-size:11.5px; font-weight:700; line-height:1.35; color:var(--hmute); margin-top:1px}
-.hjwrite{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
-.hjpad{
-  position:relative; width:100%; max-width:266px; aspect-ratio:1 / 1; margin:0 auto;
-  border-radius:18px; border:2px solid #cbe3f3; background-color:#fffdf8;
-  background-image:
-    linear-gradient(to right, rgba(120,170,210,.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(120,170,210,.15) 1px, transparent 1px);
-  background-size:25% 25%;
-  box-shadow:inset 0 2px 6px rgba(40,90,120,.07), 0 10px 20px -18px rgba(30,80,60,.95);
-  touch-action:none; overflow:hidden; -webkit-user-select:none; user-select:none;
-}
-@media (prefers-color-scheme: dark){
-  .hjpad{background-color:#16211d; border-color:#2b4a3f; box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
-}
-.hjpad .hjline{position:absolute; pointer-events:none}
-.hjpad .hjline.v{left:50%; top:4%; bottom:4%; border-left:2px dashed rgba(114,162,204,.5)}
-.hjpad .hjline.h{top:50%; left:4%; right:4%; border-top:2px dashed rgba(114,162,204,.5)}
-.hjguide{
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-weight:700; line-height:1; color:#dce9f4;
-  pointer-events:none; -webkit-user-select:none; user-select:none;
-}
-@media (prefers-color-scheme: dark){ .hjguide{color:rgba(214,233,249,.24)} }
-#hjCanvas, #hjTCanvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; border-radius:15px}
-.hjbtns{display:flex; gap:7px; width:100%; max-width:266px; margin:0 auto}
-.hjbtn{
-  flex:1 1 0; min-height:40px; padding:8px 6px; border-radius:12px; cursor:pointer;
-  border:1.5px solid #bfe0d4; background:#fff; color:#1c5c46;
-  font-family:Pretendard,sans-serif; font-size:13.5px; font-weight:900; line-height:1.2;
-}
-.hjbtn:active{transform:translateY(1px)}
-.hjbtn.ghost{background:transparent; color:var(--hink2); border-color:var(--hline)}
-.hjbtn.on{background:linear-gradient(180deg,#ffe89b,#ffd75e); border-color:#f0c33c; color:#6b4b00}
-@media (prefers-color-scheme: dark){ .hjbtn{background:#1d2b25; border-color:#33584b; color:#9fe3c4} }
-.hjmsg{font-family:Jua,Pretendard,sans-serif; font-size:16px; line-height:1.3; color:#1c7a58; text-align:center}
-@media (prefers-color-scheme: dark){ .hjmsg{color:#8fe0bd} }
-.hjmsg[hidden]{display:none}
-.hjhint{font-size:11.5px; font-weight:700; color:var(--hmute); text-align:center; line-height:1.4}
 
 .quickcard .qbtns{display:grid; gap:8px; grid-template-columns:1fr 1fr}
 .qbtn{
@@ -828,7 +680,6 @@ body.xmas .hnav::after{
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));
   opacity:.95;
 }
-body.xmas .idiomcard{box-shadow:var(--hshadow), inset 0 0 0 1px rgba(255,255,255,.5)}
 
 /* 모달 안 목록 */
 .mday{display:grid; gap:6px}
@@ -854,7 +705,6 @@ body.xmas .idiomcard{box-shadow:var(--hshadow), inset 0 0 0 1px rgba(255,255,255
   .wday .wi{font-size:16px; line-height:1.25}
   .wday .wt{font-size:10px}
   .minigrid{gap:8px}
-  .idiomcard .ihanja{font-size:25px}
   .chargrow{flex:1 1 100%; min-width:0}
 }
 
@@ -881,7 +731,6 @@ main{gap:16px}
 .card.leaf::before{background:repeating-linear-gradient(45deg, rgba(255,255,255,.62) 0 5px, rgba(255,255,255,.24) 5px 10px), #cdf1d2}
 .card.sun::before{background:repeating-linear-gradient(45deg, rgba(255,255,255,.62) 0 5px, rgba(255,255,255,.24) 5px 10px), #ffe6a6}
 .card.r-done::before{left:50%; margin-left:-31px; transform:rotate(1.8deg); background:repeating-linear-gradient(45deg, rgba(255,255,255,.62) 0 5px, rgba(255,255,255,.24) 5px 10px), #ffd9a1}
-.idiom-card::before{display:none}
 @media (prefers-color-scheme: dark){
   .card::before{opacity:.5}
 }
@@ -910,48 +759,6 @@ main{gap:16px}
 .card.berry .card-sub{border-color:rgba(210,120,150,.42)}
 @media (prefers-color-scheme: dark){
   .card-sub{background:#2a2418; border-color:rgba(255,255,255,.18)}
-}
-
-/* 사자성어 · 낱말 카드/액자 */
-.idiom-card{background:linear-gradient(180deg,#fff2f6 0%,#fffdf7 58%)}
-.idiom-frame{
-  position:relative; margin:6px 1px 0; padding:22px 15px 16px; border-radius:22px; text-align:center;
-  background:linear-gradient(180deg,#fffefb,#fffdf4);
-  border:2px solid #f0d9a8;
-  box-shadow:inset 0 0 0 5px #fffdf6, inset 0 0 0 7px #f8e8c8, 0 10px 22px -18px rgba(120,90,40,.7);
-}
-@media (prefers-color-scheme: dark){
-  .idiom-frame{background:linear-gradient(180deg,#241f16,#221d15); border-color:#5a4a2a;
-    box-shadow:inset 0 0 0 5px #221d15, inset 0 0 0 7px #3a3120, 0 10px 22px -18px rgba(0,0,0,.9)}
-}
-.if-tag{
-  position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-1.5deg);
-  background:linear-gradient(180deg,#ffe2ea,#ffcfdb); color:#8c2f47; font-size:12.5px; font-weight:900;
-  padding:4px 15px; border-radius:999px; white-space:nowrap; border:1.5px solid #fff;
-  box-shadow:0 4px 10px -6px rgba(160,60,80,.75); letter-spacing:.01em;
-}
-@media (prefers-color-scheme: dark){ .if-tag{background:linear-gradient(180deg,#4a2430,#3d1e28); color:#ffc9d6; border-color:#4a2430} }
-.if-corner{position:absolute; width:26px; height:26px; border-color:#edc98d; border-style:solid; border-width:0; pointer-events:none}
-.if-corner.tl{left:11px; top:11px; border-left-width:2.5px; border-top-width:2.5px; border-radius:10px 0 0 0}
-.if-corner.br{right:11px; bottom:11px; border-right-width:2.5px; border-bottom-width:2.5px; border-radius:0 0 10px 0}
-.idiom-card .hanja{font-size:47px; margin-top:4px; text-shadow:0 2px 0 #fff, 0 6px 12px rgba(180,110,130,.18)}
-.idiom-card .hangul{font-size:28px; margin-top:2px}
-.idiom-card .mean{
-  border:2px solid #f6e3bf; background:linear-gradient(180deg,#fffdf7,#fff8ea);
-  box-shadow:inset 0 2px 0 #fff, 0 3px 8px -7px rgba(120,90,40,.6); border-radius:16px; margin-top:14px;
-}
-@media (prefers-color-scheme: dark){
-  .idiom-card .mean{background:linear-gradient(180deg,#2a2416,#241f14); border-color:#4a3f22; box-shadow:none}
-}
-.idiom-card .ex{margin-top:10px}
-.readbtn{
-  border:3px solid #ffc2d2; border-radius:18px; background:linear-gradient(180deg,#fffdfd,#ffeef3);
-  box-shadow:0 4px 0 #f3bfd0, inset 0 2px 0 #fff; margin-top:16px;
-}
-.readbtn:active{transform:translateY(3px); box-shadow:0 1px 0 #f3bfd0, inset 0 2px 0 #fff}
-.readbtn.done{
-  border-color:#7fd08c; background:linear-gradient(180deg,#f3fff5,#ddf7e3);
-  box-shadow:0 4px 0 #a9ddb3, inset 0 2px 0 #fff; color:var(--leaf-ink);
 }
 
 /* 체크 버튼 · 3D 눌림 */
@@ -1071,14 +878,6 @@ main{gap:16px}
 
 /* 다크 모드 보정 */
 @media (prefers-color-scheme: dark){
-  .readbtn{
-    border-color:#7a4051; background:linear-gradient(180deg,#2b1c23,#241419); color:#ffc9d6;
-    box-shadow:0 4px 0 #3f222b, inset 0 2px 0 rgba(255,255,255,.06);
-  }
-  .readbtn.done{
-    border-color:#2f7f4a; background:linear-gradient(180deg,#1e3a26,#172c1d); color:#9ae7a5;
-    box-shadow:0 4px 0 #1b4a2b, inset 0 2px 0 rgba(255,255,255,.05);
-  }
   .card::before, .card.sun::before, .card.sky::before, .card.leaf::before,
   .card.berry::before, .card.r-done::before{
     background:repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 5px, rgba(255,255,255,.05) 5px 10px), rgba(255,255,255,.08);
@@ -1088,7 +887,6 @@ main{gap:16px}
   .card.sky .card-title .ico{background:linear-gradient(160deg,#1d2833,#18222c)}
   .card.leaf .card-title .ico{background:linear-gradient(160deg,#1e2c20,#18241a)}
   .card.berry .card-title .ico{background:linear-gradient(160deg,#2e1f24,#261a1f)}
-  .idiom-card{background:linear-gradient(180deg,#241a20 0%,#211c16 60%)}
 }
 
 /* 완료 카드 안쪽 여백 */
@@ -1108,8 +906,6 @@ main{gap:16px}
   .card-title .ico{width:38px; height:38px; font-size:20px; border-radius:13px}
   .card{padding:16px 13px 18px}
   .card::before{left:18px; width:52px}
-  .idiom-card .hanja{font-size:42px}
-  .idiom-card .hangul{font-size:25px}
 }
 
 /* ================= 글씨·여백 한 단계 축소 + 여아 캐릭터 ================= */
@@ -1170,25 +966,6 @@ main{gap:16px}
 #viewTodo .hdoodle{width:20px; height:20px}
 #viewTodo .hdoodle svg{width:20px; height:20px}
 
-/* 사자성어 */
-#viewTodo .idiom-frame{padding:17px 12px 12px; border-radius:18px; margin-top:4px}
-#viewTodo .if-tag{font-size:11px; padding:2px 12px; top:-12px}
-#viewTodo .if-corner{width:20px; height:20px}
-#viewTodo .idiom-card .hanja{font-size:35px; letter-spacing:.05em}
-#viewTodo .idiom-card .hangul{font-size:20px; margin-top:2px}
-#viewTodo .idiom-card .mean{font-size:15.5px; line-height:1.55; padding:10px 12px; border-radius:13px; margin-top:10px}
-#viewTodo .idiom-card .ex{
-  font-size:15px; line-height:1.5; margin-top:8px; padding:9px 11px 9px 12px; border-radius:12px;
-  background:linear-gradient(180deg,#fff8e6,#fdf1d8); border:1px solid #f4e4c2; border-left:4px solid #eab86a; color:#6b5230;
-}
-#viewTodo .idiom-card .ex b{color:#b07a25}
-@media (prefers-color-scheme: dark){
-  #viewTodo .idiom-card .ex{background:linear-gradient(180deg,#2f2718,#2a2214); border-color:#4a3f22; border-left-color:#c79a52; color:#ecdcbb}
-  #viewTodo .idiom-card .ex b{color:#f0c680}
-}
-#viewTodo .readbtn{font-size:15.5px; min-height:45px; border-radius:14px; margin-top:11px; border-width:2.5px; gap:6px}
-#viewTodo .readbtn .box{font-size:17px}
-
 /* 할 일 줄 */
 #viewTodo .rows{gap:7px}
 #viewTodo .row{padding:9px 10px; border-radius:16px; gap:9px}
@@ -1226,59 +1003,6 @@ main{gap:16px}
 #viewTodo .day .dd{font-size:10.5px}
 #viewTodo .day .mk{font-size:16px; height:19px}
 #viewTodo .hint{font-size:12.5px}
-
-/* ---------- ✅ 오늘의 할 일 안의 ✍️ 오늘의 한자 카드 ---------- */
-#viewTodo .hanjatcard{padding-top:13px}
-.hjt-tags{margin-left:auto; display:inline-flex; align-items:center; gap:8px; min-width:0}
-.hjt-count{font-size:11.5px; font-weight:900; color:var(--ink-mute); white-space:nowrap; letter-spacing:.01em}
-.hjt-grid{display:grid; gap:11px; grid-template-columns:1fr; align-items:center; min-width:0}
-@media (min-width:560px){
-  .hjt-grid{grid-template-columns:minmax(0,1fr) 214px; gap:15px}
-}
-.hjt-info{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; row-gap:2px; align-items:center; min-width:0}
-.hjt-char{
-  grid-column:1; grid-row:1 / span 2; width:62px; height:62px; display:flex; align-items:center; justify-content:center;
-  border-radius:15px; background:rgba(255,255,255,.94); border:2px dashed #b9dfd1; color:#1c3f34;
-  font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-size:36px; font-weight:700; line-height:1;
-  box-shadow:0 6px 14px -12px rgba(20,70,55,.9);
-}
-@media (prefers-color-scheme: dark){
-  .hjt-char{background:#1d2b25; border-color:#33584b; color:#e9f5ef; box-shadow:none}
-}
-.hjt-read{grid-column:2; grid-row:1; align-self:end; font-family:Jua,Pretendard,sans-serif; font-size:19px; line-height:1.15; color:#16332a}
-@media (prefers-color-scheme: dark){ .hjt-read{color:#eaf6f0} }
-.hjt-mean{grid-column:2; grid-row:2; align-self:start; font-size:13px; font-weight:700; line-height:1.4; color:var(--ink-soft)}
-.hjt-words{grid-column:1 / -1; grid-row:3; display:flex; gap:6px; margin-top:8px; min-width:0}
-.hjt-words .hjword{flex:1 1 0; min-width:0; padding:6px 9px 7px; border-radius:11px}
-.hjt-words .hjword b{font-size:14.5px}
-.hjt-words .hjword small{font-size:10.5px}
-.hanjatcard .hjpad{max-width:206px; border-radius:16px}
-.hanjatcard .hjbtns{max-width:206px}
-.hanjatcard .hjbtn{min-height:38px; font-size:12.5px; border-radius:11px}
-.hanjatcard .hjmsg{font-size:14.5px}
-.hanjatcard .hjhint{font-size:11px}
-@media (max-width:400px){
-  .hjt-char{width:56px; height:56px; font-size:32px}
-  .hjt-read{font-size:17.5px}
-  .hjt-mean{font-size:12.5px}
-  .hanjatcard .hjpad, .hanjatcard .hjbtns{max-width:186px}
-}
-@media (max-width:520px){
-  .hjt-tags .card-sub{order:0; margin-top:0}
-}
-/* 넓은 화면: 사자성어 바로 아래 띠로 놓고, 아래 카드들을 한 줄씩 내림 */
-@media (min-width:760px){
-  #viewTodo .hanjatcard{grid-row:2}
-  #viewTodo .card.r-routine{grid-row:3 / span 2}
-  #viewTodo .card.r-hw{grid-row:3}
-  #viewTodo .card.r-wb{grid-row:4}
-  #viewTodo .card.r-done{grid-row:5}
-  .hanjatcard .hjt-grid{grid-template-columns:minmax(0,1fr) 236px; gap:34px}
-  .hanjatcard .hjt-char{width:86px; height:86px; font-size:50px; border-radius:20px}
-  .hanjatcard .hjt-read{font-size:26px}
-  .hanjatcard .hjt-mean{font-size:14.5px}
-  .hanjatcard .hjpad, .hanjatcard .hjbtns{max-width:236px}
-}
 
 /* 대시보드 캐릭터 카드 */
 .charcard .crit{width:64px}
@@ -1428,15 +1152,6 @@ main{gap:16px}
   .astar.on{color:#3a2c00; background:#ffd93d}
 }
 
-/* 한자·사자성어 세트 표시 */
-.setchip{
-  display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:900;
-  color:var(--berry-ink); background:var(--berry-soft); border:1.5px solid rgba(255,143,163,.55);
-  border-radius:999px; padding:2px 9px; white-space:nowrap; letter-spacing:-.2px;
-}
-.setchip i{font-style:normal; font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme: dark){ .setchip{background:rgba(255,159,177,.12); border-color:rgba(255,159,177,.35)} }
-
 /* 완료했어요! 영역 */
 .donezone{margin-top:14px; border-top:2px dashed var(--line2); padding-top:11px}
 .donezone-head{display:flex; align-items:center; gap:7px; margin-bottom:9px}
@@ -1484,12 +1199,6 @@ button.hc:active{transform:translateY(1px)}
 .hc-head b{font-weight:400}
 .hc-tag{margin-left:auto; font-family:Pretendard,sans-serif; font-size:11.5px; font-weight:900; color:var(--hblue);
   background:var(--hbsoft); border-radius:999px; padding:3px 9px; white-space:nowrap}
-.hc-idiom{background:linear-gradient(158deg,var(--hbsoft),var(--hcard) 72%); border-color:#cadcf0}
-.hc-ihanja{font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-size:34px; font-weight:700; letter-spacing:.06em; color:var(--hblue); line-height:1.2; margin-top:4px}
-.hc-ihangul{font-family:Jua,Pretendard,sans-serif; font-size:21px; color:var(--hink); line-height:1.2}
-.hc-imean{font-size:14.5px; font-weight:700; line-height:1.5; color:var(--hink2); margin-top:4px}
-.hc-iex{font-size:13px; font-weight:700; line-height:1.45; color:#7a5a2c; background:linear-gradient(180deg,#fff8e6,#fdf0d4);
-  border:1px solid #f2dfb4; border-radius:12px; padding:8px 10px; margin-top:6px}
 .hc-empty{font-size:14px; font-weight:800; color:var(--hmute)}
 .hc-go{margin-top:auto; padding-top:8px; font-size:12.5px; font-weight:900; color:var(--hblue); text-align:right}
 .hc-bar{height:12px; border-radius:999px; background:rgba(44,82,130,.10); overflow:hidden; margin:2px 0 2px}
@@ -1523,17 +1232,6 @@ button.hc:active{transform:translateY(1px)}
 .hc-starmiles span.got{background:#ffe066; border-color:#e8a916; color:#5a3f00}
 @media (prefers-color-scheme: dark){ .hc-starmiles span{color:#ffe07a; background:rgba(255,214,61,.12); border-color:rgba(255,214,61,.3)} }
 .hc-starfoot{font-size:13px; font-weight:800; color:var(--hink2)}
-.hc-hjrow{display:flex; align-items:center; gap:12px; margin-top:2px}
-.hc-hjchar{flex:0 0 auto; width:76px; height:76px; display:flex; align-items:center; justify-content:center; border-radius:18px;
-  background:#fffdf8; border:2px dashed #b9dfd1; color:#1c3f34; font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;
-  font-size:46px; font-weight:700; line-height:1}
-@media (prefers-color-scheme: dark){ .hc-hjchar{background:#1d2b25; border-color:#33584b; color:#e9f5ef} }
-.hc-hjinfo b{display:block; font-family:Jua,Pretendard,sans-serif; font-size:20px; font-weight:400; color:var(--hink)}
-.hc-hjinfo p{margin:3px 0 0; font-size:13px; font-weight:700; line-height:1.4; color:var(--hink2)}
-.hc-words{display:flex; gap:6px; flex-wrap:wrap}
-.hc-word{flex:1 1 96px; min-width:0; background:var(--hbg); border-radius:11px; padding:6px 9px 7px}
-.hc-word b{display:block; font-size:14px; font-weight:900; color:var(--hink)}
-.hc-word small{display:block; font-size:11px; font-weight:700; color:var(--hmute); line-height:1.3}
 .hc-weekgrid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; margin-top:2px; align-content:start; align-items:start}
 .hc-day{text-align:center; border-radius:14px; padding:8px 2px 7px; background:var(--hbg); border:2px solid transparent; min-width:0}
 .hc-day.now{border-color:var(--sky); box-shadow:0 0 0 3px rgba(91,192,248,.16)}
@@ -1587,12 +1285,11 @@ button.hc:active{transform:translateY(1px)}
   .hc-week{grid-column:1 / -1}
 }
 @media (min-width:1040px){
-  .hhome{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hc-week{grid-column:span 2}
+  .hhome{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hc-week{grid-column:1 / -1}
   .hdate2{font-size:36px}
   .hhello{font-size:25px}
   .hhero-r svg{width:98px; height:98px}
-  .hc-ihanja{font-size:38px}
   .hc-starn b{font-size:52px}
 }
 
@@ -1609,13 +1306,10 @@ button.hc:active{transform:translateY(1px)}
   #viewTodo .gauge{grid-column:2; margin:0 0 2px; padding:12px 16px 16px}
   #viewTodo main{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start}
   #viewTodo .card.full{grid-column:1 / -1}
-  #viewTodo .card.idiom-card{grid-column:span 1; grid-row:auto}
-  #viewTodo .card.hanjatcard{grid-column:span 2; grid-row:auto}
   #viewTodo .card.r-routine{grid-column:auto; grid-row:auto}
   #viewTodo .card.r-hw{grid-column:auto; grid-row:auto}
   #viewTodo .card.r-wb{grid-column:auto; grid-row:auto}
   #viewTodo .card.r-done{grid-column:1 / -1; grid-row:auto}
-  #viewTodo .hanjatcard .hjt-grid{grid-template-columns:minmax(0,1fr) 236px; gap:28px}
   #viewTodo .starbar{padding:10px 16px 11px}
   #viewTodo .card.r-done .reward-top{grid-template-columns:1fr 1fr; gap:14px}
   .sheet-body{max-width:1080px; padding:18px 24px 40px}
@@ -1892,14 +1586,11 @@ button.hc:active{transform:translateY(1px)}
 /* ---------------------------------------------------------------- utils */
 var K = {
   date:'dtk.date', chk:'dtk.chk.',
-  idiomRead:function(d){return 'dtk.idiomread.'+d;},
   popup:function(d){return 'dtk.popup.'+d;},
   day:function(d){return 'dtk.day.'+d;},
   award:function(d){return 'dtk.award.'+d;},
   coupons:'dtk.coupons', hw:function(d){return 'dtk.hw.'+d;},
   routine:'dtk.routine', wb:function(d){return 'dtk.wb.'+d;},
-  idiomCustom:'dtk.idiom.custom', idiomOver:'dtk.idiom.over', idiomHide:'dtk.idiom.hide',
-  hanjaDone:function(d){return 'dtk.hanja.done.'+d;}, hanjaInk:function(d){return 'dtk.hanja.ink.'+d;},
   target:'dtk.target', pass:'dtk.pass', seed:'dtk.seed',
   stars:'dtk.stars', starPaid:'dtk.starPaid', cele:function(d){return 'dtk.cele.'+d;}
 };
@@ -2073,226 +1764,6 @@ var DEFAULT_WB = {
 var SEED_HW = [];
 var PRAISE = ['참 잘했어요!','최고예요!','멋져요!','짝짝짝!','대단해요!','훌륭해요!','우와! 👍'];
 
-/* 사자성어 (7세 눈높이) */
-var IDIOMS = [
-['一石二鳥','일석이조','한 번에 두 가지 좋은 일이 생기는 것','책도 읽고 스티커도 받으니 일석이조예요!'],
-['苦盡甘來','고진감래','힘든 일이 끝나면 좋은 일이 오는 것','줄넘기가 어려워서 울었는데 매일 연습했더니 이제 스무 번도 넘어요. 고진감래예요!'],
-['三人成虎','삼인성호','여러 사람이 말하면 아닌 것도 진짜처럼 믿는 것','친구 셋이 “우리 반에 유령이 산대” 하면 진짜 있는 것 같아져요. 삼인성호예요!'],
-['十中八九','십중팔구','거의 다, 틀림없이 그렇게 되는 것','우산 없이 나가면 십중팔구 비를 맞아요.'],
-['一心一意','일심일의','마음을 한곳에 꼭 모으는 것','그림 그릴 때 딴생각 없이 한 가지에만 집중하면 일심일의예요.'],
-['家和萬事成','가화만사성','집안이 화목하면 모든 일이 잘 되는 것','우리 집은 저녁마다 다 같이 웃어서 가화만사성이에요.'],
-['大器晩成','대기만성','큰 인물은 늦게 크게 되는 것','글씨가 느린 친구도 매일 조금씩 늘어요. 대기만성일 수 있어요!'],
-['有備無患','유비무환','미리 준비하면 걱정할 일이 없는 것','소풍 전날 가방을 미리 싸 두면 아침에 안 졸려요. 유비무환이에요!'],
-['塞翁之馬','새옹지마','좋은 일인지 나쁜 일인지 알 수 없는 것','놀이터에서 넘어졌는데 그 자리에 예쁜 꽃이 있었어요. 새옹지마예요!'],
-['自業自得','자업자득','내가 한 행동의 결과를 그대로 받는 것','양말을 안 버려서 엄마한테 혼났어요. 자업자득이에요.'],
-['五十步百步','오십보백보','조금 다르지만 결국 똑같다는 뜻','장난감을 침대 밑에 숨기나 소파 뒤에 숨기나 안 치운 건 오십보백보예요!'],
-['百聞不如一見','백문불여일견','백 번 듣는 것보다 한 번 보는 게 나은 것','공룡 책으로만 보다가 박물관에서 진짜 뼈를 보니 백문불여일견이었어요!'],
-['外柔內剛','외유내강','겉은 부드러워도 속은 굳센 것','나는 목소리는 작은데 어려운 친구를 꼭 도와줘요. 외유내강이에요!'],
-['以心傳心','이심전심','말하지 않아도 마음이 통하는 것','단짝이랑 눈만 봐도 같이 놀자는 걸 알아요. 이심전심이에요!'],
-['錦上添花','금상첨화','좋은 일에 더 좋은 일이 겹치는 것','칭찬 스티커를 받았는데 아이스크림까지! 금상첨화였어요.'],
-['雪上加霜','설상가상','어려운 일에 어려운 일이 또 생기는 것','지각했는데 양말까지 다 젖었어요. 설상가상이었어요.'],
-['轉禍爲福','전화위복','나쁜 일이 오히려 좋은 일이 되는 것','넘어져서 무릎이 아팠는데 신발 끈 매는 법을 배웠어요. 전화위복이에요!'],
-['起死回生','기사회생','위기에서 다시 살아나는 것','마지막 한 문제를 맞혀서 시험에 딱 붙었어요! 기사회생이에요.'],
-['表裏不同','표리부동','겉과 속이 다른 것','웃으면서 “괜찮아” 하고 뒤에서 나쁜 말을 하면 표리부동이에요.'],
-['同心協力','동심협력','마음을 모아 힘을 합치는 것','친구들과 힘을 합쳐 블록 성을 완성했어요. 동심협력이에요!'],
-['一心同體','일심동체','여럿이 한마음 한몸이 되는 것','우리 가족은 청소할 때도 넷이 일심동체예요!'],
-['適材適所','적재적소','알맞은 사람을 알맞은 자리에 두는 것','키 큰 친구는 높은 곳, 나는 낮은 곳을 정리해요. 적재적소예요!'],
-['自初至終','자초지종','처음부터 끝까지 다 이야기하는 것','어린 친구가 왜 울었는지 자초지종을 다 물어봤어요.'],
-['始終一貫','시종일관','처음부터 끝까지 한결같은 것','처음부터 끝까지 웃는 얼굴로 인사했어요. 시종일관이에요!'],
-['有始有終','유시유종','시작한 일은 끝까지 해내는 것','퍼즐을 끝까지 다 맞췄어요. 유시유종이에요!'],
-['初志一貫','초지일관','처음 먹은 마음을 끝까지 지키는 것','일기 쓰기가 하기 싫은 날에도 끝까지 썼어요. 초지일관이에요!'],
-['不恥下問','불치하문','모르는 건 아랫사람에게도 부끄러워 말고 묻는 것','모르는 문제를 어린 친구에게도 물어봤어요. 불치하문이에요!'],
-['切磋琢磨','절차탁마','서로 도와 실력을 키우는 것','단짝이랑 피아노를 같이 연습하며 절차탁마했어요.'],
-['愚公移山','우공이산','꾸준히 하면 큰일도 해내는 것','하루에 한 장씩 그렸더니 그림책이 한 권 되었어요. 우공이산이에요!'],
-['水滴石穿','수적석천','작은 힘도 계속하면 큰일을 해내는 것','매일 한 번씩 줄넘기했더니 백 번도 넘어요. 수적석천이에요!'],
-['積土成山','적토성산','작은 노력도 쌓이면 큰일을 이루는 것','작은 블록을 하나하나 모았더니 큰 성이 되었어요. 적토성산이에요!'],
-['積小成大','적소성대','작은 것도 모으면 큰 것이 되는 것','동전을 하나씩 모아서 저금통이 꽉 찼어요. 적소성대예요!'],
-['電光石火','전광석화','눈 깜짝할 사이에 아주 빠른 것','출발 신호가 울리자마자 쌩 달렸어요. 전광석화였어요!'],
-['晴天霹靂','청천벽력','갑자기 벼락처럼 놀라운 일이 생기는 것','맑은 아침에 “소풍 취소”란 말을 듣고 깜짝 놀랐어요. 청천벽력이었어요.'],
-['五里霧中','오리무중','안개 속처럼 어떻게 될지 모르는 것','약속한 놀이터를 못 찾아서 어디로 갈지 오리무중이었어요.'],
-['暗中摸索','암중모색','어둠 속에서 더듬듯 짐작으로 찾는 것','불이 꺼진 방에서 손으로 더듬어 스위치를 찾았어요. 암중모색이에요.'],
-['手不釋卷','수불석권','책을 손에서 놓지 않고 늘 읽는 것','나는 밥 먹을 때도 책을 펴 놓아요. 수불석권이에요!'],
-['讀書三昧','독서삼매','책 읽기에 푹 빠지는 것','재미있는 책을 읽다가 엄마가 불러도 몰랐어요. 독서삼매에 빠졌어요.'],
-['博學多識','박학다식','배운 것도 아는 것도 아주 많은 것','할아버지는 곤충 이름도 다 아시는 박학다식이세요!'],
-['溫故知新','온고지신','옛것을 익혀 새것을 깨닫는 것','지난번에 틀린 문제를 다시 보니 이번엔 맞았어요. 온고지신이에요!'],
-['教學相長','교학상장','가르치고 배우며 함께 자라는 것','친구에게 종이접기를 가르쳐 줬더니 나도 더 잘하게 됐어요. 교학상장이에요!'],
-['空中樓閣','공중누각','이룰 수 없는 생각만 하는 것','우주선을 만들겠다고 말만 하고 안 만들면 공중누각이에요.'],
-['畫龍點睛','화룡점정','마지막에 가장 중요한 것을 더하는 것','그림을 다 그리고 마지막에 반짝이 스티커를 붙였어요. 화룡점정이에요!'],
-['畫蛇添足','화사첨족','잘된 일에 쓸데없는 것을 덧붙여 망치는 것','잘 그린 그림에 괜히 안경을 그려 넣었더니 이상해졌어요. 화사첨족이에요.'],
-['漁夫之利','어부지리','둘이 다툴 때 다른 사람이 이득을 얻는 것','두 친구가 인형을 잡아당기는 사이에 다른 친구가 그 인형을 집어 갔어요. 어부지리였어요.'],
-['狐假虎威','호가호위','남의 힘을 빌려 잘난 척하는 것','“우리 엄마한테 이를 거야” 하고 엄마 힘을 빌려 잘난 척하면 호가호위예요.'],
-['井底之蛙','정저지와','넓은 세상을 모르는 사람','우리 동네가 세상에서 제일 큰 줄 알았어요. 그건 정저지와예요.'],
-['烏合之卒','오합지졸','어수선하게 모인 무리','줄도 안 맞추고 우르르 뛰어가면 오합지졸 같아요.'],
-['過猶不及','과유불급','지나친 것은 모자란 것과 같다는 뜻','놀이터에서 너무 오래 놀았더니 저녁에 너무 피곤했어요. 과유불급이에요.'],
-['大同小異','대동소이','거의 같고 조금만 다른 것','내 크레파스나 친구 크레파스나 색이 거의 같아요. 대동소이예요.'],
-['多多益善','다다익선','많으면 많을수록 좋은 것','친구는 많으면 많을수록 좋으니 다다익선이에요!'],
-['小貪大失','소탐대실','작은 것을 탐내다 큰 것을 잃는 것','사탕 하나 먹으려다 케이크를 다 놓쳤어요. 소탐대실이에요.'],
-['欲速不達','욕속부달','급하게 하려면 오히려 안 되는 것','급하게 쓰면 글씨가 엉망이 돼요. 욕속부달이에요.'],
-['一擧兩得','일거양득','한 번 움직여 두 가지 이득을 얻는 것','걸어서 유치원에 가면 운동도 되고 이야기도 들려요. 일거양득이에요!'],
-['千辛萬苦','천신만고','온갖 어려움을 다 겪는 것','천신만고 끝에 자전거를 혼자 탔어요!'],
-['誠心誠意','성심성의','정성을 다하는 참된 마음','할머니께 성심성의로 편지를 썼어요.'],
-['一日三省','일일삼성','하루에 세 번 내 행동을 돌아보는 것','자기 전에 오늘 한 일을 세 번 생각해 봐요. 일일삼성이에요.'],
-['一日一善','일일일선','하루에 한 번 착한 일을 하는 것','오늘은 쓰레기를 주웠어요. 일일일선!'],
-['無病長壽','무병장수','병 없이 오래오래 사는 것','할머니가 오래오래 건강하시라고 무병장수를 빌었어요.'],
-['破竹之勢','파죽지세','거침없이 힘차게 나아가는 것','우리 팀이 공을 몰고 파죽지세로 달려갔어요!'],
-['風前燈火','풍전등화','바람 앞 등불처럼 위태로운 것','모래 위에 쌓은 성은 파도 한 번에 무너져요. 풍전등화였어요.'],
-['一心不亂','일심불란','마음이 흔들리지 않고 한곳에 모이는 것','옆에서 떠들어도 흔들리지 않고 문제를 풀었어요. 일심불란이에요.'],
-['精神一到','정신일도','마음을 한곳에 모으면 무엇이든 이루는 것','정신일도로 블록을 쌓아 키보다 큰 탑을 만들었어요!'],
-['磨斧作針','마부작침','도끼를 갈아 바늘을 만들 듯 꾸준히 노력하는 것','매일 글씨 연습을 했더니 예쁘게 써져요. 마부작침이에요!'],
-['守株待兔','수주대토','아무것도 안 하고 요행만 바라는 것','아무것도 안 하고 하늘만 보며 “떡이 떨어지면 좋겠다” 하면 수주대토예요.'],
-['杞人之憂','기인지우','일어나지도 않을 일을 걱정하는 것','아직 안 일어난 일을 “큰일 났어” 하고 걱정하면 기인지우예요.'],
-['刻舟求劍','각주구검','상황이 바뀐 걸 모르고 옛날대로 하는 것','규칙이 바뀐 걸 모르고 옛날처럼 하면 각주구검일 수 있어요.'],
-['自相矛盾','자상모순','내 말이 앞뒤가 안 맞는 것','“나는 초콜릿 싫어” 하면서 초콜릿을 다 먹었어요. 자상모순이에요.'],
-['一問一答','일문일답','한 번 묻고 한 번 답하는 것','선생님이 묻고 내가 답하며 일문일답으로 수업했어요.'],
-['有名無實','유명무실','이름만 있고 실제로는 없는 것','이름만 “무적 로봇”이고 팔도 안 움직이면 유명무실해요.'],
-['萬事如意','만사여의','모든 일이 뜻대로 되는 것','새해에는 내 모든 일이 뜻대로 되라고 만사여의를 빌었어요.'],
-['他山之石','타산지석','남의 경험을 보고 배우는 것','친구가 뛰다가 넘어진 걸 보고 조심했어요. 타산지석이에요.'],
-['朝三暮四','조삼모사','말만 바꿔 남을 속여 좋아하게 하는 것','같은 도토리를 아침에 셋, 저녁에 넷이라 말만 바꿔 좋아하게 만들면 조삼모사예요.'],
-['忠言逆耳','충언역이','바른 말은 귀에 거슬린다는 뜻','“먼저 숙제하자”는 엄마 말은 싫지만 나중에 좋아요. 충언역이예요.'],
-['開卷有益','개권유익','책을 펴면 좋은 점이 있다는 뜻','책을 펴면 뭐든 배우니 개권유익이에요. 오늘은 다섯 쪽만 읽어 봐요.'],
-['讀書百遍','독서백편','자꾸 읽으면 뜻이 저절로 통하는 것','어려운 책도 백 번 읽으면 뜻이 보여요. 독서백편이에요.'],
-['名不虛傳','명불허전','소문난 대로 정말 좋은 것','맛집이라고 들었는데 정말 맛있었어요. 명불허전이에요!'],
-['百發百中','백발백중','쏘는 족족 다 맞히는 것','우리 팀 골키퍼는 공을 다 막아요. 백발백중이에요!'],
-['一網打盡','일망타진','한꺼번에 다 잡아 해결하는 것','장난감을 한 번에 다 담아 방을 일망타진으로 정리했어요!'],
-['東問西答','동문서답','묻는 말과 상관없는 대답','“배고파?” 하고 물었더니 “고양이 좋아”라고 했어요. 동문서답이에요.'],
-['東奔西走','동분서주','이리저리 바쁘게 뛰어다니는 것','준비물을 사러 이리저리 뛰어다녔어요. 동분서주했어요.'],
-['左顧右盼','좌고우면','이쪽저쪽 살피며 눈치만 보는 것','이것도 저것도 다 좋아 보여서 좌고우면만 했어요.'],
-['右往左往','우왕좌왕','갈팡질팡 이리저리 헤매는 것','놀이공원에서 엄마를 잃고 우왕좌왕했어요.'],
-['朋友有信','붕우유신','친구 사이엔 믿음이 있어야 하는 것','친구와 한 약속을 꼭 지켰어요. 붕우유신이에요!'],
-['父慈子孝','부자자효','부모는 사랑하고 자식은 효도하는 것','아빠가 아껴 주시고 내가 꼭 안아 드리니 부자자효예요.'],
-['兄弟友愛','형제우애','형제처럼 사이좋게 지내는 것','우리 반 친구들이 다 형제처럼 사이좋아요. 형제우애예요!'],
-['敬老孝親','경로효친','어른을 공경하고 부모에게 효도하는 것','버스에서 할머니께 자리를 드렸어요. 경로효친이에요.'],
-['花鳥風月','화조풍월','꽃과 새와 바람과 달, 자연의 아름다움','봄 들판에서 꽃과 새를 보고 화조풍월을 느꼈어요.'],
-['山紫水明','산자수명','산과 물이 아름다운 것','우리 동네는 산도 물도 예뻐서 산자수명한 고장이에요.'],
-['手足之情','수족지정','손발처럼 가까운 형제의 정','형제는 싸워도 5분 만에 또 손잡아요. 수족지정이에요.'],
-['雪中送炭','설중송탄','어려울 때 꼭 필요한 도움을 주는 것','친구가 아플 때 약을 갖다줬어요. 설중송탄이에요.'],
-['半信半疑','반신반의','반은 믿고 반은 의심하는 것','“진짜 재미있어”란 말을 반신반의하며 해 봤는데 정말 재미있었어요.'],
-['一刻千金','일각천금','짧은 시간도 아주 귀한 것','노는 시간은 일각천금이라서 아껴 써야 해요.'],
-['亡羊補牢','망양보뢰','실수했더라도 지금 바로 고치면 늦지 않다는 뜻','숙제를 놓쳤어도 지금 하면 망양보뢰예요.'],
-['走馬看山','주마간산','대충 후딱 훑어보는 것','책을 후딱후딱 넘기면 기억에 안 남아요. 주마간산이에요.'],
-['明鏡止水','명경지수','거울처럼 맑고 고요한 마음','화가 날 때 숨을 크게 쉬면 마음이 명경지수처럼 맑아져요.'],
-['自信滿滿','자신만만','아주 자신이 넘치는 모습','발표할 때 자신만만하게 큰 목소리로 말했어요.'],
-['一日千秋','일일천추','하루가 천 년 같을 만큼 몹시 기다리는 것','소풍 날을 기다리니 하루가 천 년 같아요. 일일천추예요.'],
-['喜怒哀樂','희로애락','기쁨·화남·슬픔·즐거움 네 가지 마음','기쁘고 화나고 슬프고 즐거운 희로애락이 다 내 마음속에 있어요.'],
-['空前絶後','공전절후','앞에도 뒤에도 없을 만큼 뛰어난 것','그렇게 멋진 공연은 처음 봤어요. 공전절후였어요!'],
-['先見之明','선견지명','앞일을 미리 내다보는 지혜','비가 올 줄 알고 우산을 챙긴 건 선견지명이에요.'],
-['居安思危','거안사위','편안할 때 미리 어려움을 대비하는 것','잘 놀고 있을 때도 다치지 않게 미리 조심해요. 거안사위예요.'],
-['言行一致','언행일치','말한 대로 행동하는 것','“양보할게” 하고 진짜 양보했어요. 언행일치예요!'],
-['惡戰苦鬪','악전고투','몹시 어려운 일을 애써 해내는 것','악전고투 끝에 100조각 퍼즐을 다 맞췄어요!'],
-['名實相符','명실상부','이름과 실제가 꼭 맞는 것','이름 그대로 정말 빠른 달리기 선수예요. 명실상부해요!'],
-['擧一反三','거일반삼','하나를 배워 셋을 아는 것','하나를 배우면 셋을 알아요. 거일반삼이에요!'],
-['三歲之習','삼세지습','세 살 때 버릇이 여든까지 가는 것','세 살 때 배운 인사 버릇은 여든까지 가요. 삼세지습이에요.'],
-['一長一短','일장일단','좋은 점도 있고 나쁜 점도 있는 것','크레파스는 진하게, 색연필은 곱게 칠해져요. 일장일단이 있어요.'],
-['十人十色','십인십색','사람마다 생각과 좋아하는 것이 다른 것','친구마다 좋아하는 놀이가 다 달라요. 십인십색이에요.'],
-['一朝一夕','일조일석','아주 짧은 시간, 하루아침','실력은 하루아침에 안 늘어요. 일조일석에 되는 일이 아니에요.'],
-['百年大計','백년대계','백 년을 내다보는 큰 계획','공부는 백 년을 내다보고 천천히 하는 백년대계예요.'],
-['二者擇一','이자택일','둘 중에 꼭 하나를 고르는 것','아이스크림이랑 사탕 중에 하나만 고르래요. 이자택일이에요.'],
-['四面八方','사면팔방','이쪽저쪽 모든 방향, 사방 곳곳','친구들이 사면팔방에서 우르르 달려왔어요!'],
-['三頭六臂','삼두육비','여러 가지 일을 척척 해내는 것','엄마는 삼두육비처럼 요리도 빨래도 척척 해요!'],
-['七顚八倒','칠전팔도','넘어지고 자빠지며 몹시 애쓰는 것','자전거를 배우며 칠전팔도 넘어졌지만 이제 잘 타요!'],
-['九死一生','구사일생','죽을 뻔하다가 겨우 살아나는 것','미끄러질 뻔했는데 겨우 잡아서 구사일생이었어요.'],
-['緣木求魚','연목구어','될 수 없는 일을 하려는 것','나무에 올라 물고기를 잡으려는 건 연목구어예요.'],
-['海納百川','해납백천','마음이 바다처럼 아주 넓은 것','뭐라고 해도 웃으며 받아 주는 넓은 마음, 해납백천이에요.'],
-['口是心非','구시심비','입으로는 좋다 하는데 마음은 다른 것','“좋아” 하고는 얼굴이 시무룩하면 구시심비예요.'],
-['一目瞭然','일목요연','한 번만 봐도 딱 알아보는 것','정리한 책상을 보니 뭐가 어디 있는지 일목요연해요.'],
-['勝者爲王','승자위왕','이긴 사람이 먼저가 되는 것','가위바위보에서 이긴 사람이 먼저 고르기로 했어요. 승자위왕이에요!'],
-['男女老少','남녀노소','남자와 여자, 어른과 아이까지 모두','운동회에는 남녀노소 다 같이 모여 줄넘기를 했어요.'],
-['孟母三遷','맹모삼천','맹자 어머니가 아이를 위해 세 번 이사한 것','엄마가 나를 위해 좋은 곳을 찾아 주시는 건 맹모삼천이에요.'],
-['難兄難弟','난형난제','누가 더 나은지 모를 만큼 비슷한 것','나랑 단짝이랑 줄넘기 실력이 똑같아서 난형난제예요.'],
-['學校生活','학교생활','학교에서 지내는 하루하루','학교생활이 즐거우면 하루가 다 신나요!'],
-['門前成市','문전성시','문 앞이 시장처럼 북적북적하는 것','우리 집 앞에 빵집이 생기더니 문전성시예요!'],
-['白手成家','백수성가','빈손으로 시작해 집안을 크게 일으키는 것','아무것도 없이 시작해 멋진 집을 지으면 백수성가예요. 자수성가라고도 해요!'],
-['靑出於藍','청출어람','배운 사람이 스승보다 더 나은 것','쪽빛보다 더 푸른 파랑처럼, 내가 가르쳐 준 친구가 나보다 잘 그려요. 청출어람이에요!'],
-['寸鐵殺人','촌철살인','아주 짧은 한마디로 마음을 콕 찌르는 것','선생님이 “여기!” 한마디에 다들 알아들었어요. 촌철살인이었어요.'],
-['大韓民國','대한민국','우리나라의 이름','우리나라 이름은 대한민국이에요. 태극기가 대한민국의 깃발이에요.'],
-['國泰民安','국태민안','나라가 평화롭고 사람들이 편안한 것','모두가 웃으며 사는 국태민안 같은 세상을 바라요.'],
-['孤軍奮鬪','고군분투','혼자서 힘껏 애쓰고 싸우는 것','친구들은 다 쉬는데 나 혼자 퍼즐을 끝까지 맞췄어요. 고군분투였어요!'],
-['南柯一夢','남가일몽','꿈처럼 잠깐 있었다가 사라진 일','놀이터에서 신나게 놀던 게 꿈같아요. 남가일몽 같아요.'],
-['南轅北轍','남원북철','가려는 곳과 반대쪽으로 가는 것','학교에 가야 하는데 반대로 걸어가면 남원북철이에요.'],
-['草船借箭','초선차전','짚으로 만든 배로 적의 화살을 받아 온 지혜','꾀를 내어 어려움을 이겨 내는 건 초선차전 같은 지혜예요.'],
-['竹林七賢','죽림칠현','대나무 숲에서 사이좋게 지낸 일곱 어진 사람','좋아하는 친구들과 숲에서 어울리면 죽림칠현처럼 즐거워요.'],
-['錦繡江山','금수강산','비단처럼 아름다운 산과 강, 우리나라','우리 동네는 산도 물도 예뻐서 금수강산이에요!'],
-['出人頭地','출인두지','여럿 가운데서 쑥 뛰어나게 되는 것','그림을 열심히 그렸더니 상을 받았어요. 출인두지예요!'],
-['先入爲主','선입위주','처음 본 것이 마음에 먼저 남는 것','처음엔 조용한 친구라고 생각했는데 아주 수다쟁이였어요. 선입위주였어요.'],
-['車水馬龍','거수마룡','차와 말이 줄지어 다닐 만큼 아주 북적북적한 것','명절 기차역은 거수마룡처럼 사람이 가득해요.'],
-['犬馬之勞','견마지로','개와 말처럼 힘을 다해 도와주는 수고','친구가 무거운 가방을 들 때 같이 들어 줬어요. 견마지로예요!'],
-['鳥語花香','조어화향','새가 노래하고 꽃이 향기로운 봄 풍경','봄 아침에 새 소리와 꽃 향기가 가득해요. 조어화향이에요.'],
-];
-
-/* 9급 기초 한자 70자 · 2026-12-10 一부터 하루 한 자씩 */
-var HANJA = [
-{hanja:'一', reading:'한 일', meaning:'숫자 1, ‘하나’라는 뜻이에요', words:[{w:'일등', desc:'맨 첫 번째 등수'}, {w:'일층', desc:'첫째 층'}]},
-{hanja:'二', reading:'두 이', meaning:'숫자 2, ‘둘’이라는 뜻이에요', words:[{w:'이층', desc:'둘째 층'}, {w:'이등', desc:'두 번째 등수'}]},
-{hanja:'三', reading:'석 삼', meaning:'숫자 3, ‘셋’이라는 뜻이에요', words:[{w:'삼각형', desc:'세모난 도형'}, {w:'삼층', desc:'셋째 층'}]},
-{hanja:'四', reading:'넉 사', meaning:'숫자 4, ‘넷’이라는 뜻이에요', words:[{w:'사계절', desc:'봄·여름·가을·겨울'}, {w:'사방', desc:'동서남북 네 곳'}]},
-{hanja:'五', reading:'다섯 오', meaning:'숫자 5, ‘다섯’이라는 뜻이에요', words:[{w:'오월', desc:'5월'}, {w:'오층', desc:'다섯째 층'}]},
-{hanja:'六', reading:'여섯 륙', meaning:'숫자 6, ‘여섯’이라는 뜻이에요', words:[{w:'유월', desc:'6월'}, {w:'육십', desc:'예순'}]},
-{hanja:'七', reading:'일곱 칠', meaning:'숫자 7, ‘일곱’이라는 뜻이에요', words:[{w:'칠월', desc:'7월'}, {w:'칠십', desc:'일흔'}]},
-{hanja:'八', reading:'여덟 팔', meaning:'숫자 8, ‘여덟’이라는 뜻이에요', words:[{w:'팔월', desc:'8월'}, {w:'팔십', desc:'여든'}]},
-{hanja:'九', reading:'아홉 구', meaning:'숫자 9, ‘아홉’이라는 뜻이에요', words:[{w:'구월', desc:'9월'}, {w:'구십', desc:'아흔'}]},
-{hanja:'十', reading:'열 십', meaning:'숫자 10, ‘열’이라는 뜻이에요', words:[{w:'십층', desc:'열째 층'}, {w:'십이월', desc:'12월'}]},
-{hanja:'日', reading:'날 일', meaning:'‘날’이나 ‘해’를 뜻해요', words:[{w:'일기', desc:'그날 있었던 일을 적는 것'}, {w:'생일', desc:'태어난 날'}]},
-{hanja:'月', reading:'달 월', meaning:'‘달’을 뜻해요', words:[{w:'월요일', desc:'한 주의 둘째 날'}, {w:'월말', desc:'한 달의 끝'}]},
-{hanja:'火', reading:'불 화', meaning:'‘불’을 뜻해요', words:[{w:'화요일', desc:'한 주의 셋째 날'}, {w:'화산', desc:'불을 뿜는 산'}]},
-{hanja:'水', reading:'물 수', meaning:'‘물’을 뜻해요', words:[{w:'수요일', desc:'한 주의 넷째 날'}, {w:'수영', desc:'물에서 헤엄치는 것'}]},
-{hanja:'木', reading:'나무 목', meaning:'‘나무’를 뜻해요', words:[{w:'목요일', desc:'한 주의 다섯째 날'}, {w:'목재', desc:'나무로 만든 재료'}]},
-{hanja:'金', reading:'쇠 금', meaning:'‘쇠붙이’나 ‘돈’을 뜻해요', words:[{w:'금요일', desc:'한 주의 여섯째 날'}, {w:'황금', desc:'빛나는 금'}]},
-{hanja:'土', reading:'흙 토', meaning:'‘흙’을 뜻해요', words:[{w:'토요일', desc:'한 주의 마지막 날'}, {w:'토지', desc:'땅'}]},
-{hanja:'山', reading:'메 산', meaning:'‘산’을 뜻해요', words:[{w:'등산', desc:'산에 오르는 것'}, {w:'산길', desc:'산으로 난 길'}]},
-{hanja:'川', reading:'내 천', meaning:'‘내’(작은 강)를 뜻해요', words:[{w:'하천', desc:'강보다 작은 물길'}, {w:'청계천', desc:'서울의 물길'}]},
-{hanja:'大', reading:'큰 대', meaning:'‘크다’라는 뜻이에요', words:[{w:'대문', desc:'집의 큰 문'}, {w:'대왕', desc:'큰 임금님'}]},
-{hanja:'小', reading:'작을 소', meaning:'‘작다’라는 뜻이에요', words:[{w:'소문자', desc:'작은 글자'}, {w:'소설', desc:'이야기로 된 책'}]},
-{hanja:'中', reading:'가운데 중', meaning:'‘가운데’를 뜻해요', words:[{w:'중간', desc:'가운데'}, {w:'중국', desc:'이웃 나라 이름'}]},
-{hanja:'上', reading:'위 상', meaning:'‘위’를 뜻해요', words:[{w:'상층', desc:'위쪽 층'}, {w:'지상', desc:'땅 위'}]},
-{hanja:'下', reading:'아래 하', meaning:'‘아래’를 뜻해요', words:[{w:'지하철', desc:'땅 아래로 다니는 기차'}, {w:'하층', desc:'아래쪽 층'}]},
-{hanja:'人', reading:'사람 인', meaning:'‘사람’을 뜻해요', words:[{w:'인형', desc:'사람 모양으로 만든 장난감'}, {w:'인사', desc:'만나고 헤어질 때 하는 예'}]},
-{hanja:'口', reading:'입 구', meaning:'‘입’이나 ‘구멍’을 뜻해요', words:[{w:'입구', desc:'들어가는 곳'}, {w:'출구', desc:'나가는 곳'}]},
-{hanja:'目', reading:'눈 목', meaning:'‘눈’을 뜻해요', words:[{w:'목표', desc:'이루고 싶은 것'}, {w:'제목', desc:'글의 이름'}]},
-{hanja:'耳', reading:'귀 이', meaning:'‘귀’를 뜻해요', words:[{w:'이비인후과', desc:'귀·코·목을 보는 병원'}, {w:'중이염', desc:'귀 속이 아픈 병'}]},
-{hanja:'手', reading:'손 수', meaning:'‘손’을 뜻해요', words:[{w:'수건', desc:'손을 닦는 천'}, {w:'박수', desc:'손뼉 치기'}]},
-{hanja:'足', reading:'발 족', meaning:'‘발’이나 ‘넉넉하다’를 뜻해요', words:[{w:'족구', desc:'발로 하는 공놀이'}, {w:'만족', desc:'마음에 꼭 드는 것'}]},
-{hanja:'心', reading:'마음 심', meaning:'‘마음’을 뜻해요', words:[{w:'중심', desc:'한가운데'}, {w:'안심', desc:'마음을 놓는 것'}]},
-{hanja:'王', reading:'임금 왕', meaning:'‘임금님’을 뜻해요', words:[{w:'왕관', desc:'임금님이 쓰는 모자'}, {w:'왕자', desc:'임금님의 아들'}]},
-{hanja:'天', reading:'하늘 천', meaning:'‘하늘’을 뜻해요', words:[{w:'천사', desc:'하늘에 사는 날개 달린 이'}, {w:'천장', desc:'방의 위쪽'}]},
-{hanja:'女', reading:'계집 녀', meaning:'‘여자’를 뜻해요', words:[{w:'여왕', desc:'임금님인 여자'}, {w:'소녀', desc:'어린 여자아이'}]},
-{hanja:'子', reading:'아들 자', meaning:'‘아들’이나 ‘아이’를 뜻해요', words:[{w:'왕자', desc:'임금님의 아들'}, {w:'의자', desc:'앉는 가구'}]},
-{hanja:'父', reading:'아비 부', meaning:'‘아버지’를 뜻해요', words:[{w:'부모', desc:'아버지와 어머니'}, {w:'부자', desc:'아버지와 아들'}]},
-{hanja:'母', reading:'어미 모', meaning:'‘어머니’를 뜻해요', words:[{w:'모자', desc:'어머니와 아들'}, {w:'고모', desc:'아버지의 여자 형제'}]},
-{hanja:'兄', reading:'형 형', meaning:'‘형’을 뜻해요', words:[{w:'형제', desc:'형과 아우'}, {w:'형님', desc:'형을 높여 부르는 말'}]},
-{hanja:'弟', reading:'아우 제', meaning:'‘아우’(동생)를 뜻해요', words:[{w:'형제', desc:'형과 아우'}, {w:'제자', desc:'스승에게 배우는 사람'}]},
-{hanja:'友', reading:'벗 우', meaning:'‘친구’를 뜻해요', words:[{w:'우정', desc:'친구 사이의 정'}, {w:'붕우', desc:'친구'}]},
-{hanja:'先', reading:'먼저 선', meaning:'‘먼저’를 뜻해요', words:[{w:'선생님', desc:'가르쳐 주는 분'}, {w:'선배', desc:'먼저 다닌 사람'}]},
-{hanja:'生', reading:'날 생', meaning:'‘나다’·‘살다’를 뜻해요', words:[{w:'생일', desc:'태어난 날'}, {w:'학생', desc:'배우는 아이'}]},
-{hanja:'學', reading:'배울 학', meaning:'‘배우다’를 뜻해요', words:[{w:'학교', desc:'배우는 곳'}, {w:'학원', desc:'공부하러 다니는 곳'}]},
-{hanja:'校', reading:'학교 교', meaning:'‘학교’를 뜻해요', words:[{w:'학교', desc:'배우는 곳'}, {w:'교문', desc:'학교의 문'}]},
-{hanja:'門', reading:'문 문', meaning:'‘문’을 뜻해요', words:[{w:'대문', desc:'집의 큰 문'}, {w:'정문', desc:'학교의 앞문'}]},
-{hanja:'白', reading:'흰 백', meaning:'‘희다’를 뜻해요', words:[{w:'백색', desc:'흰색'}, {w:'백지', desc:'아무것도 안 쓴 종이'}]},
-{hanja:'靑', reading:'푸를 청', meaning:'‘푸르다’를 뜻해요', words:[{w:'청색', desc:'푸른색'}, {w:'청바지', desc:'푸른 바지'}]},
-{hanja:'寸', reading:'마디 촌', meaning:'‘마디’나 ‘아주 짧은 것’을 뜻해요', words:[{w:'촌수', desc:'친척이 얼마나 가까운지'}, {w:'촌각', desc:'아주 짧은 시간'}]},
-{hanja:'韓', reading:'나라 한', meaning:'‘나라’를 뜻해요', words:[{w:'한국', desc:'우리나라'}, {w:'대한민국', desc:'우리나라의 이름'}]},
-{hanja:'國', reading:'나라 국', meaning:'‘나라’를 뜻해요', words:[{w:'국가', desc:'나라'}, {w:'외국', desc:'다른 나라'}]},
-{hanja:'民', reading:'백성 민', meaning:'‘백성’(나라 사람)을 뜻해요', words:[{w:'국민', desc:'나라의 사람'}, {w:'시민', desc:'도시에 사는 사람'}]},
-{hanja:'年', reading:'해 년', meaning:'‘해’(한 해)를 뜻해요', words:[{w:'작년', desc:'지난해'}, {w:'내년', desc:'다음 해'}]},
-{hanja:'軍', reading:'군사 군', meaning:'‘군대’를 뜻해요', words:[{w:'군인', desc:'군대에 있는 사람'}, {w:'군대', desc:'싸움을 지키는 사람들'}]},
-{hanja:'東', reading:'동녘 동', meaning:'‘동쪽’을 뜻해요', words:[{w:'동해', desc:'동쪽 바다'}, {w:'동대문', desc:'서울의 동쪽 대문'}]},
-{hanja:'西', reading:'서녘 서', meaning:'‘서쪽’을 뜻해요', words:[{w:'서해', desc:'서쪽 바다'}, {w:'서대문', desc:'서울의 서쪽 대문'}]},
-{hanja:'南', reading:'남녘 남', meaning:'‘남쪽’을 뜻해요', words:[{w:'남극', desc:'지구의 남쪽 끝'}, {w:'남대문', desc:'서울의 남쪽 대문'}]},
-{hanja:'北', reading:'북녘 북', meaning:'‘북쪽’을 뜻해요', words:[{w:'북극', desc:'지구의 북쪽 끝'}, {w:'북한산', desc:'서울 가까운 산'}]},
-{hanja:'花', reading:'꽃 화', meaning:'‘꽃’을 뜻해요', words:[{w:'화분', desc:'꽃을 심는 그릇'}, {w:'무궁화', desc:'우리나라의 꽃'}]},
-{hanja:'草', reading:'풀 초', meaning:'‘풀’을 뜻해요', words:[{w:'초록색', desc:'풀 같은 색'}, {w:'초원', desc:'풀이 무성한 들'}]},
-{hanja:'林', reading:'수풀 림', meaning:'‘숲’을 뜻해요', words:[{w:'산림', desc:'산의 숲'}, {w:'임야', desc:'나무가 많은 땅'}]},
-{hanja:'江', reading:'강 강', meaning:'‘강’을 뜻해요', words:[{w:'한강', desc:'서울의 큰 강'}, {w:'강변', desc:'강가'}]},
-{hanja:'石', reading:'돌 석', meaning:'‘돌’을 뜻해요', words:[{w:'석탑', desc:'돌로 쌓은 탑'}, {w:'보석', desc:'반짝이는 값진 돌'}]},
-{hanja:'出', reading:'날 출', meaning:'‘나가다’를 뜻해요', words:[{w:'출구', desc:'나가는 곳'}, {w:'출발', desc:'길을 나서는 것'}]},
-{hanja:'入', reading:'들 입', meaning:'‘들어가다’를 뜻해요', words:[{w:'입학', desc:'학교에 들어감'}, {w:'입장', desc:'안으로 들어감'}]},
-{hanja:'家', reading:'집 가', meaning:'‘집’을 뜻해요', words:[{w:'가족', desc:'한집에 사는 사람들'}, {w:'가구', desc:'집에 놓는 살림 도구'}]},
-{hanja:'車', reading:'수레 차', meaning:'‘수레’나 ‘차’를 뜻해요', words:[{w:'자동차', desc:'스스로 달리는 차'}, {w:'기차', desc:'긴 차체가 길로 다니는 것'}]},
-{hanja:'空', reading:'빈 공', meaning:'‘비다’·‘하늘’을 뜻해요', words:[{w:'공항', desc:'비행기가 뜨고 내리는 곳'}, {w:'공기', desc:'우리를 둘러싼 기운'}]},
-{hanja:'犬', reading:'개 견', meaning:'‘개’를 뜻해요', words:[{w:'애견', desc:'사랑하는 개'}, {w:'경비견', desc:'집을 지키는 개'}]},
-{hanja:'馬', reading:'말 마', meaning:'‘말’(동물)을 뜻해요', words:[{w:'마차', desc:'말이 끄는 수레'}, {w:'목마', desc:'나무로 만든 말'}]},
-{hanja:'鳥', reading:'새 조', meaning:'‘새’를 뜻해요', words:[{w:'백조', desc:'하얀 큰 새'}, {w:'조류', desc:'새의 무리'}]},
-];
-
 /* ---------------------------------------------------------------- state */
 function getRoutine(){
   var r = lsJSON(K.routine, null);
@@ -2405,20 +1876,14 @@ function hasStarCoupon(kind, round){
 function areaStatus(){
   var m = dayModel();
   return {
-    hanja: m.hanja,
-    idiom: m.idiom,
-    pair: !!(m.hanja && m.idiom),
-    pairN: (m.hanja ? 1 : 0) + (m.idiom ? 1 : 0),
     routine: m.routine.length > 0 && m.routine.every(function(x){ return x.done; }),
     hw: m.hw.length > 0 && m.hw.every(function(x){ return x.done; }),
     wb: m.wb.length > 0 && m.wb.every(function(x){ return x.done; })
   };
 }
-/* 하루 별은 4개 영역(한자·사자성어 세트·아침루틴·오늘의숙제·워크북)을 다 끝낼 때 1개씩
-   — 한자와 사자성어는 둘 다 해야 세트 1개(별 1개)예요 */
+/* 하루 별은 3개 영역(아침루틴·오늘의숙제·워크북)을 다 끝낼 때 1개씩 — 하루 최고 3개 */
 function starUnits(){
   var a = areaStatus(), n = 0;
-  if(a.pair) n++;
   if(a.routine) n++;
   if(a.hw) n++;
   if(a.wb) n++;
@@ -2461,7 +1926,6 @@ function routineDone(it){
   }
   return isChk('r:'+it.id);
 }
-function hanjaDoneToday(){ return lsGet(K.hanjaDone(todayKey()), '0') === '1'; }
 function dayModel(){
   var now = new Date();
   var dow = now.getDay();
@@ -2470,15 +1934,11 @@ function dayModel(){
   });
   var hw = getHW().map(function(h){ return {it:h, done:isChk('h:'+h.id)}; });
   var wb = getWB(dow).map(function(w){ return {it:w, done:isChk('w:'+dow+':'+w.id)}; });
-  /* ✍️ 오늘의 한자 + 📜 사자성어는 '한자·사자성어' 한 세트 — 둘 다 해야 별 1개 */
-  var hanja = hanjaDoneToday();
-  var idiom = lsGet(K.idiomRead(todayKey()), '0') === '1';
-  var total = routine.length + hw.length + wb.length + 1;
+  var total = routine.length + hw.length + wb.length;
   var done = routine.filter(function(x){return x.done;}).length
            + hw.filter(function(x){return x.done;}).length
-           + wb.filter(function(x){return x.done;}).length
-           + ((hanja && idiom) ? 1 : 0);
-  return {dow:dow, routine:routine, hw:hw, wb:wb, hanja:hanja, idiom:idiom, pairDone:(hanja && idiom), total:total, done:done};
+           + wb.filter(function(x){return x.done;}).length;
+  return {dow:dow, routine:routine, hw:hw, wb:wb, total:total, done:done};
 }
 function targetCount(total){
   var t = lsGet(K.target, 'all');
@@ -2505,282 +1965,6 @@ function weekDates(){
   var out = [];
   for(var i=0;i<7;i++) out.push(addDays(mon, i));
   return out;
-}
-
-/* ---------------------------------------------------------------- idioms */
-function idiomAll(){
-  var custom = lsJSON(K.idiomCustom, []);
-  var list = IDIOMS.map(function(a, i){
-    return {id:'b'+i, hanja:a[0], hangul:a[1], mean:a[2], ex:a[3], builtin:true};
-  });
-  if(Array.isArray(custom)) list = list.concat(custom);
-  return list;
-}
-function idiomVisible(){
-  var over = lsJSON(K.idiomOver, {});
-  var hide = lsJSON(K.idiomHide, []);
-  if(!Array.isArray(hide)) hide = [];
-  return idiomAll().filter(function(x){ return hide.indexOf(x.id) === -1; }).map(function(x){
-    if(over && over[x.id]) return {id:x.id, hanja:over[x.id].hanja||x.hanja, hangul:over[x.id].hangul||x.hangul, mean:over[x.id].mean||x.mean, ex:over[x.id].ex||x.ex, builtin:x.builtin};
-    return x;
-  });
-}
-var HANJA_IDIOM = {
-  '一':'一石二鳥', '二':'二者擇一', '三':'三歲之習', '四':'四面八方', '五':'五里霧中',
-  '六':'三頭六臂', '七':'七顚八倒', '八':'十中八九', '九':'九死一生', '十':'十人十色',
-  '日':'一日三省', '月':'花鳥風月', '火':'電光石火', '水':'水滴石穿', '木':'緣木求魚',
-  '金':'一刻千金', '土':'積土成山', '山':'山紫水明', '川':'海納百川', '大':'大同小異',
-  '小':'小貪大失', '中':'百發百中', '上':'雪上加霜', '下':'不恥下問', '人':'三人成虎',
-  '口':'口是心非', '目':'一目瞭然', '耳':'忠言逆耳', '手':'手不釋卷', '足':'畫蛇添足',
-  '心':'以心傳心', '王':'勝者爲王', '天':'晴天霹靂', '女':'男女老少', '子':'父慈子孝',
-  '父':'父慈子孝', '母':'孟母三遷', '兄':'難兄難弟', '弟':'兄弟友愛', '友':'朋友有信',
-  '先':'先見之明', '生':'起死回生', '學':'博學多識', '校':'學校生活', '門':'門前成市',
-  '白':'白手成家', '靑':'靑出於藍', '寸':'寸鐵殺人', '韓':'大韓民國', '國':'國泰民安',
-  '民':'國泰民安', '年':'百年大計', '軍':'孤軍奮鬪', '東':'東問西答', '西':'東奔西走',
-  '南':'南柯一夢', '北':'南轅北轍', '花':'錦上添花', '草':'草船借箭', '林':'竹林七賢',
-  '江':'錦繡江山', '石':'他山之石', '出':'出人頭地', '入':'先入爲主', '家':'家和萬事成',
-  '車':'車水馬龍', '空':'空中樓閣', '犬':'犬馬之勞', '馬':'走馬看山', '鳥':'鳥語花香',
-};
-/* 사자성어가 아니라 '4자 한자어'인 짝 (학교생활 · 대한민국) */
-var HANJA_WORD = {'學校生活':1,'大韓民國':1};
-
-/* 오늘의 한자에 실제로 그 글자가 들어간 사자성어를 짝으로 고른다 */
-function idiomPairedWith(ch){
-  if(!ch) return null;
-  var name = HANJA_IDIOM[ch];
-  if(!name) return null;
-  var vis = idiomVisible(), i;
-  for(i = 0; i < vis.length; i++){ if(vis[i].hanja === name) return vis[i]; }
-  var all = idiomAll();
-  for(i = 0; i < all.length; i++){ if(all[i].hanja === name) return all[i]; }
-  return null;
-}
-/* 지금 보여 주는 사자성어가 오늘의 한자와 짝이면 그 한자를 돌려준다 */
-function hanjaPairOf(id){
-  if(!id) return null;
-  var h = todayHanja();
-  return (h && HANJA_IDIOM[h.hanja] === id.hanja) ? h.hanja : null;
-}
-function todayIdiom(){
-  var h = todayHanja();
-  var paired = idiomPairedWith(h ? h.hanja : null);
-  if(paired) return paired;
-  var list = idiomVisible();
-  if(!list.length) return null;
-  var n = daysFromBase(todayKey());
-  var idx = ((n % list.length) + list.length) % list.length;
-  return list[idx];
-}
-
-/* ---------------------------------------------------------------- 오늘의 한자 (9급 기초) */
-var HANJA_BASE = '2026-12-10';   /* 이 날은 一(한 일) */
-function hanjaIndex(){
-  var n = Math.round((parseKey(todayKey()).getTime() - parseKey(HANJA_BASE).getTime()) / 86400000);
-  return ((n % HANJA.length) + HANJA.length) % HANJA.length;
-}
-function todayHanja(){ return HANJA[hanjaIndex()] || null; }
-
-/* 화면마다 하나씩: 🏠 대시보드(hj) · ✅ 오늘의 할 일(hjt) — 같은 저장 키를 공유한다 */
-function hjMake(prefix){
-  return {
-    prefix:prefix, canvas:null, ctx:null, date:null, down:false, last:null, w:0, saveT:null, measure:null,
-    ids:{canvas:prefix + 'Canvas', guide:prefix + 'Guide', clear:prefix + 'Clear', done:prefix + 'Done', msg:prefix + 'Msg'}
-  };
-}
-var hj = hjMake('hj');
-var hjt = hjMake('hjT');
-var hjPair = [hj, hjt];
-
-function hjDark(){
-  try{ return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }catch(e){ return false; }
-}
-function hjClearPx(o){
-  var c = o.canvas, ctx = o.ctx;
-  if(!c || !ctx) return;
-  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, c.width, c.height); ctx.restore();
-}
-function hjRestoreInk(o){
-  var c = o.canvas;
-  if(!c) return;
-  var date = o.date || todayKey();
-  var src = lsGet(K.hanjaInk(date), '');
-  if(!o.ctx){ try{ o.ctx = c.getContext('2d'); }catch(e){ return; } }
-  if(!src){ hjClearPx(o); return; }
-  var img = new Image();
-  img.onload = function(){
-    if(!o.ctx || !o.canvas || (o.date || todayKey()) !== date) return;
-    hjClearPx(o);
-    o.ctx.save();
-    o.ctx.setTransform(1, 0, 0, 1, 0, 0);
-    o.ctx.drawImage(img, 0, 0, o.canvas.width, o.canvas.height);
-    o.ctx.restore();
-  };
-  img.src = src;
-}
-function hjFit(o){
-  var c = o.canvas;
-  if(!c) return false;
-  var r = c.getBoundingClientRect();
-  var w = Math.round(r.width), hh = Math.round(r.height || r.width);
-  if(w < 40 || hh < 40) return false;
-  var dpr = Math.min(3, window.devicePixelRatio || 1);
-  var pw = Math.round(w * dpr), ph = Math.round(hh * dpr);
-  var changed = (c.width !== pw || c.height !== ph);
-  if(changed){ c.width = pw; c.height = ph; }
-  o.ctx = c.getContext('2d');
-  o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  o.ctx.lineCap = 'round';
-  o.ctx.lineJoin = 'round';
-  var ink = hjDark() ? '#dcebf7' : '#2b4560';
-  o.ctx.strokeStyle = ink;
-  o.ctx.fillStyle = ink;
-  o.ctx.lineWidth = Math.max(4, Math.min(14, w * 0.048));
-  o.w = w;
-  var guide = document.getElementById(o.ids.guide);
-  if(guide){
-    var gs = Math.round(w * 0.72);
-    guide.style.fontSize = gs + 'px';
-    /* 글자 잉크의 가운데가 칸의 한가운데(점선 교차점)에 오도록 세로로 살짝 보정 */
-    try{
-      if(!o.measure) o.measure = document.createElement('canvas').getContext('2d');
-      o.measure.font = '700 ' + gs + 'px "Noto Serif KR","Apple SD Gothic Neo",serif';
-      var mm = o.measure.measureText(guide.textContent || '一');
-      var fbA = mm.fontBoundingBoxAscent, fbD = mm.fontBoundingBoxDescent;
-      var aA = mm.actualBoundingBoxAscent, aD = mm.actualBoundingBoxDescent;
-      var dy = 0;
-      if(fbA != null && fbD != null && aA != null && aD != null){
-        dy = ((fbD - fbA) - (aD - aA)) / 2;
-      }
-      guide.style.transform = 'translateY(' + Math.round(dy) + 'px)';
-    }catch(e){}
-  }
-  return changed;
-}
-function hjPaintDone(){
-  var done = hanjaDoneToday();
-  for(var i=0;i<hjPair.length;i++){
-    var o = hjPair[i];
-    var b = document.getElementById(o.ids.done);
-    var msg = document.getElementById(o.ids.msg);
-    if(b){ b.classList.toggle('on', done); b.textContent = done ? '잘 썼어요! ⭐' : '다 썼어요! ⭐'; }
-    if(msg) msg.hidden = !done;
-  }
-}
-function hjSave(o){
-  var c = o.canvas;
-  if(!c || !o.date) return;
-  try{ lsSet(K.hanjaInk(o.date), c.toDataURL('image/png')); }catch(e){}
-}
-function hjSaveSoon(o){
-  if(o.saveT) clearTimeout(o.saveT);
-  o.saveT = setTimeout(function(){ o.saveT = null; hjSave(o); }, 600);
-}
-function renderHanja(){
-  var h = todayHanja();
-  var c = document.getElementById('hjCanvas');
-  if(!h || !c) return;
-  hj.canvas = c;
-  var t = todayKey();
-  var dateChanged = (hj.date !== t);
-  hj.date = t;
-
-  document.getElementById('hjChar').textContent = h.hanja;
-  document.getElementById('hjGuide').textContent = h.hanja;
-  document.getElementById('hjRead').textContent = h.reading;
-  document.getElementById('hjMeaning').textContent = h.meaning;
-  var wh = '';
-  (h.words || []).forEach(function(w){
-    wh += '<div class="hjword"><b>' + esc(w.w) + '</b><small>' + esc(w.desc) + '</small></div>';
-  });
-  document.getElementById('hjWords').innerHTML = wh;
-  document.getElementById('hjCount').textContent = (hanjaIndex() + 1) + ' / ' + HANJA.length + '자';
-
-  var changed = hjFit(hj);
-  if(dateChanged || changed) hjRestoreInk(hj);
-  hjPaintDone();
-}
-/* ✅ 오늘의 할 일 탭의 한자 카드: renderMain이 다시 그릴 때마다 새로 붙는다 */
-function hjMountTodo(){
-  var c = document.getElementById('hjTCanvas');
-  if(!c) return;
-  hjt.canvas = c;
-  hjt.date = todayKey();
-  hjFit(hjt);
-  hjRestoreInk(hjt);
-  hjPaintDone();
-  hjBindOne(hjt);
-}
-function hjBindOne(o){
-  var c = document.getElementById(o.ids.canvas);
-  if(!c || c.getAttribute('data-bound') === '1') return;
-  c.setAttribute('data-bound', '1');
-  o.canvas = c;
-
-  c.addEventListener('pointerdown', function(e){
-    if(!o.ctx) hjFit(o);
-    if(!o.ctx) return;
-    e.preventDefault();
-    try{ c.setPointerCapture(e.pointerId); }catch(err){}
-    o.down = true;
-    var r = c.getBoundingClientRect();
-    var p = {x:e.clientX - r.left, y:e.clientY - r.top};
-    o.last = p;
-    o.ctx.beginPath();
-    o.ctx.moveTo(p.x, p.y);
-    o.ctx.lineTo(p.x + 0.1, p.y + 0.1);
-    o.ctx.stroke();
-  });
-  c.addEventListener('pointermove', function(e){
-    if(!o.down || !o.ctx) return;
-    e.preventDefault();
-    var r = c.getBoundingClientRect();
-    var p = {x:e.clientX - r.left, y:e.clientY - r.top};
-    var l = o.last || p;
-    var mx = (l.x + p.x) / 2, my = (l.y + p.y) / 2;
-    o.ctx.beginPath();
-    o.ctx.moveTo(l.x, l.y);
-    o.ctx.quadraticCurveTo(l.x, l.y, mx, my);
-    o.ctx.stroke();
-    o.last = p;
-    hjSaveSoon(o);
-  });
-  function end(){
-    if(!o.down) return;
-    o.down = false;
-    o.last = null;
-    if(o.saveT){ clearTimeout(o.saveT); o.saveT = null; }
-    hjSave(o);
-  }
-  c.addEventListener('pointerup', end);
-  c.addEventListener('pointercancel', end);
-
-  var clr = document.getElementById(o.ids.clear);
-  if(clr) clr.addEventListener('click', function(){
-    hjClearPx(o);
-    if(o.date) lsDel(K.hanjaInk(o.date));
-  });
-  var dbtn = document.getElementById(o.ids.done);
-  if(dbtn) dbtn.addEventListener('click', function(ev){ toggleHanjaDone(ev); });
-}
-function hjBind(){ hjBindOne(hj); }
-window.addEventListener('resize', function(){
-  for(var i=0;i<hjPair.length;i++){
-    var o = hjPair[i];
-    if(!o.canvas) continue;
-    if(hjFit(o)) hjRestoreInk(o);
-  }
-});
-/* 오늘의 한자 완료 체크 — 대시보드·할 일 탭 어느 쪽에서 눌러도 같은 값 */
-function toggleHanjaDone(ev){
-  var prev = starUnits();
-  var pt = ptOf(ev, ev && ev.currentTarget);
-  var t = todayKey();
-  var on = lsGet(K.hanjaDone(t), '0') === '1';
-  if(on){ lsDel(K.hanjaDone(t)); }
-  else { lsSet(K.hanjaDone(t), '1'); toast('한자까지 다 썼어요! ⭐'); }
-  hjPaintDone();
-  afterChange({prev:prev, pt:pt});
-  renderHMini();
 }
 
 /* ---------------------------------------------------------------- render */
@@ -2857,15 +2041,6 @@ function areaStarBadge(done, left, has){
   if(done) return '<span class="astar on" title="이 영역 완수! 별 1개 받았어요">⭐ +1 받았어요</span>';
   if(left === 1) return '<span class="astar near" title="한 개만 더 하면 별 1개!">⭐ 1개 남았어요!</span>';
   return '<span class="astar" title="이 영역을 모두 끝내면 별 1개">모두 하면 ⭐+1</span>';
-}
-/* ✍️ 한자 + 📜 사자성어 = 한 세트: 둘 다 완료해야 별 1개 */
-function pairStarBadge(n, both){
-  if(both) return '<span class="astar on" title="한자·사자성어 세트 완수! 별 1개 받았어요">⭐ +1 받았어요</span>';
-  if(n >= 1) return '<span class="astar near" title="둘 중 하나만 더 하면 별 1개!">⭐ 1개 남았어요!</span>';
-  return '<span class="astar" title="한자와 사자성어를 둘 다 하면 별 1개">둘 다 하면 ⭐+1</span>';
-}
-function setChip(n){
-  return '<span class="setchip" title="오늘의 한자·사자성어는 한 세트예요">🧩 세트 <i>' + n + '/2</i></span>';
 }
 /* 체크한 항목은 아래 '완료했어요!' 영역으로, 남은 일만 위에 */
 function rowsWithDone(list, makeHtml, emptyMsg, allMsg){
@@ -3192,59 +2367,6 @@ function renderMain(){
   var t = todayKey();
   var html = '';
 
-  /* 0) idiom — 오늘의 한자가 들어간 사자성어를 짝으로 보여 준다 */
-  var id = todayIdiom();
-  var read = lsGet(K.idiomRead(t),'0') === '1';
-  var pairCh = hanjaPairOf(id);
-  var idSub = pairCh ? ('한자 ' + pairCh + ' 짝꿍') : '하루 하나';
-  if(pairCh && id && HANJA_WORD[id.hanja]) idSub = '4자 한자어 · 한자 ' + pairCh;
-  html += '<section class="card berry full idiom-card">';
-  html += '<div class="card-head"><h2 class="card-title"><span class="ico">📜</span>오늘의 사자성어</h2>'
-       + doodle('spark') + '<span class="card-sub">' + esc(idSub) + '</span>' + setChip(aSt.pairN) + pairStarBadge(aSt.pairN, aSt.pair) + '</div>';
-  if(!id){
-    html += '<div class="empty">등록된 사자성어가 없어요. 부모 관리에서 추가해 주세요.</div>';
-  } else {
-    html += '<div class="idiom-frame"><span class="if-corner tl"></span><span class="if-corner br"></span>'
-         + '<div class="if-tag">' + (pairCh ? '한자 짝꿍 낱말 카드' : '오늘의 낱말 카드') + '</div><div class="idiom-wrap">';
-    html += '<div class="hanja">' + esc(id.hanja) + '</div>';
-    html += '<div class="hangul">' + esc(id.hangul) + '</div>';
-    html += '<div class="mean">' + esc(id.mean) + '</div>';
-    html += '<div class="ex"><b>예시:</b> ' + esc(id.ex) + '</div>';
-    html += '<button class="readbtn' + (read?' done':'') + '" data-act="idiomRead" type="button">'
-         + '<span class="box">' + (read?'☑':'☐') + '</span>' + (read ? '잘 읽었어요! ⭐' : '따라 읽기') + '</button>';
-    html += '</div></div>';
-  }
-  html += '</section>';
-
-  /* 0-b) ✍️ 오늘의 한자 */
-  var hjd = todayHanja();
-  if(hjd){
-    var hd = hanjaDoneToday();
-    html += '<section class="card berry full hanjatcard">';
-    html += '<div class="card-head"><h2 class="card-title"><span class="ico">✍️</span>오늘의 한자</h2>'
-         + '<span class="hjt-tags"><span class="card-sub">9급 기초</span>'
-         + '<span class="hjt-count">' + (hanjaIndex() + 1) + ' / ' + HANJA.length + '자</span></span>'
-         + setChip(aSt.pairN) + pairStarBadge(aSt.pairN, aSt.pair) + '</div>';
-    html += '<div class="hjt-grid">';
-    html += '<div class="hjt-info"><div class="hjt-char">' + esc(hjd.hanja) + '</div>'
-         + '<div class="hjt-read">' + esc(hjd.reading) + '</div>'
-         + '<div class="hjt-mean">' + esc(hjd.meaning) + '</div>'
-         + '<div class="hjt-words">';
-    (hjd.words || []).forEach(function(w){
-      html += '<div class="hjword"><b>' + esc(w.w) + '</b><small>' + esc(w.desc) + '</small></div>';
-    });
-    html += '</div></div>';
-    html += '<div class="hjwrite">'
-         + '<div class="hjpad"><i class="hjline v" aria-hidden="true"></i><i class="hjline h" aria-hidden="true"></i>'
-         + '<span class="hjguide" id="hjTGuide" aria-hidden="true">' + esc(hjd.hanja) + '</span>'
-         + '<canvas id="hjTCanvas" aria-label="오늘의 한자를 손가락으로 따라 쓰는 칸"></canvas></div>'
-         + '<div class="hjbtns"><button class="hjbtn ghost" type="button" id="hjTClear">🧽 지우기</button>'
-         + '<button class="hjbtn' + (hd ? ' on' : '') + '" type="button" id="hjTDone">' + (hd ? '잘 썼어요! ⭐' : '다 썼어요! ⭐') + '</button></div>'
-         + '<div class="hjmsg" id="hjTMsg"' + (hd ? '' : ' hidden') + '>참 잘 썼어요! ⭐</div>'
-         + '<div class="hjhint">옅은 글씨 위를 손가락으로 따라 써 보세요</div>'
-         + '</div></div></section>';
-  }
-
   /* 1) routine */
   html += '<section class="card sun r-routine">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">🌅</span>아침 루틴</h2>'
@@ -3330,7 +2452,6 @@ function renderMain(){
   html += '</section>';
 
   mainEl.innerHTML = html;
-  hjMountTodo();
   if(justUid){
     var jr = mainEl.querySelector('[data-toggle="' + cssEsc(justUid) + '"]');
     if(jr && jr.className.indexOf('done') !== -1){
@@ -3416,7 +2537,6 @@ var ptab = 'hw';
 var noticeText = '';
 var candList = [];
 var wbEditDay = 1;
-var idiomSearch = '';
 
 function renderParent(){
   var h = '';
@@ -3507,38 +2627,6 @@ function parentItemsHtml(){
   }
   h += '<div class="btnrow"><button class="btn ghost" data-pact="addwb">＋ ' + DOW_KR[wbEditDay] + '요일 워크북 추가</button></div></div>';
 
-  h += parentIdiomsHtml();
-  return h;
-}
-
-function parentIdiomsHtml(){
-  var all = idiomAll();
-  var over = lsJSON(K.idiomOver, {});
-  var hide = lsJSON(K.idiomHide, []);
-  if(!Array.isArray(hide)) hide = [];
-  var h = '';
-  h += '<div class="pblock"><h3>📜 사자성어 (' + (all.length - hide.length) + '개 사용 중)</h3>';
-  h += '<p class="hint">그날 배우는 한자가 들어간 사자성어를 함께 보여 줘요. 고치거나 숨길 수 있어요(짝꿍 성어는 숨어 있어도 그날은 보여요).</p>';
-  h += '<div class="searchbox"><input class="inp" id="idiomSearch" placeholder="🔍 사자성어 찾기" value="' + esc(idiomSearch) + '"></div>';
-  h += '<div class="btnrow" style="margin:0 0 8px">';
-  h += '<button class="btn ghost sm" data-pact="addidiom">＋ 새 사자성어</button>';
-  if(hide.length) h += '<button class="btn ghost sm" data-pact="unhideall">↩ 숨긴 ' + hide.length + '개 되돌리기</button>';
-  h += '</div><div class="idiomlist">';
-  var q = idiomSearch.trim();
-  var shown = 0;
-  all.forEach(function(x){
-    if(hide.indexOf(x.id) !== -1) return;
-    var ov = over && over[x.id];
-    var view = ov ? {hanja:(ov.hanja||x.hanja), hangul:(ov.hangul||x.hangul)} : x;
-    var label = view.hanja + ' ' + view.hangul;
-    if(q && label.indexOf(q) === -1 && (x.mean||'').indexOf(q) === -1) return;
-    shown++;
-    h += '<div class="idiomrow"><div class="iname"><b>' + esc(label) + '</b><small>' + esc(x.mean) + '</small></div>'
-       + '<button class="iconbtn" data-pact="editidiom" data-id="' + esc(x.id) + '">✏️</button>'
-       + '<button class="iconbtn del" data-pact="delidiom" data-id="' + esc(x.id) + '">🗑</button></div>';
-  });
-  if(!shown) h += '<p class="hint">찾는 사자성어가 없어요.</p>';
-  h += '</div></div>';
   return h;
 }
 
@@ -3548,7 +2636,7 @@ function parentSettingsHtml(){
   var st = getStars(), stProg = starProgOf(st), stRound = starRoundOf(st);
   var h = '';
   h += '<div class="pblock"><h3>⭐ 별 저금통</h3>'
-     + '<p class="hint">한자·사자성어 세트 · 아침 루틴 · 오늘의 숙제 · 오늘의 워크북, 이 4개 영역을 하나씩 <b>모두 끝낼 때</b> 별 1개가 쌓여요(하루 최고 4개). 한자와 사자성어는 둘 다 해야 세트 1개로 별 1개예요. 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
+     + '<p class="hint">아침 루틴 · 오늘의 숙제 · 오늘의 워크북, 이 3개 영역을 하나씩 <b>모두 끝낼 때</b> 별 1개가 쌓여요(하루 최고 3개). 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
      + '<div class="staradmin"><b>' + st + '</b><small>개 · ' + stRound + '회차 (' + stProg + ' / ' + STAR_GOAL + ')</small></div>'
      + '<div class="btnrow"><button class="btn ghost" data-pact="starMinus">− 별 1개</button><button class="btn leaf" data-pact="starPlus">＋ 보너스 별 1개</button></div></div>';
 
@@ -3906,36 +2994,6 @@ parentBody.addEventListener('click', function(e){
     renderMain();
     return;
   }
-  if(act === 'addidiom'){ editIdiomModal(null); return; }
-  if(act === 'editidiom'){ editIdiomModal(el.getAttribute('data-id')); return; }
-  if(act === 'delidiom'){
-    var iid = el.getAttribute('data-id');
-    var all = idiomAll();
-    var item = all.filter(function(x){ return x.id === iid; })[0];
-    askModal('이 사자성어를 목록에서 뺄까요?', (item ? item.hanja + ' ' + item.hangul : ''), function(ok){
-      if(!ok) return;
-      if(iid.charAt(0) === 'b'){
-        var hide = lsJSON(K.idiomHide, []);
-        if(!Array.isArray(hide)) hide = [];
-        if(hide.indexOf(iid) === -1) hide.push(iid);
-        lsSetJSON(K.idiomHide, hide);
-      } else {
-        var custom = (lsJSON(K.idiomCustom, []) || []).filter(function(x){ return x.id !== iid; });
-        lsSetJSON(K.idiomCustom, custom);
-      }
-      renderParent();
-      renderMain();
-      toast('목록에서 뺐어요');
-    });
-    return;
-  }
-  if(act === 'unhideall'){
-    lsSetJSON(K.idiomHide, []);
-    renderParent();
-    renderMain();
-    toast('숨긴 사자성어를 되돌렸어요');
-    return;
-  }
   if(act === 'targetAll'){ lsSet(K.target, 'all'); renderParent(); renderMain(); toast('전체 완료로 바꿨어요'); return; }
   if(act === 'savetarget'){
     var num = document.getElementById('targetNum');
@@ -3966,37 +3024,6 @@ parentBody.addEventListener('input', function(e){
     var i = Number(el.getAttribute('data-cand'));
     candList[i] = el.value;
     return;
-  }
-  if(el && el.id === 'idiomSearch'){
-    idiomSearch = el.value;
-    /* re-render only the list, keep focus */
-    var pos = el.selectionStart;
-    var container = el.closest('.pblock');
-    if(container){
-      var q = idiomSearch.trim();
-      var listEl = container.querySelector('.idiomlist');
-      if(listEl){
-        var h = '';
-        var all = idiomAll(), over = lsJSON(K.idiomOver, {}), hide = lsJSON(K.idiomHide, []);
-        if(!Array.isArray(hide)) hide = [];
-        var shown = 0;
-        all.forEach(function(x){
-          if(hide.indexOf(x.id) !== -1) return;
-          var ov = over && over[x.id];
-          var view = ov ? {hanja:(ov.hanja||x.hanja), hangul:(ov.hangul||x.hangul)} : x;
-          var label = view.hanja + ' ' + view.hangul;
-          if(q && label.indexOf(q) === -1 && (x.mean||'').indexOf(q) === -1) return;
-          shown++;
-          h += '<div class="idiomrow"><div class="iname"><b>' + esc(label) + '</b><small>' + esc(x.mean) + '</small></div>'
-             + '<button class="iconbtn" data-pact="editidiom" data-id="' + esc(x.id) + '">✏️</button>'
-             + '<button class="iconbtn del" data-pact="delidiom" data-id="' + esc(x.id) + '">🗑</button></div>';
-        });
-        if(!shown) h = '<p class="hint">찾는 사자성어가 없어요.</p>';
-        listEl.innerHTML = h;
-        el.focus();
-        try{ el.setSelectionRange(pos, pos); }catch(err){}
-      }
-    }
   }
 });
 
@@ -4077,47 +3104,6 @@ function editWbModal(idx){
     ]
   });
 }
-function editIdiomModal(id){
-  var all = idiomAll();
-  var over = lsJSON(K.idiomOver, {});
-  var item = id ? all.filter(function(x){ return x.id === id; })[0] : null;
-  var base = item || {hanja:'', hangul:'', mean:'', ex:''};
-  if(item && over && over[item.id]) base = {hanja:(over[item.id].hanja||item.hanja), hangul:(over[item.id].hangul||item.hangul), mean:(over[item.id].mean||item.mean), ex:(over[item.id].ex||item.ex)};
-  showModal({
-    title: id ? '사자성어 고치기' : '사자성어 추가',
-    body:'<div class="field"><label>한자</label><input class="inp" id="ih" value="' + esc(base.hanja) + '"></div>'
-       + '<div class="field"><label>한글 읽기</label><input class="inp" id="ik" value="' + esc(base.hangul) + '"></div>'
-       + '<div class="field"><label>쉬운 뜻</label><input class="inp" id="im" value="' + esc(base.mean) + '"></div>'
-       + '<div class="field"><label>예시 문장</label><input class="inp" id="ie" value="' + esc(base.ex) + '"></div>',
-    buttons:[
-      {label:'취소', kind:'ghost'},
-      {label:'저장', kind:'primary', onClick: function(vv){
-        var h = String(vv.ih || '').trim();
-        var k = String(vv.ik || '').trim();
-        var m = String(vv.im || '').trim();
-        var x = String(vv.ie || '').trim();
-        if(!h || !k || !m){ toast('한자·한글·뜻을 채워 주세요'); return; }
-        if(id){
-          if(id.charAt(0) === 'b'){
-            over[id] = {hanja:h, hangul:k, mean:m, ex:x};
-            lsSetJSON(K.idiomOver, over);
-          } else {
-            var custom = lsJSON(K.idiomCustom, []);
-            custom = custom.map(function(c){ return c.id === id ? {id:id, hanja:h, hangul:k, mean:m, ex:x} : c; });
-            lsSetJSON(K.idiomCustom, custom);
-          }
-        } else {
-          var c2 = lsJSON(K.idiomCustom, []);
-          c2.push({id:'u'+Date.now(), hanja:h, hangul:k, mean:m, ex:x});
-          lsSetJSON(K.idiomCustom, c2);
-        }
-        renderParent();
-        renderMain();
-        toast('저장했어요');
-      }}
-    ]
-  });
-}
 
 /* ---------------------------------------------------------------- coupon use */
 document.addEventListener('click', function(e){
@@ -4129,16 +3115,6 @@ document.addEventListener('click', function(e){
   if(act === 'closeCoupons'){ closeCoupons(); return; }
   if(act === 'parent'){ openParentGate(); return; }
   if(act === 'closeParent'){ closeParent(); return; }
-  if(act === 'idiomRead'){
-    var prev = starUnits();
-    var pt = ptOf(e, el);
-    var t = todayKey();
-    var on = lsGet(K.idiomRead(t),'0') === '1';
-    if(on){ lsDel(K.idiomRead(t)); }
-    else { lsSet(K.idiomRead(t), '1'); toast('잘 읽었어요! ⭐'); }
-    afterChange({prev:prev, pt:pt});
-    return;
-  }
   if(act === 'useCoupon'){
     var cid = el.getAttribute('data-id');
     var coupons = getCoupons();
@@ -4276,11 +3252,9 @@ function renderHomeBody(){
   if(!box) return;
   var now = new Date(), t = todayKey();
   var m = dayModel(), aSt = areaStatus();
-  var id = todayIdiom(), hjx = todayHanja();
   var stars = getStars(), nx = starNextInfo(), round = starRoundOf(stars), prog = starProgOf(stars);
   var cpN = getCoupons().filter(function(c){ return !c.used; }).length;
   var pct = m.total ? Math.round(m.done / m.total * 100) : 0;
-  var pairCh = hanjaPairOf(id);
   var rTotal = m.routine.length, rDone = m.routine.filter(function(x){ return x.done; }).length;
   var hDone = m.hw.filter(function(x){ return x.done; }).length;
   var wDone = m.wb.filter(function(x){ return x.done; }).length;
@@ -4301,26 +3275,11 @@ function renderHomeBody(){
 
   h += '<div class="hhome">';
 
-  /* 1) 오늘의 사자성어 */
-  h += '<button class="hcard hc hc-idiom" type="button" data-hact="gotoTodo">'
-     + '<div class="hc-head"><span class="hci">📜</span><b>오늘의 사자성어</b>'
-     + (pairCh ? '<span class="hc-tag">한자 ' + esc(pairCh) + ' 짝꿍</span>' : '') + '</div>';
-  if(id){
-    h += '<div class="hc-ihanja">' + esc(id.hanja) + '</div>'
-       + '<div class="hc-ihangul">' + esc(id.hangul) + '</div>'
-       + '<div class="hc-imean">' + esc(id.mean) + '</div>'
-       + '<div class="hc-iex">' + esc(id.ex) + '</div>';
-  } else {
-    h += '<div class="hc-empty">등록된 사자성어가 없어요.</div>';
-  }
-  h += '<div class="hc-go">따라 읽으러 가기 ›</div></button>';
-
   /* 2) 오늘의 할 일 요약 */
   h += '<div class="hcard hc hc-today">'
      + '<div class="hc-head"><span class="hci">✅</span><b>오늘의 할 일</b><span class="hc-tag">' + m.done + ' / ' + m.total + '</span></div>'
      + '<div class="hc-bar"><i style="width:' + pct + '%"></i></div>'
      + '<div class="hc-areas">'
-     + hAreaRow('✍️', '한자·사자성어 세트', aSt.pair, (aSt.pairN || 0) + ' / 2')
      + hAreaRow('🌅', '아침 루틴', aSt.routine, rDone + ' / ' + rTotal)
      + hAreaRow('🎒', '오늘의 숙제', aSt.hw, hDone + ' / ' + m.hw.length)
      + hAreaRow('📚', '오늘의 워크북', aSt.wb, wDone + ' / ' + m.wb.length)
@@ -4340,21 +3299,7 @@ function renderHomeBody(){
      + '<div class="hc-starfoot">쓸 수 있는 쿠폰 <b>' + cpN + '장</b></div>'
      + '<button class="hc-btn" type="button" data-act="coupons">쿠폰함 열기 ›</button></div>';
 
-  /* 4) 오늘의 한자 */
-  h += '<button class="hcard hc hc-hanja" type="button" data-hact="gotoTodo">'
-     + '<div class="hc-head"><span class="hci">✍️</span><b>오늘의 한자</b><span class="hc-tag">' + (hanjaIndex()+1) + ' / ' + HANJA.length + '자</span></div>';
-  if(hjx){
-    h += '<div class="hc-hjrow"><div class="hc-hjchar">' + esc(hjx.hanja) + '</div>'
-       + '<div class="hc-hjinfo"><b>' + esc(hjx.reading) + '</b><p>' + esc(hjx.meaning) + '</p></div></div>';
-    h += '<div class="hc-words">';
-    (hjx.words || []).forEach(function(w){
-      h += '<span class="hc-word"><b>' + esc(w.w) + '</b><small>' + esc(w.desc) + '</small></span>';
-    });
-    h += '</div>';
-  }
-  h += '<div class="hc-go">따라 쓰러 가기 ›</div></button>';
-
-  /* 5) 이번 주 계획 (쪽수 표시 없이 요일·완료만) */
+  /* 4) 이번 주 계획 (쪽수 표시 없이 요일·완료만) */
   h += '<div class="hcard hc hc-week">'
      + '<div class="hc-head"><span class="hci">🗓️</span><b>이번 주 계획</b><span class="hc-tag">이번 주</span></div>'
      + '<div class="hc-weekgrid">';
@@ -4373,7 +3318,7 @@ function renderHomeBody(){
      + '<button class="hc-btn ghost" type="button" data-act="parent">부모 관리</button>'
      + '</div></div>';
 
-  /* 6) 유치원 · 초등학교 소식 & 준비물 한눈에 */
+  /* 5) 유치원 · 초등학교 소식 & 준비물 한눈에 */
   h += noticesCardHtml();
 
   h += '</div>';  /* /hhome */
@@ -4975,7 +3920,7 @@ function switchView(v){
   }
   try{ window.scrollTo(0, 0); }catch(e){}
   if(v === 'todo'){ renderMain(); renderStarUI(); }
-  else { renderHome(); hjRestoreInk(hj); }
+  else { renderHome(); }
 }
 
 /* ---------------- 모달: 하루 일정 ---------------- */
@@ -5242,7 +4187,6 @@ function boot(){
   syncSuppress = true;
   init();
   homeSeed();
-  hjBind();
   catInit();
   renderCatUI();
   switchView('home');
@@ -5253,13 +4197,14 @@ function boot(){
   document.addEventListener('visibilitychange', function(){
     if(!document.hidden) syncPullNow();
   });
-  /* 자정이 지나면 오늘의 한자가 다음 자로 자동으로 바뀝니다 (두 화면 모두) */
-  var hjDay = todayKey();
+  /* 자정이 지나면 새 날짜로 화면을 다시 그립니다 */
+  var watchedDay = todayKey();
   setInterval(function(){
     var t = todayKey();
-    if(t === hjDay) return;
-    hjDay = t;
-    if(hView === 'home') renderHanja(); else renderMain();
+    if(t === watchedDay) return;
+    watchedDay = t;
+    rolloverDate();
+    if(hView === 'home') renderHome(); else renderMain();
     renderHMini();
   }, 60000);
   loadHomeworkJson();
