@@ -368,6 +368,7 @@
     .date{font-size:38px}
     main{grid-template-columns:1fr 1fr; gap:16px; grid-auto-rows:min-content}
     .card.full{grid-column:1 / -1}
+    .card.r-bg{grid-column:1 / -1; grid-row:1}
     .card.r-routine{grid-column:1; grid-row:2 / span 2}
     .card.r-hw{grid-column:2; grid-row:2}
     .card.r-wb{grid-column:2; grid-row:3}
@@ -924,6 +925,9 @@ main{gap:16px}
 .bgvid small{display:block; font-size:12px; font-weight:800; color:var(--ink-mute); margin-top:1px}
 .bgvid:active{transform:translateY(1px)}
 @media (prefers-color-scheme: dark){ .bgvid{border-color:#5a3138; box-shadow:none} }
+/* 피클 미니앱 확인 시트 연동: HTML 파일에 정적으로 쓴 <a href>만 외부 링크로 열려요 */
+#bgStaticLinks[hidden]{display:none !important}
+.bgvid[hidden]{display:none !important}
 .bgtalk{margin-top:7px; padding:10px 12px; border-radius:14px; background:var(--sun-soft); border:1.5px dashed #f0d47a; font-size:14.5px; font-weight:700; line-height:1.55}
 .bgtalk b{display:block; font-size:13px; font-weight:900; color:var(--sun-ink); margin-bottom:2px}
 .bgmi{margin-top:8px; font-size:14px; font-weight:700; line-height:1.55; color:var(--ink-soft)}
@@ -1662,6 +1666,33 @@ button.hc:active{transform:translateY(1px)}
 </div>
 <div class="toastroot" id="toastRoot"></div>
 
+<!-- 🌍 오늘의 배경지식 유튜브 영상 링크 — 피클 미니앱이 외부 링크로 열어 주려면 HTML 파일에 정적으로 쓴 <a href>여야 해요.
+     JS는 오늘 배경지식에 해당하는 링크만 hidden을 풀어 카드 안으로 옮겨 보여 주고, 나머지는 hidden으로 둡니다. -->
+<div id="bgStaticLinks" hidden>
+  <a class="bgvid" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=pG8X0vOvi7Q"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Dr. Martin Luther King, Jr. – Biography for Children</b><small>Free School · 6:04</small></span></a>
+  <a class="bgvid" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=FNxHI98XK78"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Martin Luther King Jr?</b><small>Twinkl · 1:45</small></span></a>
+  <a class="bgvid" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=jFlm-GtsUkE"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Rosa Parks?</b><small>Twinkl USA · 3:02</small></span></a>
+  <a class="bgvid" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=WKEGou1zPII"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Montgomery Bus Boycott (Rosa Parks &amp; MLK)</b><small>Kids Academy · 5:11</small></span></a>
+  <a class="bgvid" data-bg-vid="wright" href="https://www.youtube.com/watch?v=Qt3pry6cWJM"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of the Wright Brothers for Children</b><small>Free School · 7:28</small></span></a>
+  <a class="bgvid" data-bg-vid="wright" href="https://www.youtube.com/watch?v=VLpSxHwfU04"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Airplanes Fly!</b><small>SciShow Kids · 4:30</small></span></a>
+  <a class="bgvid" data-bg-vid="curie" href="https://www.youtube.com/watch?v=aowghaUvP6Q"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of Marie Curie for Kids</b><small>Free School · 8:10</small></span></a>
+  <a class="bgvid" data-bg-vid="edison" href="https://www.youtube.com/watch?v=XWWgDn0C6DA"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Invention Of BULB</b><small>Peekaboo Kidz · Dr. Binocs · 5:25</small></span></a>
+  <a class="bgvid" data-bg-vid="edison" href="https://www.youtube.com/watch?v=TfI-s6wTAiQ"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>All About Thomas Edison</b><small>Nat Geo Kids · 0:53</small></span></a>
+  <a class="bgvid" data-bg-vid="vote" href="https://www.youtube.com/watch?v=GrG7zBUDiqQ"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Voting for Kids – Why Voting is Important?</b><small>Kids Academy · 2:44</small></span></a>
+  <a class="bgvid" data-bg-vid="tax" href="https://www.youtube.com/watch?v=kZGwTssur_M"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Why Do We Pay Taxes? Explained for Students</b><small>KET Education</small></span></a>
+  <a class="bgvid" data-bg-vid="maps" href="https://www.youtube.com/watch?v=ZPYVCyC5m2U"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Learn Continents and Oceans</b><small>Kids Cove Learning · 3:49</small></span></a>
+  <a class="bgvid" data-bg-vid="maps" href="https://www.youtube.com/watch?v=jgmZYslTBLk"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Children&#x27;s: Continents and Oceans</b><small>XoaX.net · 1:51</small></span></a>
+  <a class="bgvid" data-bg-vid="needs" href="https://www.youtube.com/watch?v=6OAqNtueu0U"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Needs and Wants for Kids</b><small>BuzzWithBee · 4:03</small></span></a>
+  <a class="bgvid" data-bg-vid="needs" href="https://www.youtube.com/watch?v=8X03VasFY38"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Wants and Needs with Bert and Ernie</b><small>Sesame Workshop · 1:41</small></span></a>
+  <a class="bgvid" data-bg-vid="helpers" href="https://www.youtube.com/watch?v=jt2q1cHsH6E"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Community Helpers for Kids</b><small>Kids Academy · 4:17</small></span></a>
+  <a class="bgvid" data-bg-vid="water" href="https://www.youtube.com/watch?v=ncORPosDrjI"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Water Cycle</b><small>Peekaboo Kidz · Dr. Binocs · 3:08</small></span></a>
+  <a class="bgvid" data-bg-vid="photo" href="https://www.youtube.com/watch?v=D1Ymc311XS8"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Photosynthesis</b><small>Peekaboo Kidz · Dr. Binocs · 3:41</small></span></a>
+  <a class="bgvid" data-bg-vid="camouflage" href="https://www.youtube.com/watch?v=YOIRci0CKzg"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Camouflage: Animal Hide &amp; Seek</b><small>SciShow Kids · 4:26</small></span></a>
+  <a class="bgvid" data-bg-vid="solar" href="https://www.youtube.com/watch?v=w36yxLgwUOc"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>SOLAR SYSTEM</b><small>Peekaboo Kidz · Dr. Binocs · 4:22</small></span></a>
+  <a class="bgvid" data-bg-vid="solar" href="https://www.youtube.com/watch?v=Qd6nLM2QlWw"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Exploring Our Solar System</b><small>Free School · 11:54</small></span></a>
+  <a class="bgvid" data-bg-vid="magnet" href="https://www.youtube.com/watch?v=yXCeuSiTOug"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Magnetism</b><small>Peekaboo Kidz · Dr. Binocs · 3:15</small></span></a>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -2031,6 +2062,29 @@ function bgToday(){ return bgForDay(todayKey()); }
 function bgTomorrow(){ return bgForDay(dateKey(addDays(new Date(), 1))); }
 function bgDone(){ return isChk('bg'); }
 
+/* 🌍 유튜브 링크는 HTML 파일에 정적으로 쓴 #bgStaticLinks의 <a>만 사용해요.
+   카드를 다시 그리기 전에는 링크를 보관함으로 되돌리고, 오늘 배경지식의 링크만 카드 안으로 옮겨 보여 주고 나머지는 hidden으로 둡니다. */
+function bgStashStaticLinks(){
+  var box = document.getElementById('bgStaticLinks');
+  if(!box) return;
+  var links = document.querySelectorAll('a[data-bg-vid]');
+  for(var i = 0; i < links.length; i++){
+    links[i].hidden = true;
+    box.appendChild(links[i]);
+  }
+}
+function bgMountStaticLinks(topicId){
+  var box = document.getElementById('bgStaticLinks');
+  if(!box) return;
+  var slot = mainEl.querySelector('[data-bgvids="' + topicId + '"]');
+  if(!slot) return;
+  var links = box.querySelectorAll('a[data-bg-vid="' + topicId + '"]');
+  for(var i = 0; i < links.length; i++){
+    links[i].hidden = false;
+    slot.appendChild(links[i]);
+  }
+}
+
 function bgCardSection(aSt){
   var x = bgToday();
   var f = BG_FIELD[x.field] || BG_FIELD.person;
@@ -2046,11 +2100,7 @@ function bgCardSection(aSt){
   h += '<div class="bgkws">' + x.kw.map(function(w){
       return '<span class="bgkw"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span></span>';
     }).join('') + '</div>';
-  h += x.vids.map(function(v){
-      return '<a class="bgvid" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">'
-        + '<span class="play" aria-hidden="true">▶</span>'
-        + '<span class="vt"><b>' + esc(v.t) + '</b><small>' + esc(v.ch) + (v.len ? ' · ' + esc(v.len) : '') + '</small></span></a>';
-    }).join('');
+  h += '<div class="bgvids" data-bgvids="' + x.id + '"></div>';
   h += '<div class="bgtalk"><b>💬 엄마와 한마디</b>' + esc(x.talk) + '</div>';
   h += '<div class="bgmi">📝 영어로 한 문장 · <b>' + esc(x.mi) + '</b></div>';
   h += '<button class="bgdone' + (done ? ' done' : '') + '" type="button" data-toggle="bg" aria-pressed="' + (done ? 'true' : 'false') + '">'
@@ -2668,7 +2718,10 @@ function renderMain(){
   var t = todayKey();
   var html = '';
 
-  /* 1) routine */
+  /* 1) 오늘의 배경지식 — 하루 하나, 다 읽으면 별 1개 (맨 상단) */
+  html += bgCardSection(aSt);
+
+  /* 2) routine */
   html += '<section class="card sun r-routine">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">🌅</span>아침 루틴</h2>'
        + doodle('sun') + '<span class="card-sub">' + m.routine.filter(function(x){return x.done;}).length + ' / ' + m.routine.length + '</span>'
@@ -2682,7 +2735,7 @@ function renderMain(){
   }
   html += '</section>';
 
-  /* 2) today's homework */
+  /* 3) today's homework */
   html += '<section class="card sky r-hw">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">🎒</span>오늘의 숙제</h2>'
        + doodle('pencil') + '<span class="card-sub">' + m.hw.filter(function(x){return x.done;}).length + ' / ' + m.hw.length + '</span>'
@@ -2696,7 +2749,7 @@ function renderMain(){
   }
   html += '</section>';
 
-  /* 3) workbooks */
+  /* 4) workbooks */
   html += '<section class="card leaf r-wb">';
   html += '<div class="card-head"><h2 class="card-title"><span class="ico">📚</span>오늘의 워크북</h2>'
        + doodle('leaf') + '<span class="card-sub">' + DOW_KR[m.dow] + '요일</span>'
@@ -2711,9 +2764,6 @@ function renderMain(){
     }, '오늘은 워크북 쉬는 날!', '오늘 워크북 다 끝냈어요! 🎉');
   }
   html += '</section>';
-
-  /* 4) 오늘의 배경지식 — 하루 하나, 다 읽으면 별 1개 */
-  html += bgCardSection(aSt);
 
   /* 5) completion + calendar + coupon */
   var eff = targetCount(m.total);
@@ -2755,7 +2805,9 @@ function renderMain(){
   }
   html += '</section>';
 
+  bgStashStaticLinks();
   mainEl.innerHTML = html;
+  bgMountStaticLinks(bgToday().id);
   if(justUid){
     var jr = mainEl.querySelector('[data-toggle="' + cssEsc(justUid) + '"]');
     if(jr && jr.className.indexOf('done') !== -1){
