@@ -910,10 +910,12 @@ main{gap:16px}
 .card-sub.bgfield{border-style:solid; border-width:2px; background:#fff6f9; color:var(--berry-ink); border-color:#ffd2dc; transform:rotate(-1.2deg)}
 .card-sub.bgfield.f-society{background:#f2fbff; color:var(--sky-ink); border-color:#c2e8fd}
 .card-sub.bgfield.f-science{background:#f4fdf4; color:var(--leaf-ink); border-color:#cceed0}
+.card-sub.bgfield.f-fiction{background:#fff9ea; color:var(--sun-ink); border-color:#f0dca4}
 @media (prefers-color-scheme: dark){
   .card-sub.bgfield{background:#331d23; border-color:#4a2a32}
   .card-sub.bgfield.f-society{background:#142a38; border-color:#1e3a4a}
   .card-sub.bgfield.f-science{background:#152c19; border-color:#24402a}
+  .card-sub.bgfield.f-fiction{background:#2e2713; border-color:#57461f}
 }
 .bgtop{display:flex; align-items:center; gap:11px; margin:1px 0 10px}
 .bgtop .emo{font-size:36px; line-height:1; flex:0 0 auto}
@@ -1730,28 +1732,156 @@ button.hc:active{transform:translateY(1px)}
 <!-- 🌍 오늘의 배경지식 유튜브 영상 링크 — 피클 미니앱이 외부 링크로 열어 주려면 HTML 파일에 정적으로 쓴 <a href>여야 해요.
      JS는 오늘 배경지식에 해당하는 링크만 hidden을 풀어 카드 안으로 옮겨 보여 주고, 나머지는 hidden으로 둡니다. -->
 <div id="bgStaticLinks" hidden>
-  <a class="bgvid" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=pG8X0vOvi7Q"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Dr. Martin Luther King, Jr. – Biography for Children</b><small>Free School · 6:04</small></span></a>
-  <a class="bgvid" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=FNxHI98XK78"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Martin Luther King Jr?</b><small>Twinkl · 1:45</small></span></a>
-  <a class="bgvid" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=jFlm-GtsUkE"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Rosa Parks?</b><small>Twinkl USA · 3:02</small></span></a>
-  <a class="bgvid" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=WKEGou1zPII"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Montgomery Bus Boycott (Rosa Parks &amp; MLK)</b><small>Kids Academy · 5:11</small></span></a>
-  <a class="bgvid" data-bg-vid="wright" href="https://www.youtube.com/watch?v=Qt3pry6cWJM"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of the Wright Brothers for Children</b><small>Free School · 7:28</small></span></a>
-  <a class="bgvid" data-bg-vid="wright" href="https://www.youtube.com/watch?v=VLpSxHwfU04"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Airplanes Fly!</b><small>SciShow Kids · 4:30</small></span></a>
-  <a class="bgvid" data-bg-vid="curie" href="https://www.youtube.com/watch?v=aowghaUvP6Q"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of Marie Curie for Kids</b><small>Free School · 8:10</small></span></a>
-  <a class="bgvid" data-bg-vid="edison" href="https://www.youtube.com/watch?v=XWWgDn0C6DA"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Invention Of BULB</b><small>Peekaboo Kidz · Dr. Binocs · 5:25</small></span></a>
-  <a class="bgvid" data-bg-vid="edison" href="https://www.youtube.com/watch?v=TfI-s6wTAiQ"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>All About Thomas Edison</b><small>Nat Geo Kids · 0:53</small></span></a>
-  <a class="bgvid" data-bg-vid="vote" href="https://www.youtube.com/watch?v=GrG7zBUDiqQ"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Voting for Kids – Why Voting is Important?</b><small>Kids Academy · 2:44</small></span></a>
-  <a class="bgvid" data-bg-vid="tax" href="https://www.youtube.com/watch?v=kZGwTssur_M"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Why Do We Pay Taxes? Explained for Students</b><small>KET Education</small></span></a>
-  <a class="bgvid" data-bg-vid="maps" href="https://www.youtube.com/watch?v=ZPYVCyC5m2U"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Learn Continents and Oceans</b><small>Kids Cove Learning · 3:49</small></span></a>
-  <a class="bgvid" data-bg-vid="maps" href="https://www.youtube.com/watch?v=jgmZYslTBLk"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Children&#x27;s: Continents and Oceans</b><small>XoaX.net · 1:51</small></span></a>
-  <a class="bgvid" data-bg-vid="needs" href="https://www.youtube.com/watch?v=6OAqNtueu0U"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Needs and Wants for Kids</b><small>BuzzWithBee · 4:03</small></span></a>
-  <a class="bgvid" data-bg-vid="needs" href="https://www.youtube.com/watch?v=8X03VasFY38"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Wants and Needs with Bert and Ernie</b><small>Sesame Workshop · 1:41</small></span></a>
-  <a class="bgvid" data-bg-vid="helpers" href="https://www.youtube.com/watch?v=jt2q1cHsH6E"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Community Helpers for Kids</b><small>Kids Academy · 4:17</small></span></a>
-  <a class="bgvid" data-bg-vid="water" href="https://www.youtube.com/watch?v=ncORPosDrjI"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Water Cycle</b><small>Peekaboo Kidz · Dr. Binocs · 3:08</small></span></a>
-  <a class="bgvid" data-bg-vid="photo" href="https://www.youtube.com/watch?v=D1Ymc311XS8"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Photosynthesis</b><small>Peekaboo Kidz · Dr. Binocs · 3:41</small></span></a>
-  <a class="bgvid" data-bg-vid="camouflage" href="https://www.youtube.com/watch?v=YOIRci0CKzg"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Camouflage: Animal Hide &amp; Seek</b><small>SciShow Kids · 4:26</small></span></a>
-  <a class="bgvid" data-bg-vid="solar" href="https://www.youtube.com/watch?v=w36yxLgwUOc"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>SOLAR SYSTEM</b><small>Peekaboo Kidz · Dr. Binocs · 4:22</small></span></a>
-  <a class="bgvid" data-bg-vid="solar" href="https://www.youtube.com/watch?v=Qd6nLM2QlWw"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Exploring Our Solar System</b><small>Free School · 11:54</small></span></a>
-  <a class="bgvid" data-bg-vid="magnet" href="https://www.youtube.com/watch?v=yXCeuSiTOug"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Magnetism</b><small>Peekaboo Kidz · Dr. Binocs · 3:15</small></span></a>
+  <a class="bgvid" data-bg-vid="columbus" href="https://www.youtube.com/watch?v=ThZj9TEMwgE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Christopher Columbus | Educational Videos for Kids</b><small>Happy Learning English · 2:40</small></span></a>
+  <a class="bgvid sm" data-bg-vid="columbus" href="https://www.youtube.com/watch?v=MR2U3Tacqzc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>⛵🌍 CHRISTOPHER COLUMBUS: Life and Biography for Kids | Educational Videos | @HappyLearningENG</b><small>Happy Learning English · 5:20</small></span></a>
+  <a class="bgvid" data-bg-vid="marcopolo" href="https://www.youtube.com/watch?v=C88P-SCEKsw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Marco Polo For Kids | Bedtime History</b><small>Bedtime History · 8:52</small></span></a>
+  <a class="bgvid sm" data-bg-vid="marcopolo" href="https://www.youtube.com/watch?v=ROtn32vhI50" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Marco Polo for Kids | Learn about this famous explorer and his travels along the Silk Road</b><small>Learn Bright · 6:32</small></span></a>
+  <a class="bgvid" data-bg-vid="magellan" href="https://www.youtube.com/watch?v=ZBf8wi7LdYk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Ferdinand Magellan | Age of Exploration Made Easy</b><small>Bedtime History · 4:36</small></span></a>
+  <a class="bgvid sm" data-bg-vid="magellan" href="https://www.youtube.com/watch?v=pFdiX8mj0Es" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Magellan circumnavigated the globe - Ewandro Magalhaes</b><small>TED-Ed · 5:53</small></span></a>
+  <a class="bgvid" data-bg-vid="washington" href="https://www.youtube.com/watch?v=3lXnfitSoYw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of George Washington for Kids: Meet the American President - FreeSchool</b><small>Free School</small></span></a>
+  <a class="bgvid sm" data-bg-vid="washington" href="https://www.youtube.com/watch?v=gQsVhebhJ0A" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was George Washington? | First President of the USA: Biography &amp; Facts</b><small>Twinkl Teaching Resources - United States</small></span></a>
+  <a class="bgvid" data-bg-vid="franklin" href="https://www.youtube.com/watch?v=5LcMXnZfFFY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Benjamin Franklin for Kids | Inventor, Scientist, &amp; Founding Father</b><small>Homeschool Pop · 2:08</small></span></a>
+  <a class="bgvid sm" data-bg-vid="franklin" href="https://www.youtube.com/watch?v=OhzUz8CgXfs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Benjamin Franklin: Inventor, Thinker, Founding Father | For Kids</b><small>Bedtime History · 8:03</small></span></a>
+  <a class="bgvid" data-bg-vid="hamilton" href="https://www.youtube.com/watch?v=KBJnkz6EE1U" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Alexander Hamilton Facts!</b><small>Mr. DeMaio · 18:15</small></span></a>
+  <a class="bgvid sm" data-bg-vid="hamilton" href="https://www.youtube.com/watch?v=FeQaxcNABSk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Alexander Hamilton for Kids | Fun History Read-Along Cartoon</b><small>Susan Hart · 2:05</small></span></a>
+  <a class="bgvid" data-bg-vid="lincoln" href="https://www.youtube.com/watch?v=TXogccEsbBg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Abraham Lincoln for Kids | Learn all about the 16th president of the US</b><small>Learn Bright · 7:33</small></span></a>
+  <a class="bgvid sm" data-bg-vid="lincoln" href="https://www.youtube.com/watch?v=FV5PZ10HbaE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Abraham Lincoln&#x27;s Childhood for Kids | Bedtime History</b><small>Bedtime History · 6:28</small></span></a>
+  <a class="bgvid" data-bg-vid="napoleon" href="https://www.youtube.com/watch?v=npl9G-lyRB0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Napoleon Bonaparte| Educational Bios for Kids</b><small>Happy Learning English · 2:42</small></span></a>
+  <a class="bgvid sm" data-bg-vid="napoleon" href="https://www.youtube.com/watch?v=ogQulhsVV_A" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Napoleon Bonaparte: Rise of an Emperor | Simple History</b><small>Bedtime History · 12:47</small></span></a>
+  <a class="bgvid" data-bg-vid="antoinette" href="https://www.youtube.com/watch?v=tNVi-UHQXDM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Story of Marie Antoinette | Simple History</b><small>Bedtime History · 6:42</small></span></a>
+  <a class="bgvid sm" data-bg-vid="antoinette" href="https://www.youtube.com/watch?v=5D3hQS6ezXc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Why is Marie Antoinette so controversial? - Carolyn Harris</b><small>TED-Ed · 5:49</small></span></a>
+  <a class="bgvid" data-bg-vid="tubman" href="https://www.youtube.com/watch?v=b3OehwRHIlo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Harriet Tubman for Kids | Underground Railroad Hero</b><small>Homeschool Pop · 8:13</small></span></a>
+  <a class="bgvid sm" data-bg-vid="tubman" href="https://www.youtube.com/watch?v=5zmOwgqkcec" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Harriet Tubman for Kids | Learn about Harriet Tubman and the Underground Railroad</b><small>Learn Bright · 6:35</small></span></a>
+  <a class="bgvid" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=_gz3MXxwj70" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Rosa Parks for Kids! | Black History Month | Emergent Readers | A Twinkl Read-Aloud</b><small>Twinkl Teaching Resources - United States · 1:27</small></span></a>
+  <a class="bgvid sm" data-bg-vid="rosa" href="https://www.youtube.com/watch?v=jgY0yYpNrAk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who was Rosa Parks? | History Fact File for Kids | Rosa Parks Day | Twinkl Kids Tv</b><small>Twinkl Kids TV · 3:26</small></span></a>
+  <a class="bgvid" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=kwZxJEUOvS0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Story of Martin Luther King Jr. Stories about civil rights for kids. Kids Academy</b><small>Kids Academy · 4:19</small></span></a>
+  <a class="bgvid sm" data-bg-vid="mlk" href="https://www.youtube.com/watch?v=pG8X0vOvi7Q" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Dr. Martin Luther King, Jr: Biography for Children, American History for Kids - FreeSchool</b><small>Free School · 6:05</small></span></a>
+  <a class="bgvid" data-bg-vid="annefrank" href="https://www.youtube.com/watch?v=f4Wqq_es7XY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Story of Anne Frank | Simple History</b><small>Bedtime History · 6:20</small></span></a>
+  <a class="bgvid sm" data-bg-vid="annefrank" href="https://www.youtube.com/watch?v=npGAOjE1crg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who was Anne Frank? | Significant individual | WWII | Holocaust</b><small>Twinkl Educational Publishing · 2:44</small></span></a>
+  <a class="bgvid" data-bg-vid="earhart" href="https://www.youtube.com/watch?v=j38WdbB-A3I" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Amelia Earhart for Kids</b><small>Homeschool Pop · 2:42</small></span></a>
+  <a class="bgvid sm" data-bg-vid="earhart" href="https://www.youtube.com/watch?v=mKP_pgXFH6k" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Facts about Amelia Earhart for Kids | Lesson Video</b><small>Homeschool Pop · 3:21</small></span></a>
+  <a class="bgvid" data-bg-vid="keller" href="https://www.youtube.com/watch?v=bqtQ8Slz4Xc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>ASL Helen Keller for Kids</b><small>Learn Bright · 7:06</small></span></a>
+  <a class="bgvid sm" data-bg-vid="keller" href="https://www.youtube.com/watch?v=KTQabF4CXsw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Helen Keller for Kids</b><small>Homeschool Pop · 5:27</small></span></a>
+  <a class="bgvid" data-bg-vid="armstrong" href="https://www.youtube.com/watch?v=Cvu74fDXrO0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>History of Neil Armstrong for Kids | Bedtime History</b><small>Bedtime History · 7:18</small></span></a>
+  <a class="bgvid sm" data-bg-vid="armstrong" href="https://www.youtube.com/watch?v=oSUJIDKT8xc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Historic Apollo 11 Moon Landing | Space War Between US and Russia | Neil Armstrong | Dr. Binocs Show</b><small>Peekaboo Kidz · 5:52</small></span></a>
+  <a class="bgvid" data-bg-vid="shakespeare" href="https://www.youtube.com/watch?v=QfyiTacKrSA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biography of William Shakespeare for Kids: Famous Writers for Children - FreeSchool</b><small>Free School · 5:10</small></span></a>
+  <a class="bgvid sm" data-bg-vid="shakespeare" href="https://www.youtube.com/watch?v=8qq7BPtHavY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Fun Facts About Shakespeare | William Shakespeare for Kids | Twinkl Kids TV</b><small>Twinkl Kids TV · 3:27</small></span></a>
+  <a class="bgvid" data-bg-vid="louisarmstrong" href="https://www.youtube.com/watch?v=AH6WtuIPna0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Celebrate Black History Month: Louis Armstrong Biography (Black History Educational Videos)</b><small>Fresberg Cartoon – Learning &amp; History for Students · 2:00</small></span></a>
+  <a class="bgvid sm" data-bg-vid="louisarmstrong" href="https://www.youtube.com/watch?v=gn8-ArNr7Jk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>History of Louis Armstrong for Kids | Bedtime History</b><small>Bedtime History · 9:55</small></span></a>
+  <a class="bgvid" data-bg-vid="chaplin" href="https://www.youtube.com/watch?v=_Ufr-hc6cgE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Life of Charlie Chaplin | Simple History</b><small>Bedtime History · 7:00</small></span></a>
+  <a class="bgvid sm" data-bg-vid="chaplin" href="https://www.youtube.com/watch?v=S9N-IS25F6M" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Meet Charlie Chaplin! 🎩 | The Silent Star with a Big Heart! | PastPorts Kids</b><small>PastPorts Kids · 2:14</small></span></a>
+  <a class="bgvid" data-bg-vid="jobs" href="https://www.youtube.com/watch?v=I2x2kJyVLo0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Steve Jobs | Stories for Kids | Educational Videos | History for Kids | Superstars in History</b><small>Little Fox - Kids Stories and Songs · 8:26</small></span></a>
+  <a class="bgvid sm" data-bg-vid="jobs" href="https://www.youtube.com/watch?v=MT3uY2Jkg4M" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Adventure into the Digital Age with Steve Jobs - History for Kids</b><small>Smile and Learn - English · 3:38</small></span></a>
+  <a class="bgvid" data-bg-vid="roalddahl" href="https://www.youtube.com/watch?v=ZroxWZ7aJqo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Roald Dahl | All About Roald Dahl for Kids | Roald Dahl Fun Facts &amp; Famous Books | Twinkl US</b><small>Twinkl Teaching Resources - United States · 4:21</small></span></a>
+  <a class="bgvid sm" data-bg-vid="roalddahl" href="https://www.youtube.com/watch?v=oZsuIb5eYGM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Life of Roald Dahl for Kids | Bedtime History</b><small>Bedtime History · 11:07</small></span></a>
+  <a class="bgvid" data-bg-vid="frida" href="https://www.youtube.com/watch?v=mPUZ1FRD_OI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Frida Kahlo for Kids | Bedtime History</b><small>Bedtime History · 7:34</small></span></a>
+  <a class="bgvid sm" data-bg-vid="frida" href="https://www.youtube.com/watch?v=B9XYtPqWLB4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Frida Kahlo: The woman behind the legend - Iseult Gillespie</b><small>TED-Ed · 4:07</small></span></a>
+  <a class="bgvid" data-bg-vid="obamab" href="https://www.youtube.com/watch?v=iyL7_2-em5k" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Barack Obama for Kids | Learn about the life and contributions of the 44th president of the U.S.</b><small>Learn Bright · 6:48</small></span></a>
+  <a class="bgvid sm" data-bg-vid="obamab" href="https://www.youtube.com/watch?v=Y_JqxqkGExc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>President Barack Obama | History of Educational for Kids | Black History Month</b><small>Little Fox - Kids Stories and Songs · 6:46</small></span></a>
+  <a class="bgvid" data-bg-vid="obamam" href="https://www.youtube.com/watch?v=F88YYnw6lsE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Michelle Obama fun facts for students | Biography | Black History Month</b><small>Fresberg Cartoon – Learning &amp; History for Students · 2:28</small></span></a>
+  <a class="bgvid sm" data-bg-vid="obamam" href="https://www.youtube.com/watch?v=RWpoxyGet_E" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Story Of Michelle Obama Animated Biography for Kids</b><small>Kids Sports Network · 4:17</small></span></a>
+  <a class="bgvid" data-bg-vid="clinton" href="https://www.youtube.com/watch?v=IO15i9wpHaE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Hillary Clinton (Abdo Kids) | Reading Books For Kids</b><small>It&#x27;s Reading Time</small></span></a>
+  <a class="bgvid sm" data-bg-vid="clinton" href="https://www.youtube.com/watch?v=AwjTAthrdwQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>History for Kids: An Illustrated Biography of Bill and Hillary Clinton for Children</b><small>Free Audiobook</small></span></a>
+  <a class="bgvid" data-bg-vid="johnny" href="https://www.youtube.com/watch?v=RyT1U11Lfu0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Was Johnny Appleseed? 🍎 Educational Facts for Kids</b><small>Hey! Guess What · 7:30</small></span></a>
+  <a class="bgvid sm" data-bg-vid="johnny" href="https://www.youtube.com/watch?v=EDqWRsXbyr0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>🍎 Johnny Appleseed for Kids | 26 September | Who is Johnny Appleseed | Emergent Readers | Twinkl USA</b><small>Twinkl Teaching Resources - United States · 2:27</small></span></a>
+  <a class="bgvid" data-bg-vid="edison" href="https://www.youtube.com/watch?v=18Gl0aEC4AE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Thomas Edison for Kids</b><small>Homeschool Pop · 2:51</small></span></a>
+  <a class="bgvid sm" data-bg-vid="edison" href="https://www.youtube.com/watch?v=KgSi_R1Wcyk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Facts About Thomas Edison for Kids | Lesson Video</b><small>Homeschool Pop · 3:30</small></span></a>
+  <a class="bgvid" data-bg-vid="einstein" href="https://www.youtube.com/watch?v=GjoYbsvUoO4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Albert Einstein for Kids | Scientist &amp; Inventor</b><small>Homeschool Pop · 5:01</small></span></a>
+  <a class="bgvid sm" data-bg-vid="einstein" href="https://www.youtube.com/watch?v=nyy2iIE0Qls" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Albert Einstein for Kids | Who Is Einstein? Genius Story Explained Simply</b><small>Fresberg Cartoon – Learning &amp; History for Students · 4:01</small></span></a>
+  <a class="bgvid" data-bg-vid="jesus" href="https://www.youtube.com/watch?v=NJqMGE_GE9c" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Birth Story of Jesus Christ | Animated Bible Story for kids | Kids Faith TV</b><small>Kids Faith TV</small></span></a>
+  <a class="bgvid sm" data-bg-vid="jesus" href="https://www.youtube.com/watch?v=8u-ICIHAmKk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>God&#x27;s Story | Jesus</b><small>Crossroads Kids&#x27; Club</small></span></a>
+  <a class="bgvid" data-bg-vid="greekmyths" href="https://www.youtube.com/watch?v=wTxW7sa2rtg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Greek Mythology for Kids | What is mythology? Learn all about Greek mythology</b><small>Learn Bright · 7:55</small></span></a>
+  <a class="bgvid sm" data-bg-vid="greekmyths" href="https://www.youtube.com/watch?v=ev5fHSmHWvY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Who Are The 12 Greek Gods and Goddesses? | All About Greek Gods and Goddesses for Kids</b><small>Twinkl Educational Publishing · 3:26</small></span></a>
+  <a class="bgvid" data-bg-vid="aesop" href="https://www.youtube.com/watch?v=TPdr2F2-dic" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Grasshopper and the Ants, The Tortoise and the Hare, The Fox and the Crow | Aesop&#x27;s Fables</b><small>Little Fox - Kids Stories and Songs · 17:35</small></span></a>
+  <a class="bgvid sm" data-bg-vid="aesop" href="https://www.youtube.com/watch?v=QzoQcIYhnqo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Tortoise and the Hare | Aesop&#x27;s Fables | PINKFONG Story Time for Children</b><small>Baby Shark - Pinkfong Kids’ Songs &amp; Stories · 2:59</small></span></a>
+  <a class="bgvid" data-bg-vid="princesspea" href="https://www.youtube.com/watch?v=NXRqYECqQu0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Princess and the Pea | Stories for Kids | Fairy Tales | Bedtime Stories</b><small>Little Fox - Kids Stories and Songs · 5:39</small></span></a>
+  <a class="bgvid sm" data-bg-vid="princesspea" href="https://www.youtube.com/watch?v=QoqY59dd__s" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Princess and The Pea | Bedtime Stories for Kids | Uncle Owl Stories</b><small>Uncle Owl Stories · 6:27</small></span></a>
+  <a class="bgvid" data-bg-vid="charlotte" href="https://www.youtube.com/watch?v=SssC7pi_DQg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Charlotte’s Web | E.B. White | Read aloud | Chapter 1</b><small>The Letter Loft </small></span></a>
+  <a class="bgvid sm" data-bg-vid="charlotte" href="https://www.youtube.com/watch?v=wSiEX8jfXm4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Charlotte&#x27;s Web Summary (Full Book in JUST 3 Minutes)</b><small>OneMinBooks</small></span></a>
+  <a class="bgvid" data-bg-vid="charlie" href="https://www.youtube.com/watch?v=DEcREfmsrkg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Charlie and the Chocolate Factory Story in English | Wonka Story | Kids Bedtime Stories</b><small>WhaleyTales - Kids Stories · 7:28</small></span></a>
+  <a class="bgvid sm" data-bg-vid="charlie" href="https://www.youtube.com/watch?v=CMLk7Oab_kU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Charlie and the Chocolate Factory by Roald Dahl (Book Summary and Review) - Minute Book Report</b><small>Minute Book Reports · 3:04</small></span></a>
+  <a class="bgvid" data-bg-vid="james" href="https://www.youtube.com/watch?v=kTbmB_SkGX0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>James and The Giant Peach | Stories for Kids</b><small>Kirana Studio · 4:59</small></span></a>
+  <a class="bgvid sm" data-bg-vid="james" href="https://www.youtube.com/watch?v=uhNpJXjFHiY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>James and the Giant Peach by Roald Dahl (Book Summary and Review) - Minute Book Report</b><small>Minute Book Reports · 3:08</small></span></a>
+  <a class="bgvid" data-bg-vid="narnia" href="https://www.youtube.com/watch?v=NnFZ_gr2Ajs" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Narnia: The Lion, the Witch and the Wardrobe in Under 5 Minutes (Animated)</b><small>Epiclets · 4:13</small></span></a>
+  <a class="bgvid sm" data-bg-vid="narnia" href="https://www.youtube.com/watch?v=qdLPmksDU3s" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Chronicles of Narnia: The Lion, the Witch and the Wardrobe(2005) recap in three minutes or less</b><small>Basically TV · 2:44</small></span></a>
+  <a class="bgvid" data-bg-vid="harrypotter" href="https://www.youtube.com/watch?v=qUeT_8PpuPI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Harry Potter and the Sorcerer’s Stone 🧙‍♂️ | Magical Bedtime Story for Kids 🌟 | Story Tail Trails</b><small>Story Tale Trail · 7:42</small></span></a>
+  <a class="bgvid sm" data-bg-vid="harrypotter" href="https://www.youtube.com/watch?v=ouxbK160HZo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Harry Potter and the Sorcerer&#x27;s Stone In One Minute | Harry Potter Explained</b><small>Harry Potter Explained · 1:21</small></span></a>
+  <a class="bgvid" data-bg-vid="pippi" href="https://www.youtube.com/watch?v=YZGyrgcA77s" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Pippi Longstocking#Fairy tales#children&#x27;s fairy tales</b><small>Uncle K&#x27;s fairy tale story</small></span></a>
+  <a class="bgvid sm" data-bg-vid="pippi" href="https://www.youtube.com/watch?v=OpFMpf-Zgzw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Pippi Longstocking by Astrid Lindgren (Book Summary) - Minute Book Report</b><small>Minute Book Reports</small></span></a>
+  <a class="bgvid" data-bg-vid="numberstars" href="https://www.youtube.com/watch?v=bXH3wJ5nd2g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Number the Stars by Lois Lowry (Book Summary and Review) - Minute Book Report</b><small>Minute Book Reports · 4:23</small></span></a>
+  <a class="bgvid sm" data-bg-vid="numberstars" href="https://www.youtube.com/watch?v=PUz2Ai8K2uk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>NUMBER THE STARS by Lois Lowry | A Quick Summary</b><small>Literary Lane · 2:34</small></span></a>
+  <a class="bgvid" data-bg-vid="senses" href="https://www.youtube.com/watch?v=Tx9lHEtY0nA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>ASL The Five Senses for Kids</b><small>Learn Bright · 7:33</small></span></a>
+  <a class="bgvid sm" data-bg-vid="senses" href="https://www.youtube.com/watch?v=q1xNuU7gaAQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Five Senses | The Dr. Binocs Show | Educational Videos For Kids</b><small>Peekaboo Kidz · 4:04</small></span></a>
+  <a class="bgvid" data-bg-vid="body" href="https://www.youtube.com/watch?v=3MN-M4gsDX0" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Bones for Kids | Learn about the Skeletal System for Kids</b><small>Learn Bright · 7:15</small></span></a>
+  <a class="bgvid sm" data-bg-vid="body" href="https://www.youtube.com/watch?v=ywDOiNEdJVc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Bones | The Dr. Binocs Show | Learn Videos For Kids</b><small>Peekaboo Kidz · 4:17</small></span></a>
+  <a class="bgvid" data-bg-vid="blood" href="https://www.youtube.com/watch?v=Dw0WO2XZ5fM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Circulatory System for Kids | Learn all about how blood travels through the body</b><small>Learn Bright · 8:14</small></span></a>
+  <a class="bgvid sm" data-bg-vid="blood" href="https://www.youtube.com/watch?v=rnIUFrx0DjI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Human Heart for Kids | Educational video to learn all about how the heart works</b><small>Learn Bright · 6:10</small></span></a>
+  <a class="bgvid" data-bg-vid="germs" href="https://www.youtube.com/watch?v=4uzNnKm41W8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Colds, the Flu, and You</b><small>SciShow Kids</small></span></a>
+  <a class="bgvid sm" data-bg-vid="germs" href="https://www.youtube.com/watch?v=YBGsoimPXZg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Germs Spread | Explaining the Science for Kids</b><small>Cincinnati Children&#x27;s</small></span></a>
+  <a class="bgvid" data-bg-vid="digestion" href="https://www.youtube.com/watch?v=ZBZWgrfZFbU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Digestive System | The Dr. Binocs Show | Learn Videos For Kids</b><small>Peekaboo Kidz</small></span></a>
+  <a class="bgvid sm" data-bg-vid="digestion" href="https://www.youtube.com/watch?v=W55-QiHCYGA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Biology | &quot;What&#x27;s In Our Digestive System?&quot; Explained | Human Body | Science for Kids</b><small>Big Bang Academy Kids</small></span></a>
+  <a class="bgvid" data-bg-vid="animalgroups" href="https://www.youtube.com/watch?v=gwH8xGmqGmo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Amazing Animal Groups | Science for Kids</b><small>SciShow Kids · 4:25</small></span></a>
+  <a class="bgvid sm" data-bg-vid="animalgroups" href="https://www.youtube.com/watch?v=mRidGna-V4E" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Animal Classification for Children: Classifying Vertebrates and Invertebrates for Kids - FreeSchool</b><small>Free School · 6:52</small></span></a>
+  <a class="bgvid" data-bg-vid="foodchain" href="https://www.youtube.com/watch?v=0DL4AUBe3WA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>FOOD CHAINS for Kids 🌱⬅🐝⬅🐦⬅🐺 Trophic Levels 🌼 Episode 1</b><small>Smile and Learn - English · 7:09</small></span></a>
+  <a class="bgvid sm" data-bg-vid="foodchain" href="https://www.youtube.com/watch?v=MuKs9o1s8h8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Fabulous Food Chains: Crash Course Kids #7.1</b><small>Crash Course Kids · 3:25</small></span></a>
+  <a class="bgvid" data-bg-vid="lifecycle" href="https://www.youtube.com/watch?v=etGmCvIL014" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Life Cycle of a Frog: Metamorphosis from Tadpole to Frog for Kids - FreeSchool</b><small>Free School · 3:59</small></span></a>
+  <a class="bgvid sm" data-bg-vid="lifecycle" href="https://www.youtube.com/watch?v=F3ElGMVU6SY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Life Cycle Of A Frog! - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz</b><small>Peekaboo Kidz · 4:10</small></span></a>
+  <a class="bgvid" data-bg-vid="seed" href="https://www.youtube.com/watch?v=tkFPyue5X3Q" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Does A Seed Become A Plant? | Backyard Science | SciShow Kids</b><small>SciShow Kids · 3:47</small></span></a>
+  <a class="bgvid sm" data-bg-vid="seed" href="https://www.youtube.com/watch?v=-rJdVQNy6TY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Watch a Seed Sprout! | Squeaks Grows a Garden! | SciShow Kids</b><small>SciShow Kids · 5:33</small></span></a>
+  <a class="bgvid" data-bg-vid="tree" href="https://www.youtube.com/watch?v=qFVh2fTR2XA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Guess That Tree! | Science for Kids</b><small>SciShow Kids · 3:29</small></span></a>
+  <a class="bgvid sm" data-bg-vid="tree" href="https://www.youtube.com/watch?v=hwfQEK29Wrg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Trees That Never Lose Their Leaves! | Science for Kids</b><small>SciShow Kids · 4:33</small></span></a>
+  <a class="bgvid" data-bg-vid="water" href="https://www.youtube.com/watch?v=ncORPosDrjI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Water Cycle | The Dr. Binocs Show | Learn Videos For Kids</b><small>Peekaboo Kidz · 3:09</small></span></a>
+  <a class="bgvid sm" data-bg-vid="water" href="https://www.youtube.com/watch?v=TD3XSIE4ymo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Water Cycle for Kids | Learn all about the water cycle</b><small>Learn Bright · 7:13</small></span></a>
+  <a class="bgvid" data-bg-vid="photo" href="https://www.youtube.com/watch?v=D1Ymc311XS8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Photosynthesis | The Dr. Binocs Show | Learn Videos For Kids</b><small>Peekaboo Kidz · 3:41</small></span></a>
+  <a class="bgvid sm" data-bg-vid="photo" href="https://www.youtube.com/watch?v=UPBMG5EYydo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Photosynthesis | Educational Video for Kids</b><small>Happy Learning English · 4:11</small></span></a>
+  <a class="bgvid" data-bg-vid="rocks" href="https://www.youtube.com/watch?v=8ZT9Bt7VZDU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Metamorphic Rocks Are Like Butterflies | SciShow Kids</b><small>SciShow Kids</small></span></a>
+  <a class="bgvid sm" data-bg-vid="rocks" href="https://www.youtube.com/watch?v=1FjyKmpmQzc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Dig In To Paleontology</b><small>SciShow Kids</small></span></a>
+  <a class="bgvid" data-bg-vid="forces" href="https://www.youtube.com/watch?v=ljRlB6TuMOU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Defining Gravity: Crash Course Kids #4.1</b><small>Crash Course Kids</small></span></a>
+  <a class="bgvid sm" data-bg-vid="forces" href="https://www.youtube.com/watch?v=H9YMgx5T9Sk" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Gravity for Kids | Learn all about how gravitational force works</b><small>Learn Bright</small></span></a>
+  <a class="bgvid" data-bg-vid="energy" href="https://www.youtube.com/watch?v=Q0LBegPWzrg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Energy | The Dr. Binocs Show | Educational Videos For Kids</b><small>Peekaboo Kidz · 4:14</small></span></a>
+  <a class="bgvid sm" data-bg-vid="energy" href="https://www.youtube.com/watch?v=ViXtT8c4z-c" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>What Are Sources of Energy? | Energy Explained | The Dr Binocs Show | Peekaboo Kidz</b><small>Peekaboo Kidz · 5:43</small></span></a>
+  <a class="bgvid" data-bg-vid="matter" href="https://www.youtube.com/watch?v=QQsybALJoew" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>What Is Matter? - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz</b><small>Peekaboo Kidz · 7:19</small></span></a>
+  <a class="bgvid sm" data-bg-vid="matter" href="https://www.youtube.com/watch?v=JQ4WduVp9k4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>States of matter for kids - What are the states of matter? Solid, liquid and gas</b><small>Smile and Learn - English · 3:13</small></span></a>
+  <a class="bgvid" data-bg-vid="solar" href="https://www.youtube.com/watch?v=IRZYMimUET8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Formation of the Solar System | The Dr. Binocs Show | Learn Videos For Kids</b><small>Peekaboo Kidz · 3:54</small></span></a>
+  <a class="bgvid sm" data-bg-vid="solar" href="https://www.youtube.com/watch?v=w36yxLgwUOc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>SOLAR SYSTEM - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz</b><small>Peekaboo Kidz</small></span></a>
+  <a class="bgvid" data-bg-vid="moon" href="https://www.youtube.com/watch?v=BQvo7vyCmuE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Phases Of The Moon | Why Does The Moon Change Its Shape? | Space | Dr Binocs Show | Peekaboo Kidz</b><small>Peekaboo Kidz · 6:00</small></span></a>
+  <a class="bgvid sm" data-bg-vid="moon" href="https://www.youtube.com/watch?v=2Xz3KPG5s7U" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>🌚 Moon Phases for Kids | Astronomy for Kids | All About Moon Phases | Twinkl USA</b><small>Twinkl Teaching Resources - United States · 2:50</small></span></a>
+  <a class="bgvid" data-bg-vid="mars" href="https://www.youtube.com/watch?v=ujh-dtEvyIw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Meet the Mars Rovers! | Let&#x27;s Explore Mars! | SciShow Kids</b><small>SciShow Kids · 6:48</small></span></a>
+  <a class="bgvid sm" data-bg-vid="mars" href="https://www.youtube.com/watch?v=FVRwP3FmUeI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How Will We Get To Mars? | Let&#x27;s Explore Mars! | SciShow Kids</b><small>SciShow Kids · 6:48</small></span></a>
+  <a class="bgvid" data-bg-vid="weather" href="https://www.youtube.com/watch?v=b25g4nZTHvM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Seasons and the Sun: Crash Course Kids 11.1</b><small>Crash Course Kids · 3:57</small></span></a>
+  <a class="bgvid sm" data-bg-vid="weather" href="https://www.youtube.com/watch?v=4HeeCYVqf3U" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Four Seasons for Kids | Learn about the four seasons throughout the year</b><small>Learn Bright · 6:49</small></span></a>
+  <a class="bgvid" data-bg-vid="climate" href="https://www.youtube.com/watch?v=Y3gqoDUtmt4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Global Warming - The End Game | The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz</b><small>Peekaboo Kidz</small></span></a>
+  <a class="bgvid sm" data-bg-vid="climate" href="https://www.youtube.com/watch?v=YsvABLmrpX4" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Climate Change | Educational Video for Kids</b><small>Happy Learning English</small></span></a>
+  <a class="bgvid" data-bg-vid="biomes" href="https://www.youtube.com/watch?v=KMdD6TTDZ_g" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Explore the Rainforest! | Ecology for Kids</b><small>SciShow Kids</small></span></a>
+  <a class="bgvid sm" data-bg-vid="biomes" href="https://www.youtube.com/watch?v=sVGazL-1qSM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Polar Bears for Kids | Arctic Animals</b><small>Homeschool Pop</small></span></a>
+  <a class="bgvid" data-bg-vid="maps" href="https://www.youtube.com/watch?v=zGtemTLAjCw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>OCEANS for Kids - Geography for Kids</b><small>Smile and Learn - English · 5:21</small></span></a>
+  <a class="bgvid sm" data-bg-vid="maps" href="https://www.youtube.com/watch?v=rCYERpZ4Ujc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>How to Remember the Seven Continents! ...for Kids!</b><small>Mr. DeMaio · 6:54</small></span></a>
+  <a class="bgvid" data-bg-vid="exploration" href="https://www.youtube.com/watch?v=kJ5JTJm3rzQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Christopher Columbus for Kids | Bedtime History</b><small>Bedtime History · 5:45</small></span></a>
+  <a class="bgvid sm" data-bg-vid="exploration" href="https://www.youtube.com/watch?v=K0cBHLAVH30" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Vasco da Gama | Age of Exploration Made Easy</b><small>Bedtime History · 5:49</small></span></a>
+  <a class="bgvid" data-bg-vid="egypt" href="https://www.youtube.com/watch?v=lBYmOuajdC8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Ancient Egypt for Kids</b><small>Homeschool Pop · 7:40</small></span></a>
+  <a class="bgvid sm" data-bg-vid="egypt" href="https://www.youtube.com/watch?v=_0DUlp7NOeM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Ancient Egypt Facts for Kids | Classroom History Video</b><small>Homeschool Pop · 7:50</small></span></a>
+  <a class="bgvid" data-bg-vid="middleages" href="https://www.youtube.com/watch?v=3zqOXN-cuqI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Middle Ages for kids - 5 things you should know - History for Kids (Updated Version)</b><small>Smile and Learn - English · 4:31</small></span></a>
+  <a class="bgvid sm" data-bg-vid="middleages" href="https://www.youtube.com/watch?v=bbq0l5mYiuc" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>History of Medieval Castles for Kids | Middle Ages | History Made Easy</b><small>Bedtime History · 6:45</small></span></a>
+  <a class="bgvid" data-bg-vid="thanksgiving" href="https://www.youtube.com/watch?v=OBjqrKyfRnA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Pilgrims for Kids | History of Pilgrims and the first Thanksgiving</b><small>Learn Bright · 6:54</small></span></a>
+  <a class="bgvid sm" data-bg-vid="thanksgiving" href="https://www.youtube.com/watch?v=Yh_0t4EcsjE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The First Thanksgiving | History | Holidays | Little Fox | Animated Stories for Kids</b><small>Little Fox - Kids Stories and Songs · 4:57</small></span></a>
+  <a class="bgvid" data-bg-vid="bostontea" href="https://www.youtube.com/watch?v=MtIKaUCXxZ8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Boston Tea Party for Kids</b><small>Bedtime History - Topic · 6:26</small></span></a>
+  <a class="bgvid sm" data-bg-vid="bostontea" href="https://www.youtube.com/watch?v=ubvM9ixIOjU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Boston Tea Party | American Revolution Simple History</b><small>Bedtime History · 6:26</small></span></a>
+  <a class="bgvid" data-bg-vid="declaration" href="https://www.youtube.com/watch?v=TiduzZTWFOU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Declaration of Independence For Kids | A Quick Crash Course on the Declaration</b><small>Learn Bright · 5:09</small></span></a>
+  <a class="bgvid sm" data-bg-vid="declaration" href="https://www.youtube.com/watch?v=qBKotZVmGi8" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Declaration of Independence For Kids | History Made Easy</b><small>Bedtime History · 6:25</small></span></a>
+  <a class="bgvid" data-bg-vid="fiftystates" href="https://www.youtube.com/watch?v=gcVAy17O5nE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Fun Facts for 50 States | Learn an interesting fact for each state of the USA!</b><small>Learn Bright · 7:33</small></span></a>
+  <a class="bgvid sm" data-bg-vid="fiftystates" href="https://www.youtube.com/watch?v=mTzN6FVM7fU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>50 States of America | A history of the 50 U.S. States</b><small>Learn Bright · 5:34</small></span></a>
+  <a class="bgvid" data-bg-vid="presidents" href="https://www.youtube.com/watch?v=GrG7zBUDiqQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Election day. Voting for Kids. Why Voting is Important?</b><small>Kids Academy · 2:44</small></span></a>
+  <a class="bgvid sm" data-bg-vid="presidents" href="https://www.youtube.com/watch?v=uPRBUru3_0M" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>🇺🇸 Election Day for Kids | 4 November | Voting Process | Democracy for Kids | Twinkl USA</b><small>Twinkl Teaching Resources - United States · 5:06</small></span></a>
+  <a class="bgvid" data-bg-vid="monuments" href="https://www.youtube.com/watch?v=usHRc7G0gVo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Statue of Liberty for Kids: Famous World Landmarks for Children - FreeSchool</b><small>Free School</small></span></a>
+  <a class="bgvid sm" data-bg-vid="monuments" href="https://www.youtube.com/watch?v=7vRFY8I_Nfo" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Story of Ellis Island | New York | History Made Easy</b><small>Bedtime History</small></span></a>
+  <a class="bgvid" data-bg-vid="ww1" href="https://www.youtube.com/watch?v=RBtyaelrgmg" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>World War I for Kids | History Made Easy</b><small>Bedtime History · 5:54</small></span></a>
+  <a class="bgvid sm" data-bg-vid="ww1" href="https://www.youtube.com/watch?v=ME3H0hURaEI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Sinking of the Lusitania | World War I History for Kids</b><small>Bedtime History · 5:24</small></span></a>
+  <a class="bgvid" data-bg-vid="ww2" href="https://www.youtube.com/watch?v=KS40lAdqAVY" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>World War II for Kids | A world war 2 crash course for kids</b><small>Learn Bright</small></span></a>
+  <a class="bgvid sm" data-bg-vid="ww2" href="https://www.youtube.com/watch?v=HUqy-OQvVtI" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>A Brief Overview of World War II</b><small>Simple History</small></span></a>
+  <a class="bgvid" data-bg-vid="industrial" href="https://www.youtube.com/watch?v=vItGE697NXM" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Industrial Revolution - 5 things you should know - History for children</b><small>Smile and Learn - English · 3:13</small></span></a>
+  <a class="bgvid sm" data-bg-vid="industrial" href="https://www.youtube.com/watch?v=HfpufyFNSMw" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>⚙️ Discover the Industrial Revolution | Educational Videos for Children | @HappyLearningENG</b><small>Happy Learning English · 3:32</small></span></a>
+  <a class="bgvid" data-bg-vid="titanic" href="https://www.youtube.com/watch?v=256AAtEtcLU" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>Lost Treasures of The Titanic | For Kids</b><small>Bedtime History · 8:28</small></span></a>
+  <a class="bgvid sm" data-bg-vid="titanic" href="https://www.youtube.com/watch?v=eP4Gc0-frQA" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span class="vt"><b>The Titanic: Stories of Survival | For Kids</b><small>Bedtime History · 4:29</small></span></a>
 </div>
 
 <script>
@@ -1940,177 +2070,693 @@ var SEED_HW = [];
 
 /* =========================================================
    🌍 오늘의 배경지식 — 하루에 하나씩, 다 읽으면 별 1개
-   MI 리딩 인물·사회·과학 15가지(2026-12-16 유튜브 링크 확인).
-   날짜에 따라 인물 → 사회 → 과학 순으로 번갈아 하루 1개가 열려요.
+   Benigate Test Package 1 필독 리스트 143 → 75가지(2026-12-17 유튜브 150개 확인).
+   인물 → 소설·신화 → 과학 → 사회·역사 순서로 2026-12-17부터 2027-03-01까지 하루 1개가 열려요.
    체크는 dtk.chk.bg (날짜가 바뀌면 다른 체크와 함께 초기화).
    ========================================================= */
 var BG = [
-/* ---------------- 👤 인물 ---------------- */
 {
-  id:'mlk', field:'person', emo:'✊', ko:'마틴 루터 킹', en:'Martin Luther King Jr.',
-  story:'마틴 루터 킹은 “모든 사람은 똑같이 소중하다”고 외친 목사님이에요. 그때 미국에서는 피부색이 다르면 앉는 자리도, 다니는 학교도 달랐어요. 그는 싸우지 않고 평화롭게 말하고 걷는 방법으로 사람들의 마음을 움직였어요. “나에게는 꿈이 있습니다”라는 연설은 지금도 많은 사람이 기억해요.',
-  kw:[['equal','똑같은·평등한'],['fair','공정한'],['peaceful','평화로운'],['dream','꿈']],
-  vids:[
-    {t:'Dr. Martin Luther King, Jr. – Biography for Children', ch:'Free School', len:'6:04', id:'pG8X0vOvi7Q'},
-    {t:'Who Was Martin Luther King Jr?', ch:'Twinkl', len:'1:45', id:'FNxHI98XK78'}
-  ],
-  talk:'친구가 부당한 일을 겪으면 뭐라고 말해 줄 수 있을까?',
-  mi:'“Why do we remember Martin Luther King Jr.?”'
+  no:1, id:"columbus", field:"person", emo:"⛵", ko:"크리스토퍼 콜럼버스", en:"Christopher Columbus",
+  story:"1492년, 콜럼버스는 배 세 척을 타고 서쪽 바다로 떠났어요. 인도로 가는 새 길을 찾으려 했지만 배가 도착한 곳은 유럽 사람들이 몰랐던 아메리카 대륙이었어요. 바다를 건너 두 세계를 처음으로 이어 준 탐험가예요.",
+  kw:[["explorer", "탐험가"], ["voyage", "항해"], ["sail", "항해하다"], ["new world", "신대륙"]],
+  vids:[{t:"Christopher Columbus | Educational Videos for Kids", ch:"Happy Learning English", len:"2:40", id:"ThZj9TEMwgE"}, {t:"⛵🌍 CHRISTOPHER COLUMBUS: Life and Biography for Kids | Educational Videos | @HappyLearningENG", ch:"Happy Learning English", len:"5:20", id:"MR2U3Tacqzc"}],
+  talk:"낯선 바다로 배를 띄운다면 어떤 마음이 들까?",
+  mi:"\"Columbus sailed across the ocean in 1492.\"",
+  book:"Who Was Christopher Columbus?"
 },
 {
-  id:'rosa', field:'person', emo:'🚌', ko:'로자 파크스', en:'Rosa Parks',
-  story:'1955년, 로자 파크스는 버스에서 자리를 비켜 달라는 말을 듣고 조용히 “싫어요”라고 했어요. 그래서 경찰에 잡혔지만, 마을 사람들은 함께 버스를 타지 않기로 했어요. 그 운동이 1년이 넘도록 이어지자 결국 버스의 차별 규칙이 없어졌어요. 용감한 한 사람의 선택이 모두의 생활을 바꾼 거예요.',
-  kw:[['brave','용감한'],['refuse','거절하다'],['courage','용기'],['change','바꾸다']],
-  vids:[
-    {t:'Who Was Rosa Parks?', ch:'Twinkl USA', len:'3:02', id:'jFlm-GtsUkE'},
-    {t:'Montgomery Bus Boycott (Rosa Parks & MLK)', ch:'Kids Academy', len:'5:11', id:'WKEGou1zPII'}
-  ],
-  talk:'내가 “아니에요”라고 말해야 했던 때는 언제였을까?',
-  mi:'“Why is Rosa Parks important?”'
+  no:2, id:"marcopolo", field:"person", emo:"🐪", ko:"마르코 폴로", en:"Marco Polo",
+  story:"마르코 폴로는 열일곱 살이던 1271년에 아버지를 따라 낙타를 타고 아시아로 긴 여행을 떠났어요. 중국의 쿠빌라이 칸을 만나 20여 년을 지낸 뒤 고향 이탈리아로 돌아왔어요. 그가 본 것들을 적은 책이 유럽 사람들에게 동쪽 세상을 알려 주었어요.",
+  kw:[["merchant", "상인"], ["journey", "여행"], ["silk road", "실크로드"], ["record", "기록하다"]],
+  vids:[{t:"Marco Polo For Kids | Bedtime History", ch:"Bedtime History", len:"8:52", id:"C88P-SCEKsw"}, {t:"Marco Polo for Kids | Learn about this famous explorer and his travels along the Silk Road", ch:"Learn Bright", len:"6:32", id:"ROtn32vhI50"}],
+  talk:"24년 동안 집을 떠나 여행한다면 무엇이 가장 보고 싶을까?",
+  mi:"\"Marco Polo traveled to China along the Silk Road.\"",
+  book:"Who Was Marco Polo?"
 },
 {
-  id:'wright', field:'person', emo:'✈️', ko:'라이트 형제', en:'The Wright Brothers',
-  story:'라이트 형제는 자전거 가게를 하던 두 형제였어요. 새가 날개를 어떻게 움직이는지 오래 지켜보고, 수백 번 실험을 했어요. 마침내 1903년 12월 17일, 처음으로 스스로 힘으로 나는 비행기가 하늘을 12초 동안 날았어요.',
-  kw:[['invent','발명하다'],['experiment','실험하다'],['soar','높이 날다'],['try again','다시 해 보다']],
-  vids:[
-    {t:'Biography of the Wright Brothers for Children', ch:'Free School', len:'7:28', id:'Qt3pry6cWJM'},
-    {t:'How Airplanes Fly!', ch:'SciShow Kids', len:'4:30', id:'VLpSxHwfU04'}
-  ],
-  talk:'실패해도 다시 해 보고 싶은 일은 무엇일까?',
-  mi:'“The Wright brothers invented the airplane.”'
+  no:3, id:"magellan", field:"person", emo:"🌍", ko:"페르디난드 마젤란", en:"Ferdinand Magellan",
+  story:"마젤란은 1519년에 배 다섯 척을 이끌고 지구를 한 바퀴 도는 항해를 시작했어요. 남아메리카 끝의 좁은 바다 길을 처음으로 지나 큰 바다에 ‘태평양’이라는 이름을 붙였어요. 그는 도중에 세상을 떠났지만, 남은 배 한 척이 3년 만에 돌아와 지구가 둥글다는 것을 보여 주었어요.",
+  kw:[["globe", "지구"], ["strait", "해협"], ["circumnavigate", "한 바퀴 돌다"], ["prove", "증명하다"]],
+  vids:[{t:"Ferdinand Magellan | Age of Exploration Made Easy", ch:"Bedtime History", len:"4:36", id:"ZBf8wi7LdYk"}, {t:"How Magellan circumnavigated the globe - Ewandro Magalhaes", ch:"TED-Ed", len:"5:53", id:"pFdiX8mj0Es"}],
+  talk:"배를 타고 지구를 한 바퀴 돈다면 몇 년쯤 걸릴까?",
+  mi:"\"Magellan's ship sailed around the whole world.\"",
+  book:"Who Was Ferdinand Magellan?"
 },
 {
-  id:'curie', field:'person', emo:'🔬', ko:'마리 퀴리', en:'Marie Curie',
-  story:'마리 퀴리는 여자가 대학에 가기 어렵던 시절, 파리로 가서 밤늦게까지 공부했어요. 실험실에서 라듐이라는 새 물질을 찾아냈고, 노벨상을 두 번이나 받았어요. 전쟁에서 다친 사람을 엑스레이로 돕는 차도 만들었어요.',
-  kw:[['scientist','과학자'],['discover','발견하다'],['curious','호기심 많은'],['never give up','절대 포기하지 않다']],
-  vids:[
-    {t:'Biography of Marie Curie for Kids', ch:'Free School', len:'8:10', id:'aowghaUvP6Q'}
-  ],
-  talk:'궁금해서 밤늦게까지 파고든 적 있니?',
-  mi:'“Marie Curie won the Nobel Prize twice.”'
+  no:4, id:"washington", field:"person", emo:"🇺🇸", ko:"조지 워싱턴", en:"George Washington",
+  story:"워싱턴은 미국이 영국과 싸우던 독립전쟁에서 군대를 이끈 사령관이었어요. 전쟁에서 이긴 뒤 미국의 첫 번째 대통령이 되었고, 두 번 일한 뒤 스스로 자리에서 물러났어요. 권력을 오래 잡지 않은 그 선택을 사람들이 오래 기억해요.",
+  kw:[["commander", "사령관"], ["president", "대통령"], ["lead", "이끌다"], ["step down", "물러나다"]],
+  vids:[{t:"Biography of George Washington for Kids: Meet the American President - FreeSchool", ch:"Free School", len:"", id:"3lXnfitSoYw"}, {t:"Who Was George Washington? | First President of the USA: Biography & Facts", ch:"Twinkl Teaching Resources - United States", len:"", id:"gQsVhebhJ0A"}],
+  talk:"내가 좋아하는 일을 하다가 다른 사람에게 넘겨줄 수 있을까?",
+  mi:"\"George Washington was the first president of the United States.\"",
+  book:"Who Was George Washington?"
 },
 {
-  id:'edison', field:'person', emo:'💡', ko:'토머스 에디슨', en:'Thomas Edison',
-  story:'에디슨은 학교 수업을 어려워했지만 엄마와 함께 집에서 실험을 많이 했어요. 전구가 오래 켜지도록 수천 가지 재료를 하나씩 시험했고, 1,000개가 넘는 물건을 발명했어요. “실패한 게 아니라, 안 되는 방법을 찾은 것”이라고 말했대요.',
-  kw:[['inventor','발명가'],['try','시도하다'],['mistake','실수'],['succeed','성공하다']],
-  vids:[
-    {t:'Invention Of BULB', ch:'Peekaboo Kidz · Dr. Binocs', len:'5:25', id:'XWWgDn0C6DA'},
-    {t:'All About Thomas Edison', ch:'Nat Geo Kids', len:'0:53', id:'TfI-s6wTAiQ'}
-  ],
-  talk:'잘 안 돼서 포기하고 싶었던 일은 무엇이었니?',
-  mi:'“Thomas Edison tried many times before he succeeded.”'
-},
-/* ---------------- 🏛️ 사회 ---------------- */
-{
-  id:'vote', field:'society', emo:'🗳️', ko:'투표와 공동체', en:'Voting & Community',
-  story:'우리 반에서 놀이를 정할 때 손을 들어 고르지요? 그게 바로 투표예요. 어른들은 마을과 나라의 일을 맡길 사람을 한 표씩 투표로 골라요. 한 사람의 한 표는 모두 똑같이 소중하고, 가장 많은 표를 받은 쪽으로 정해져요.',
-  kw:[['vote','투표하다'],['citizen','시민'],['choose','고르다'],['majority','가장 많은 수']],
-  vids:[
-    {t:'Voting for Kids – Why Voting is Important?', ch:'Kids Academy', len:'2:44', id:'GrG7zBUDiqQ'}
-  ],
-  talk:'가족 여행지를 투표로 정한다면 각자 어디에 한 표를 줄까?',
-  mi:'“Why is voting important?”'
+  no:5, id:"franklin", field:"person", emo:"🪁", ko:"벤저민 프랭클린", en:"Benjamin Franklin",
+  story:"프랭클린은 비 오는 날 연을 하늘에 띄워 번개가 전기라는 것을 알아냈어요. 그 덕분에 건물을 번개로부터 지키는 피뢰침을 만들었어요. 그는 또 미국의 첫 도서관과 소방서, 우체국을 만들고 독립선언문에도 서명했어요.",
+  kw:[["electricity", "전기"], ["lightning", "번개"], ["invention", "발명"], ["sign", "서명하다"]],
+  vids:[{t:"Benjamin Franklin for Kids | Inventor, Scientist, & Founding Father", ch:"Homeschool Pop", len:"2:08", id:"5LcMXnZfFFY"}, {t:"Benjamin Franklin: Inventor, Thinker, Founding Father | For Kids", ch:"Bedtime History", len:"8:03", id:"OhzUz8CgXfs"}],
+  talk:"우리 집에서 번개를 막아 주는 것은 무엇일까?",
+  mi:"\"Benjamin Franklin discovered that lightning is electricity.\"",
+  book:"Benjamin Franklin (Magic Tree House Fact Tracker)"
 },
 {
-  id:'tax', field:'society', emo:'🏞️', ko:'세금과 공공장소', en:'Taxes & Public Places',
-  story:'도서관, 공원, 소방서, 학교는 우리가 함께 내는 세금으로 만들어져요. 한 가족이 소방서를 지을 수는 없지만 모두 조금씩 내면 큰일을 함께 할 수 있어요. 가게에서 물건을 살 때 내는 값에도 세금이 조금 들어 있어요.',
-  kw:[['tax','세금'],['public','모두의'],['community','공동체'],['share','나누다']],
-  vids:[
-    {t:'Why Do We Pay Taxes? Explained for Students', ch:'KET Education', len:'', id:'kZGwTssur_M'}
-  ],
-  talk:'우리 동네에서 세금으로 만들어진 곳을 찾아보자. (도서관·공원·소방서)',
-  mi:'“The library is a public place. Taxes pay for it.”'
+  no:6, id:"hamilton", field:"person", emo:"💵", ko:"알렉산더 해밀턴", en:"Alexander Hamilton",
+  story:"해밀턴은 아주 가난한 섬에서 태어났지만 책을 가까이하며 공부해 미국의 첫 재무장관이 되었어요. 나라의 돈을 관리할 은행과 화폐 제도를 만들었고, 지금도 10달러 지폐에 그의 얼굴이 있어요. 그는 자기 생각을 글로 쓰고 토론하는 것을 좋아했어요.",
+  kw:[["treasury", "재무"], ["bank", "은행"], ["tax", "세금"], ["debate", "토론하다"]],
+  vids:[{t:"Alexander Hamilton Facts!", ch:"Mr. DeMaio", len:"18:15", id:"KBJnkz6EE1U"}, {t:"Alexander Hamilton for Kids | Fun History Read-Along Cartoon", ch:"Susan Hart", len:"2:05", id:"FeQaxcNABSk"}],
+  talk:"10달러 지폐에 내 얼굴을 넣는다면 어떤 업적으로 넣고 싶을까?",
+  mi:"\"Alexander Hamilton started the American bank system.\"",
+  book:"Who Was Alexander Hamilton?"
 },
 {
-  id:'maps', field:'society', emo:'🗺️', ko:'지도·대륙·대양', en:'Maps, Continents & Oceans',
-  story:'지구에는 큰 땅 7개(대륙)와 큰 바다 5개(대양)가 있어요. 우리나라는 아시아에 있고, 아시아는 가장 큰 대륙이에요. 지도 가운데를 가로지르는 선이 적도이고, 적도 근처는 1년 내내 덥고 극지방은 아주 추워요.',
-  kw:[['continent','대륙'],['ocean','대양'],['map','지도'],['equator','적도']],
-  vids:[
-    {t:'Learn Continents and Oceans', ch:'Kids Cove Learning', len:'3:49', id:'ZPYVCyC5m2U'},
-    {t:"Children's: Continents and Oceans", ch:'XoaX.net', len:'1:51', id:'jgmZYslTBLk'}
-  ],
-  talk:'지구본을 보며 우리 집에서 가장 가까운 바다를 찾아보자.',
-  mi:'“Which continent do we live in?”'
+  no:7, id:"lincoln", field:"person", emo:"🎩", ko:"에이브러햄 링컨", en:"Abraham Lincoln",
+  story:"링컨은 노예로 태어난 사람들도 똑같이 자유로워야 한다고 믿었어요. 그 생각으로 남북전쟁을 이끌었고, 1863년 게티스버그에서 “모두에게 자유”를 말하는 짧고 유명한 연설을 했어요. 전쟁이 끝난 뒤 그는 극장에서 총에 맞아 세상을 떠났어요.",
+  kw:[["slavery", "노예제"], ["freedom", "자유"], ["unite", "하나로 묶다"], ["speech", "연설"]],
+  vids:[{t:"Abraham Lincoln for Kids | Learn all about the 16th president of the US", ch:"Learn Bright", len:"7:33", id:"TXogccEsbBg"}, {t:"Abraham Lincoln's Childhood for Kids | Bedtime History", ch:"Bedtime History", len:"6:28", id:"FV5PZ10HbaE"}],
+  talk:"모두가 똑같이 소중하다는 것을 어떻게 말로 보여 줄 수 있을까?",
+  mi:"\"Abraham Lincoln wanted everyone to be free.\"",
+  book:"Abe Lincoln at Last! (Magic Tree House)"
 },
 {
-  id:'needs', field:'society', emo:'🧺', ko:'필요한 것과 갖고 싶은 것', en:'Needs vs. Wants',
-  story:'무인도에 간다면 무엇을 가져갈까요? 물, 음식, 집, 옷은 없으면 살 수 없어서 “필요한 것(need)”이에요. 장난감, 과자, 새 운동화는 없어도 살 수 있으니 “갖고 싶은 것(want)”이지요. 용돈이 생기면 필요한 것을 먼저 사고, 갖고 싶은 것은 다음으로 미뤄요.',
-  kw:[['need','꼭 필요한 것'],['want','갖고 싶은 것'],['choice','선택'],['budget','돈 쓸 계획']],
-  vids:[
-    {t:'Needs and Wants for Kids', ch:'BuzzWithBee', len:'4:03', id:'6OAqNtueu0U'},
-    {t:'Wants and Needs with Bert and Ernie', ch:'Sesame Workshop', len:'1:41', id:'8X03VasFY38'}
-  ],
-  talk:'오늘 산 것 중에 need와 want를 나눠 볼까?',
-  mi:'“Water is a need, but candy is a want.”'
+  no:8, id:"napoleon", field:"person", emo:"⚔️", ko:"나폴레옹", en:"Napoleon Bonaparte",
+  story:"나폴레옹은 프랑스 혁명 뒤에 빠르게 올라가 황제가 되었어요. 유럽의 많은 나라를 상대로 전쟁을 벌였고 한때 거의 모든 유럽을 손에 넣었어요. 하지만 러시아 원정에서 크게 지고 워털루 전투에서 진 뒤 바다의 작은 섬에서 생을 마쳤어요. 그가 만든 법은 오늘날 여러 나라 법의 바탕이 되었어요.",
+  kw:[["emperor", "황제"], ["conquer", "정복하다"], ["battle", "전투"], ["law", "법"]],
+  vids:[{t:"Napoleon Bonaparte| Educational Bios for Kids", ch:"Happy Learning English", len:"2:42", id:"npl9G-lyRB0"}, {t:"Napoleon Bonaparte: Rise of an Emperor | Simple History", ch:"Bedtime History", len:"12:47", id:"ogQulhsVV_A"}],
+  talk:"많은 땅을 가진 것과 좋은 법을 만드는 것, 어느 쪽이 더 오래 남을까?",
+  mi:"\"Napoleon was the emperor of France.\"",
+  book:"Who Was Napoleon?"
 },
 {
-  id:'helpers', field:'society', emo:'🚒', ko:'우리를 돕는 사람들', en:'Community Helpers',
-  story:'우리 동네에는 여러 가지 일로 우리를 도와주는 사람들이 있어요. 소방관은 불을 끄고, 경찰관은 거리를 안전하게 지키고, 우체부는 편지를 가져다줘요. 선생님, 의사, 도서관 사서도 모두 공동체를 돕는 사람이에요.',
-  kw:[['helper','도와주는 사람'],['protect','지키다'],['job','일·직업'],['together','함께']],
-  vids:[
-    {t:'Community Helpers for Kids', ch:'Kids Academy', len:'4:17', id:'jt2q1cHsH6E'}
-  ],
-  talk:'우리 동네에서 고마운 사람 한 명을 꼽아 보자.',
-  mi:'“A firefighter keeps us safe.”'
-},
-/* ---------------- 🔬 과학 ---------------- */
-{
-  id:'water', field:'science', emo:'💧', ko:'물의 순환', en:'The Water Cycle',
-  story:'햇빛이 바닷물을 데우면 물이 수증기가 되어 하늘로 올라가요(증발). 높이 올라간 수증기는 차가워져 작은 물방울이 되고, 모여서 구름이 돼요(응결). 구름이 무거워지면 비나 눈이 되어 내려와요(강수). 이 물은 다시 바다와 강으로 모여 계속 돌고 돌아요.',
-  kw:[['evaporate','증발하다'],['condensation','응결'],['precipitation','강수'],['cycle','순환']],
-  vids:[
-    {t:'The Water Cycle', ch:'Peekaboo Kidz · Dr. Binocs', len:'3:08', id:'ncORPosDrjI'}
-  ],
-  talk:'비 온 뒤 물웅덩이는 어디로 갔을까?',
-  mi:'“The water cycle has three steps: evaporation, condensation, and precipitation.”'
+  no:9, id:"antoinette", field:"person", emo:"👑", ko:"마리 앙투아네트", en:"Marie Antoinette",
+  story:"마리 앙투아네트는 오스트리아 공주였는데 열네 살에 프랑스 왕비가 되었어요. 화려한 궁전 생활을 즐겼지만, 백성들은 먹을 빵이 없어 힘들어했어요. 프랑스 혁명이 일어나자 왕비도 감옥에 갇혔고, 결국 백성들의 재판을 받았어요. 왕과 왕비의 특권이 끝난 사건이에요.",
+  kw:[["queen", "왕비"], ["palace", "궁전"], ["revolution", "혁명"], ["unfair", "불공평한"]],
+  vids:[{t:"The Story of Marie Antoinette | Simple History", ch:"Bedtime History", len:"6:42", id:"tNVi-UHQXDM"}, {t:"Why is Marie Antoinette so controversial? - Carolyn Harris", ch:"TED-Ed", len:"5:49", id:"5D3hQS6ezXc"}],
+  talk:"한 사람만 아주 호화롭게 산다면 다른 사람들은 어떻게 느낄까?",
+  mi:"\"Marie Antoinette was the queen of France during the revolution.\"",
+  book:"Who Was Raised to Be the Queen of France? Marie Antoinette"
 },
 {
-  id:'photo', field:'science', emo:'🌿', ko:'식물의 광합성', en:'Photosynthesis',
-  story:'식물은 우리처럼 밥을 먹지 않아요. 잎으로 햇빛과 물, 이산화탄소를 모아 스스로 양식을 만들어요. 이 과정을 광합성이라고 하고, 이때 우리가 숨 쉬는 산소를 내놓아요. 잎이 초록색인 것은 엽록소 때문이에요.',
-  kw:[['sunlight','햇빛'],['chlorophyll','엽록소'],['oxygen','산소'],['grow','자라다']],
-  vids:[
-    {t:'Photosynthesis', ch:'Peekaboo Kidz · Dr. Binocs', len:'3:41', id:'D1Ymc311XS8'}
-  ],
-  talk:'우리 집 화분을 햇빛이 잘 드는 곳에 두면 어떻게 될까?',
-  mi:'“Plants need sunlight and water to make food.”'
+  no:10, id:"tubman", field:"person", emo:"🗝️", ko:"해리엇 터브먼", en:"Harriet Tubman",
+  story:"해리엇 터브먼은 미국에서 노예로 태어났어요. 밤에 몰래 도망친 뒤에는 ‘지하철도’라는 비밀 길을 안내하며 70여 명의 사람들을 자유로 이끌었어요. 총을 든 위험한 순간에도 한 번도 돌아보지 않고 앞장섰던, 아주 용감한 여성이에요.",
+  kw:[["slavery", "노예제"], ["escape", "탈출하다"], ["guide", "안내하다"], ["freedom", "자유"]],
+  vids:[{t:"Harriet Tubman for Kids | Underground Railroad Hero", ch:"Homeschool Pop", len:"8:13", id:"b3OehwRHIlo"}, {t:"Harriet Tubman for Kids | Learn about Harriet Tubman and the Underground Railroad", ch:"Learn Bright", len:"6:35", id:"5zmOwgqkcec"}],
+  talk:"무서운 일 앞에서 용기란 무엇일까?",
+  mi:"\"Harriet Tubman guided enslaved people to freedom.\"",
+  book:"Who Was Harriet Tubman?"
 },
 {
-  id:'camouflage', field:'science', emo:'🐯', ko:'동물의 적응과 위장', en:'Animal Adaptations & Camouflage',
-  story:'숲속 사슴이 잘 안 보이는 것은 털색이 나무와 비슷하기 때문이에요. 호랑이의 줄무늬는 풀숲에서 몸의 모양을 숨겨 주고, 상어는 위에서 보면 등이, 아래에서 보면 배가 바다색과 비슷해요. 동물들은 이렇게 몸을 숨겨 사냥감을 피하거나 몰래 다가가요.',
-  kw:[['camouflage','위장'],['hide','숨다'],['blend in','배경과 섞이다'],['habitat','서식지']],
-  vids:[
-    {t:'Camouflage: Animal Hide & Seek', ch:'SciShow Kids', len:'4:26', id:'YOIRci0CKzg'}
-  ],
-  talk:'우리 집에서 위장 놀이를 한다면 어디에 숨을까?',
-  mi:'“Camouflage helps animals hide from other animals.”'
+  no:11, id:"rosa", field:"person", emo:"🚌", ko:"로자 파크스", en:"Rosa Parks",
+  story:"1955년, 로자 파크스는 버스에서 자리를 비켜 달라는 말을 듣고 조용히 “싫어요”라고 했어요. 그래서 경찰에 잡혔지만, 마을 사람들은 함께 버스를 타지 않기로 했어요. 그 운동이 1년이 넘도록 이어지자 결국 버스의 차별 규칙이 없어졌어요.",
+  kw:[["brave", "용감한"], ["refuse", "거절하다"], ["courage", "용기"], ["change", "바꾸다"]],
+  vids:[{t:"Rosa Parks for Kids! | Black History Month | Emergent Readers | A Twinkl Read-Aloud", ch:"Twinkl Teaching Resources - United States", len:"1:27", id:"_gz3MXxwj70"}, {t:"Who was Rosa Parks? | History Fact File for Kids | Rosa Parks Day | Twinkl Kids Tv", ch:"Twinkl Kids TV", len:"3:26", id:"jgY0yYpNrAk"}],
+  talk:"내가 “아니에요”라고 말해야 했던 때는 언제였을까?",
+  mi:"\"Why is Rosa Parks important?\"",
+  book:"Who Was Rosa Parks?"
 },
 {
-  id:'solar', field:'science', emo:'🪐', ko:'태양계와 행성', en:'The Solar System',
-  story:'태양 둘레를 8개의 행성이 돌고 있어요. 수성·금성·지구·화성은 작은 바위 행성이고, 목성·토성·천왕성·해왕성은 큰 가스 행성이에요. 지구가 태양을 한 바퀴 도는 데 1년이 걸리고, 스스로 한 바퀴 도는 것이 하루예요.',
-  kw:[['planet','행성'],['orbit','궤도를 돌다'],['gravity','중력'],['solar system','태양계']],
-  vids:[
-    {t:'SOLAR SYSTEM', ch:'Peekaboo Kidz · Dr. Binocs', len:'4:22', id:'w36yxLgwUOc'},
-    {t:'Exploring Our Solar System', ch:'Free School', len:'11:54', id:'Qd6nLM2QlWw'}
-  ],
-  talk:'가장 가 보고 싶은 행성은 어디고, 왜?',
-  mi:'“Earth goes around the Sun once a year.”'
+  no:12, id:"mlk", field:"person", emo:"✊", ko:"마틴 루터 킹", en:"Martin Luther King Jr.",
+  story:"마틴 루터 킹은 “모든 사람은 똑같이 소중하다”고 외친 목사님이에요. 그때 미국에서는 피부색이 다르면 앉는 자리도, 다니는 학교도 달랐어요. 그는 싸우지 않고 평화롭게 말하고 걷는 방법으로 사람들의 마음을 움직였어요. “나에게는 꿈이 있습니다”라는 연설은 지금도 많은 사람이 기억해요.",
+  kw:[["equal", "똑같은·평등한"], ["fair", "공정한"], ["peaceful", "평화로운"], ["dream", "꿈"]],
+  vids:[{t:"The Story of Martin Luther King Jr. Stories about civil rights for kids. Kids Academy", ch:"Kids Academy", len:"4:19", id:"kwZxJEUOvS0"}, {t:"Dr. Martin Luther King, Jr: Biography for Children, American History for Kids - FreeSchool", ch:"Free School", len:"6:05", id:"pG8X0vOvi7Q"}],
+  talk:"친구가 부당한 일을 겪으면 뭐라고 말해 줄 수 있을까?",
+  mi:"\"Why do we remember Martin Luther King Jr.?\"",
+  book:"Heroes for All Times (Magic Tree House Fact Tracker)"
 },
 {
-  id:'magnet', field:'science', emo:'🧲', ko:'자석과 자기', en:'Magnets & Magnetism',
-  story:'자석은 보이지 않는 힘으로 철로 된 물건을 끌어당겨요. 같은 극끼리는 밀어내고, 다른 극끼리는 끌어당겨요. 지구도 커다란 자석이라서 나침반 바늘이 항상 북쪽을 가리켜요.',
-  kw:[['magnet','자석'],['attract','끌어당기다'],['repel','밀어내다'],['pole','극']],
-  vids:[
-    {t:'Magnetism', ch:'Peekaboo Kidz · Dr. Binocs', len:'3:15', id:'yXCeuSiTOug'}
-  ],
-  talk:'집에서 자석에 붙는 물건을 5개 찾아보자.',
-  mi:'“Magnets attract things made of iron.”'
+  no:13, id:"annefrank", field:"person", emo:"📔", ko:"안네 프랭크", en:"Anne Frank",
+  story:"안네 프랭크는 네덜란드 암스테르담에 살던 유대인 소녀였어요. 2차 세계대전 때 나치를 피해 가족과 함께 비밀 방에서 2년 동안 숨어 지냈어요. 그동안 쓴 일기에는 두려움보다도 꿈과 희망이 가득했어요. 전쟁이 끝난 뒤 아버지가 그 일기를 세상에 알렸어요.",
+  kw:[["diary", "일기"], ["hide", "숨다"], ["war", "전쟁"], ["hope", "희망"]],
+  vids:[{t:"The Story of Anne Frank | Simple History", ch:"Bedtime History", len:"6:20", id:"f4Wqq_es7XY"}, {t:"Who was Anne Frank? | Significant individual | WWII | Holocaust", ch:"Twinkl Educational Publishing", len:"2:44", id:"npGAOjE1crg"}],
+  talk:"바깥에 나갈 수 없다면 하루를 어떻게 보낼까?",
+  mi:"\"Anne Frank wrote a diary while hiding during the war.\"",
+  book:"Anne Frank (National Geographic Kids Readers)"
+},
+{
+  no:14, id:"earhart", field:"person", emo:"🛩️", ko:"아멜리아 에어하트", en:"Amelia Earhart",
+  story:"아멜리아 에어하트는 여자가 비행기를 몰기 어렵던 시절에 조종사가 되었어요. 1932년에는 여성으로는 처음으로 대서양을 혼자서 날아 건넜어요. 나중에 지구를 한 바퀴 도는 비행에 도전하다 태평양 위에서 사라졌고, 그날의 이야기는 아직도 수수께끼로 남아 있어요.",
+  kw:[["pilot", "조종사"], ["flight", "비행"], ["solo", "혼자서"], ["record", "기록"]],
+  vids:[{t:"Amelia Earhart for Kids", ch:"Homeschool Pop", len:"2:42", id:"j38WdbB-A3I"}, {t:"Facts about Amelia Earhart for Kids | Lesson Video", ch:"Homeschool Pop", len:"3:21", id:"mKP_pgXFH6k"}],
+  talk:"하늘 위에서 길을 잃지 않으려면 무엇이 필요할까?",
+  mi:"\"Amelia Earhart flew across the Atlantic alone.\"",
+  book:"Who Was a Daring Pioneer of the Skies? Amelia Earhart"
+},
+{
+  no:15, id:"keller", field:"person", emo:"🤲", ko:"헬렌 켈러", en:"Helen Keller",
+  story:"헬렌 켈러는 두 살 때 병을 앓은 뒤 눈도 귀도 들리지 않게 되었어요. 설리번 선생님이 손바닥에 글자를 그려 가르쳐 주었고, 헬렌은 손으로 만져 세상을 배웠어요. 결국 대학까지 졸업하고, 장애가 있는 사람들을 도우며 살았어요.",
+  kw:[["blind", "눈이 먼"], ["deaf", "귀가 먼"], ["teacher", "선생님"], ["courage", "용기"]],
+  vids:[{t:"ASL Helen Keller for Kids", ch:"Learn Bright", len:"7:06", id:"bqtQ8Slz4Xc"}, {t:"Helen Keller for Kids", ch:"Homeschool Pop", len:"5:27", id:"KTQabF4CXsw"}],
+  talk:"눈을 감고 손으로만 물건을 알아본다면 어떤 것이 가장 어려울까?",
+  mi:"\"Helen Keller learned with her hands.\"",
+  book:"Who Was Helen Keller?"
+},
+{
+  no:16, id:"armstrong", field:"person", emo:"🌕", ko:"닐 암스트롱", en:"Neil Armstrong",
+  story:"1969년 7월, 닐 암스트롱은 아폴로 11호를 타고 달에 도착했어요. 그는 인류 역사상 처음으로 달 표면에 발을 디딘 사람이에요. “한 사람에게는 작은 걸음이지만, 인류에게는 위대한 도약”이라고 말했어요. 비행사였던 그는 아주 침착하고 조용한 사람이었어요.",
+  kw:[["astronaut", "우주비행사"], ["moon", "달"], ["step", "걸음"], ["explore", "탐험하다"]],
+  vids:[{t:"History of Neil Armstrong for Kids | Bedtime History", ch:"Bedtime History", len:"7:18", id:"Cvu74fDXrO0"}, {t:"Historic Apollo 11 Moon Landing | Space War Between US and Russia | Neil Armstrong | Dr. Binocs Show", ch:"Peekaboo Kidz", len:"5:52", id:"oSUJIDKT8xc"}],
+  talk:"달에서 밖을 내다본다면 지구는 어떻게 보일까?",
+  mi:"\"Neil Armstrong was the first person on the Moon.\"",
+  book:"Who Was the First Man on the Moon? Neil Armstrong"
+},
+{
+  no:17, id:"shakespeare", field:"person", emo:"🎭", ko:"윌리엄 셰익스피어", en:"William Shakespeare",
+  story:"셰익스피어는 400년 전 영국에서 살았던 작가예요. 《로미오와 줄리엣》, 《햄릿》처럼 지금도 세계에서 공연되는 희곡을 30편 넘게 썼어요. 왕과 귀족, 평민 모두가 그의 극장에 모여 이야기를 즐겼어요. 그가 만든 말들이 오늘날 영어에도 많이 남아 있어요.",
+  kw:[["play", "희곡"], ["theater", "극장"], ["poet", "시인"], ["famous", "유명한"]],
+  vids:[{t:"Biography of William Shakespeare for Kids: Famous Writers for Children - FreeSchool", ch:"Free School", len:"5:10", id:"QfyiTacKrSA"}, {t:"Fun Facts About Shakespeare | William Shakespeare for Kids | Twinkl Kids TV", ch:"Twinkl Kids TV", len:"3:27", id:"8qq7BPtHavY"}],
+  talk:"우리 가족 이야기를 연극으로 만든다면 제목은 무엇일까?",
+  mi:"\"Shakespeare wrote many famous plays.\"",
+  book:"Who Was William Shakespeare?, Usborne Illustrated Stories from Shakespeare"
+},
+{
+  no:18, id:"louisarmstrong", field:"person", emo:"🎺", ko:"루이 암스트롱", en:"Louis Armstrong",
+  story:"루이 암스트롱은 미국 뉴올리언스의 가난한 집에서 태어났어요. 소년 시절에는 길에서 노래를 부르며 돈을 벌었고, 뒤에는 트럼펫 하나로 세계를 놀라게 한 재즈 연주자가 되었어요. 그의 낮고 따뜻한 목소리는 《What a Wonderful World》라는 노래로 지금도 사랑받아요.",
+  kw:[["jazz", "재즈"], ["trumpet", "트럼펫"], ["music", "음악"], ["rhythm", "리듬"]],
+  vids:[{t:"Celebrate Black History Month: Louis Armstrong Biography (Black History Educational Videos)", ch:"Fresberg Cartoon – Learning & History for Students", len:"2:00", id:"AH6WtuIPna0"}, {t:"History of Louis Armstrong for Kids | Bedtime History", ch:"Bedtime History", len:"9:55", id:"gn8-ArNr7Jk"}],
+  talk:"기분이 좋아지는 노래는 무엇이고 왜 그럴까?",
+  mi:"\"Louis Armstrong was a famous jazz trumpet player.\"",
+  book:"Who Was Louis Armstrong?"
+},
+{
+  no:19, id:"chaplin", field:"person", emo:"🎬", ko:"찰리 채플린", en:"Charlie Chaplin",
+  story:"찰리 채플린은 말이 나오지 않는 무성영화 시대에 웃음과 눈물을 모두 보여 준 배우였어요. 중절모에 지팡이, 커다란 구두를 신은 ‘작은 사내’ 모습으로 전 세계 사람들을 웃겼어요. 가난한 사람들의 마음을 대신 표현해서 큰 사랑을 받았어요.",
+  kw:[["silent movie", "무성영화"], ["comedy", "코미디"], ["funny", "우스운"], ["mime", "몸짓"]],
+  vids:[{t:"The Life of Charlie Chaplin | Simple History", ch:"Bedtime History", len:"7:00", id:"_Ufr-hc6cgE"}, {t:"Meet Charlie Chaplin! 🎩 | The Silent Star with a Big Heart! | PastPorts Kids", ch:"PastPorts Kids", len:"2:14", id:"S9N-IS25F6M"}],
+  talk:"말 없이 웃기는 방법에는 무엇이 있을까?",
+  mi:"\"Charlie Chaplin made people laugh without words.\"",
+  book:"Who Was Charlie Chaplin?"
+},
+{
+  no:20, id:"jobs", field:"person", emo:"🍎", ko:"스티브 잡스", en:"Steve Jobs",
+  story:"스티브 잡스는 차고에서 친구들과 애플을 세운 사람이에요. 컴퓨터를 어렵게 느끼지 않도록 디자인을 아주 중요하게 생각했어요. 아이폰처럼 손가락으로 만지는 기계를 세상에 내놓았고, “오늘도 최선을 다하자”는 말을 좋아했어요.",
+  kw:[["invent", "발명하다"], ["computer", "컴퓨터"], ["design", "디자인"], ["idea", "아이디어"]],
+  vids:[{t:"Steve Jobs | Stories for Kids | Educational Videos | History for Kids | Superstars in History", ch:"Little Fox - Kids Stories and Songs", len:"8:26", id:"I2x2kJyVLo0"}, {t:"Adventure into the Digital Age with Steve Jobs - History for Kids", ch:"Smile and Learn - English", len:"3:38", id:"MT3uY2Jkg4M"}],
+  talk:"새 물건을 만들 때 무엇이 가장 중요할까?",
+  mi:"\"Steve Jobs started the company Apple.\"",
+  book:"Who Was Steve Jobs?"
+},
+{
+  no:21, id:"roalddahl", field:"person", emo:"🍫", ko:"로알드 달", en:"Roald Dahl",
+  story:"로알드 달은 《찰리와 초콜릿 공장》, 《마틸다》, 《제임스와 거대한 복숭아》를 쓴 영국 작가예요. 어릴 때 초콜릿 회사가 새 초콜릿을 맛보게 해 준 경험이 초콜릿 공장 이야기의 씨앗이 되었어요. 그는 비행사로 일하다 사고를 당한 뒤 글을 쓰기 시작했어요.",
+  kw:[["author", "작가"], ["story", "이야기"], ["imagination", "상상력"], ["character", "등장인물"]],
+  vids:[{t:"Who Was Roald Dahl | All About Roald Dahl for Kids | Roald Dahl Fun Facts & Famous Books | Twinkl US", ch:"Twinkl Teaching Resources - United States", len:"4:21", id:"ZroxWZ7aJqo"}, {t:"Life of Roald Dahl for Kids | Bedtime History", ch:"Bedtime History", len:"11:07", id:"oZsuIb5eYGM"}],
+  talk:"내가 매일 먹는 간식으로 이야기를 만든다면 어떤 이야기일까?",
+  mi:"\"Roald Dahl wrote Charlie and the Chocolate Factory.\"",
+  book:"Who Was Roald Dahl?"
+},
+{
+  no:22, id:"frida", field:"person", emo:"🌻", ko:"프리다 칼로", en:"Frida Kahlo",
+  story:"프리다 칼로는 멕시코에서 태어난 화가예요. 어린 나이에 버스 사고로 몸을 크게 다쳤고, 누워서 지낸 시간에 그림을 그리기 시작했어요. 아픈 몸과도 꿋꿋하게 자기 모습을 많이 그려 오늘날 세계에서 사랑받는 화가가 되었어요.",
+  kw:[["artist", "화가"], ["self-portrait", "자화상"], ["paint", "그림을 그리다"], ["Mexico", "멕시코"]],
+  vids:[{t:"Frida Kahlo for Kids | Bedtime History", ch:"Bedtime History", len:"7:34", id:"mPUZ1FRD_OI"}, {t:"Frida Kahlo: The woman behind the legend - Iseult Gillespie", ch:"TED-Ed", len:"4:07", id:"B9XYtPqWLB4"}],
+  talk:"내 얼굴을 그린다면 어떤 색과 무엇을 함께 그릴까?",
+  mi:"\"Frida Kahlo painted many self-portraits.\"",
+  book:"Who Was Frida Kahlo?"
+},
+{
+  no:23, id:"obamab", field:"person", emo:"🗽", ko:"버락 오바마", en:"Barack Obama",
+  story:"버락 오바마는 2009년에 미국의 첫 아프리카계 대통령이 되었어요. 어릴 때는 하와이와 인도네시아에서 자랐고, 열심히 공부해 변호사가 되었어요. 대통령 연설을 할 때면 사람들의 마음을 움직이는 분명하고 단단한 목소리로 말했어요.",
+  kw:[["president", "대통령"], ["vote", "투표"], ["speech", "연설"], ["hope", "희망"]],
+  vids:[{t:"Barack Obama for Kids | Learn about the life and contributions of the 44th president of the U.S.", ch:"Learn Bright", len:"6:48", id:"iyL7_2-em5k"}, {t:"President Barack Obama | History of Educational for Kids | Black History Month", ch:"Little Fox - Kids Stories and Songs", len:"6:46", id:"Y_JqxqkGExc"}],
+  talk:"대통령이라면 무엇부터 바꾸고 싶을까?",
+  mi:"\"Barack Obama was the first African American president.\"",
+  book:"Who Is Barack Obama?"
+},
+{
+  no:24, id:"obamam", field:"person", emo:"🥕", ko:"미셸 오바마", en:"Michelle Obama",
+  story:"미셸 오바마는 미국 대통령의 아내, 즉 영부인이었던 사람이에요. 그 전에는 아주 똑똑한 변호사이자 병원의 일을 돕는 사람이었어요. 백악관에 채소밭을 만들고 어린이가 건강하게 먹고 움직이도록 ‘렛츠 무브’ 운동을 펼쳤어요.",
+  kw:[["lawyer", "변호사"], ["healthy", "건강한"], ["garden", "정원"], ["encourage", "격려하다"]],
+  vids:[{t:"Michelle Obama fun facts for students | Biography | Black History Month", ch:"Fresberg Cartoon – Learning & History for Students", len:"2:28", id:"F88YYnw6lsE"}, {t:"The Story Of Michelle Obama Animated Biography for Kids", ch:"Kids Sports Network", len:"4:17", id:"RWpoxyGet_E"}],
+  talk:"우리 집에서 채소를 더 먹는 방법이 있을까?",
+  mi:"\"Michelle Obama started a healthy eating program.\"",
+  book:"Who Is Michelle Obama?"
+},
+{
+  no:25, id:"clinton", field:"person", emo:"🏛️", ko:"힐러리 클린턴", en:"Hillary Clinton",
+  story:"힐러리 클린턴은 미국의 영부인, 상원의원, 국무장관을 지낸 사람이에요. 2016년에는 큰 정당의 첫 여성 대통령 후보가 되었어요. 어릴 때부터 편지를 쓰고 회의에서 의견을 말하기를 좋아했던 그녀는 “여자도 무엇이든 할 수 있다”는 것을 보여 주었어요.",
+  kw:[["senator", "상원의원"], ["secretary", "장관"], ["campaign", "선거운동"], ["leader", "지도자"]],
+  vids:[{t:"Hillary Clinton (Abdo Kids) | Reading Books For Kids", ch:"It's Reading Time", len:"", id:"IO15i9wpHaE"}, {t:"History for Kids: An Illustrated Biography of Bill and Hillary Clinton for Children", ch:"Free Audiobook", len:"", id:"AwjTAthrdwQ"}],
+  talk:"여자라서 못 한다는 말을 들으면 뭐라고 답하고 싶을까?",
+  mi:"\"Hillary Clinton was the first woman to run for president for a major party.\"",
+  book:"Hillary Clinton (Raz-kids)"
+},
+{
+  no:26, id:"johnny", field:"person", emo:"🍏", ko:"조니 애플시드", en:"Johnny Appleseed",
+  story:"조니 애플시드는 미국이 서쪽으로 넓어지던 시절, 사과 씨를 가득 담은 자루를 메고 다니며 사과나무를 심은 사람이에요. 본래 이름은 존 체프먼이었고, 맨발로 다니며 새를 아꼈다고 전해요. 그가 심은 나무들이 미국 곳곳의 과수원이 되었다는 이야기가 전설처럼 내려와요.",
+  kw:[["seed", "씨앗"], ["orchard", "과수원"], ["plant", "심다"], ["legend", "전설"]],
+  vids:[{t:"Who Was Johnny Appleseed? 🍎 Educational Facts for Kids", ch:"Hey! Guess What", len:"7:30", id:"RyT1U11Lfu0"}, {t:"🍎 Johnny Appleseed for Kids | 26 September | Who is Johnny Appleseed | Emergent Readers | Twinkl USA", ch:"Twinkl Teaching Resources - United States", len:"2:27", id:"EDqWRsXbyr0"}],
+  talk:"내가 오늘 심는다면 10년 뒤 어떤 나무가 되었으면 좋을까?",
+  mi:"\"Johnny Appleseed planted apple trees everywhere.\"",
+  book:"Who Was Johnny Appleseed?"
+},
+{
+  no:27, id:"edison", field:"person", emo:"💡", ko:"토머스 에디슨", en:"Thomas Edison",
+  story:"에디슨은 학교 수업을 어려워했지만 엄마와 함께 집에서 실험을 많이 했어요. 전구가 오래 켜지도록 수천 가지 재료를 하나씩 시험했고, 1,000개가 넘는 물건을 발명했어요. “실패한 게 아니라, 안 되는 방법을 찾은 것”이라고 말했대요.",
+  kw:[["inventor", "발명가"], ["try", "시도하다"], ["mistake", "실수"], ["succeed", "성공하다"]],
+  vids:[{t:"Thomas Edison for Kids", ch:"Homeschool Pop", len:"2:51", id:"18Gl0aEC4AE"}, {t:"Facts About Thomas Edison for Kids | Lesson Video", ch:"Homeschool Pop", len:"3:30", id:"KgSi_R1Wcyk"}],
+  talk:"잘 안 돼서 포기하고 싶었던 일은 무엇이었니?",
+  mi:"\"Thomas Edison tried many times before he succeeded.\"",
+  book:"Who Was Thomas Alva Edison?"
+},
+{
+  no:28, id:"einstein", field:"person", emo:"🧠", ko:"알베르트 아인슈타인", en:"Albert Einstein",
+  story:"아인슈타인은 별과 빛이 어떻게 움직이는지 평생 생각한 과학자예요. 시계와 기차를 떠올리며 상대성이론이라는 놀라운 생각을 만들어 냈어요. 그 공로로 노벨상을 받았고, 지금도 ‘아주 똑똑한 사람’을 떠올릴 때 자주 불리는 이름이에요.",
+  kw:[["scientist", "과학자"], ["theory", "이론"], ["energy", "에너지"], ["imagine", "상상하다"]],
+  vids:[{t:"Albert Einstein for Kids | Scientist & Inventor", ch:"Homeschool Pop", len:"5:01", id:"GjoYbsvUoO4"}, {t:"Albert Einstein for Kids | Who Is Einstein? Genius Story Explained Simply", ch:"Fresberg Cartoon – Learning & History for Students", len:"4:01", id:"nyy2iIE0Qls"}],
+  talk:"빛보다 빠르게 달린다면 무엇이 달라 보일까?",
+  mi:"\"Albert Einstein was a famous scientist.\"",
+  book:"Who Was Albert Einstein?"
+},
+{
+  no:29, id:"jesus", field:"person", emo:"🕯️", ko:"예수", en:"Jesus",
+  story:"예수는 약 2,000년 전 유대 지방에서 살았던 인물이에요. 가난하고 아픈 사람들과 함께 지내며 “서로 사랑하고 용서하라”고 가르쳤고, 그 가르침이 기록되어 성경이 되었어요. 크리스마스는 예수가 태어난 날을 기념하는 날이고, 부활절은 그와 관련된 기념일이에요.",
+  kw:[["Bible", "성경"], ["love", "사랑"], ["forgive", "용서하다"], ["Christmas", "크리스마스"]],
+  vids:[{t:"The Birth Story of Jesus Christ | Animated Bible Story for kids | Kids Faith TV", ch:"Kids Faith TV", len:"", id:"NJqMGE_GE9c"}, {t:"God's Story | Jesus", ch:"Crossroads Kids' Club", len:"", id:"8u-ICIHAmKk"}],
+  talk:"크리스마스에 우리 가족이 함께 나누는 것은 무엇일까?",
+  mi:"\"Jesus taught people to love one another.\"",
+  book:"Who Was Jesus?"
+},
+{
+  no:30, id:"greekmyths", field:"fiction", emo:"⚡", ko:"그리스 신화", en:"Greek Myths",
+  story:"고대 그리스 사람들은 세상이 어떻게 생겼는지 신들의 이야기로 설명했어요. 하늘의 제왕 제우스, 바다의 포세이돈, 지혜의 아테나처럼 성격이 다른 신들이 올림포스 산에 살았다고 해요. 장난꾸러기 헤르메스가 제우스의 소를 몰래 바꿔치기한 이야기도 전해져요.",
+  kw:[["myth", "신화"], ["god", "신"], ["Olympus", "올림포스"], ["trick", "속임수"]],
+  vids:[{t:"Greek Mythology for Kids | What is mythology? Learn all about Greek mythology", ch:"Learn Bright", len:"7:55", id:"wTxW7sa2rtg"}, {t:"Who Are The 12 Greek Gods and Goddesses? | All About Greek Gods and Goddesses for Kids", ch:"Twinkl Educational Publishing", len:"3:26", id:"ev5fHSmHWvY"}],
+  talk:"내가 신이 된다면 무엇을 다스리고 싶을까?",
+  mi:"\"Greek myths tell about the gods on Mount Olympus.\"",
+  book:"Usborne Complete Greek Myths, Hermes Tricks The Gods and Other Stories"
+},
+{
+  no:31, id:"aesop", field:"fiction", emo:"🐢", ko:"이솝우화", en:"Aesop's Fables",
+  story:"이솝우화는 아주 오래전 그리스의 이야기꾼 이솝이 들려주었다고 전해지는 짧은 이야기예요. 거북이와 토끼, 개미와 베짱이처럼 동물들이 나와서 사람이 살아가는 지혜를 알려 줘요. 이야기가 끝나면 “천천히 꾸준히 하면 이긴다” 같은 짧은 교훈이 남아요.",
+  kw:[["fable", "우화"], ["tortoise", "거북"], ["moral", "교훈"], ["steady", "꾸준한"]],
+  vids:[{t:"The Grasshopper and the Ants, The Tortoise and the Hare, The Fox and the Crow | Aesop's Fables", ch:"Little Fox - Kids Stories and Songs", len:"17:35", id:"TPdr2F2-dic"}, {t:"The Tortoise and the Hare | Aesop's Fables | PINKFONG Story Time for Children", ch:"Baby Shark - Pinkfong Kids’ Songs & Stories", len:"2:59", id:"QzoQcIYhnqo"}],
+  talk:"천천히 해도 이기는 일은 무엇이 있을까?",
+  mi:"\"Aesop's fables teach a lesson at the end.\"",
+  book:"Usborne Aesop's Fables"
+},
+{
+  no:32, id:"princesspea", field:"fiction", emo:"🛏️", ko:"공주와 완두콩", en:"The Princess and the Pea",
+  story:"어느 왕자가 진짜 공주를 찾고 있었어요. 어떤 소녀가 성에 왔지만 공주처럼 보였을 뿐, 진짜인지 알 수 없었어요. 왕비가 침대 밑에 작은 완두콩 한 알을 두고 그 위에 20겹 이불을 쌓았어요. 다음 날 소녀는 “뭔가 딱딱한 것이 밤새 저를 찔렀어요”라고 말했고, 그 말에 모두 그녀가 진짜 공주임을 알았어요.",
+  kw:[["princess", "공주"], ["pea", "완두콩"], ["mattress", "요"], ["real", "진짜의"]],
+  vids:[{t:"The Princess and the Pea | Stories for Kids | Fairy Tales | Bedtime Stories", ch:"Little Fox - Kids Stories and Songs", len:"5:39", id:"NXRqYECqQu0"}, {t:"The Princess and The Pea | Bedtime Stories for Kids | Uncle Owl Stories", ch:"Uncle Owl Stories", len:"6:27", id:"QoqY59dd__s"}],
+  talk:"잠이 잘 오게 하려면 침대에 무엇이 필요할까?",
+  mi:"\"The princess felt a pea under twenty mattresses.\"",
+  book:"Usborne The Princess and the Pea"
+},
+{
+  no:33, id:"charlotte", field:"fiction", emo:"🕸️", ko:"샬롯의 거미줄", en:"Charlotte's Web",
+  story:"농장에 사는 아기 돼지 윌버는 겨울에 팔려 갈 처지였어요. 헛간에 사는 거미 샬롯이 거미줄에 글자를 써서 윌버를 특별한 돼지로 만들었어요. 샬롯은 친구를 구하기 위해 자기 힘을 다 썼고, 윌버는 그 은혜를 잊지 않았어요. 진짜 친구가 무엇인지 보여 주는 이야기예요.",
+  kw:[["friendship", "우정"], ["barn", "헛간"], ["web", "거미줄"], ["save", "구하다"]],
+  vids:[{t:"Charlotte’s Web | E.B. White | Read aloud | Chapter 1", ch:"The Letter Loft ", len:"", id:"SssC7pi_DQg"}, {t:"Charlotte's Web Summary (Full Book in JUST 3 Minutes)", ch:"OneMinBooks", len:"", id:"wSiEX8jfXm4"}],
+  talk:"친구를 위해 내가 할 수 있는 작은 일은 무엇일까?",
+  mi:"\"Charlotte wrote words in her web to save Wilbur.\"",
+  book:"Charlotte's Web"
+},
+{
+  no:34, id:"charlie", field:"fiction", emo:"🍫", ko:"찰리와 초콜릿 공장", en:"Charlie and the Chocolate Factory",
+  story:"가난한 소년 찰리는 초콜릿 공장 안을 볼 수 있는 황금 티켓 다섯 장 중 하나를 찾아요. 공장 주인 윌리 웡카와 함께 강이 초콜릿인 방, 껌을 만드는 방을 지나며 다른 아이들은 욕심 때문에 하나씩 사고를 쳐요. 끝까지 얌전하고 착했던 찰리가 공장을 이어받게 돼요.",
+  kw:[["chocolate", "초콜릿"], ["factory", "공장"], ["golden ticket", "황금 티켓"], ["greedy", "욕심 많은"]],
+  vids:[{t:"Charlie and the Chocolate Factory Story in English | Wonka Story | Kids Bedtime Stories", ch:"WhaleyTales - Kids Stories", len:"7:28", id:"DEcREfmsrkg"}, {t:"Charlie and the Chocolate Factory by Roald Dahl (Book Summary and Review) - Minute Book Report", ch:"Minute Book Reports", len:"3:04", id:"CMLk7Oab_kU"}],
+  talk:"내가 황금 티켓을 찾는다면 누구와 함께 갈까?",
+  mi:"\"Charlie found a golden ticket and visited the chocolate factory.\"",
+  book:"Charlie and the Chocolate Factory"
+},
+{
+  no:35, id:"james", field:"fiction", emo:"🍑", ko:"제임스와 거대한 복숭아", en:"James and the Giant Peach",
+  story:"부모님을 잃은 제임스는 두 이모와 함께 살며 힘든 나날을 보내요. 어떤 할아버지가 준 신비한 알약이 터지면서 거대한 복숭아가 자라고, 그 안에 탄 제임스는 벌레 친구들과 함께 바다로 여행을 떠나요. 작은 친구들과 힘을 합치면 큰일도 해낼 수 있다는 이야기예요.",
+  kw:[["peach", "복숭아"], ["giant", "거대한"], ["journey", "여행"], ["insect", "곤충"]],
+  vids:[{t:"James and The Giant Peach | Stories for Kids", ch:"Kirana Studio", len:"4:59", id:"kTbmB_SkGX0"}, {t:"James and the Giant Peach by Roald Dahl (Book Summary and Review) - Minute Book Report", ch:"Minute Book Reports", len:"3:08", id:"uhNpJXjFHiY"}],
+  talk:"거대한 복숭아를 타고 간다면 어디로 가고 싶을까?",
+  mi:"\"James sailed across the ocean inside a giant peach.\"",
+  book:"James and the Giant Peach"
+},
+{
+  no:36, id:"narnia", field:"fiction", emo:"🦁", ko:"나니아 연대기: 사자, 마녀, 옷장", en:"The Lion, the Witch and the Wardrobe",
+  story:"전쟁 때 시골집에 맡겨진 네 남매 중 막내 루시가 옷장 속으로 들어가 나니아라는 나라를 발견해요. 그곳은 하얀 마녀 때문에 100년 동안 겨울만 계속되고 있었어요. 사자 아슬란이 돌아오자 아이들과 동물들이 힘을 합쳐 마녀를 물리치고 봄을 되찾아요.",
+  kw:[["wardrobe", "옷장"], ["witch", "마녀"], ["lion", "사자"], ["winter", "겨울"]],
+  vids:[{t:"Narnia: The Lion, the Witch and the Wardrobe in Under 5 Minutes (Animated)", ch:"Epiclets", len:"4:13", id:"NnFZ_gr2Ajs"}, {t:"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe(2005) recap in three minutes or less", ch:"Basically TV", len:"2:44", id:"qdLPmksDU3s"}],
+  talk:"옷장 속에 다른 세상이 있다면 무엇을 가져갈까?",
+  mi:"\"Lucy found the land of Narnia inside a wardrobe.\"",
+  book:"The Lion, the Witch and the Wardrobe"
+},
+{
+  no:37, id:"harrypotter", field:"fiction", emo:"⚡", ko:"해리 포터와 마법사의 돌", en:"Harry Potter and the Sorcerer's Stone",
+  story:"이모 집에서 구박받던 해리는 열한 살 생일날 자기가 마법사라는 것을 알게 돼요. 호그와트 마법학교에 입학해 친구 론과 헤르미온느를 만나고, 학교 지하에 숨겨진 마법사의 돌을 지키는 모험을 해요. 마지막에는 겁을 이기고 어둠의 마왕 볼드모트의 음모를 막아요.",
+  kw:[["wizard", "마법사"], ["magic", "마법"], ["school", "학교"], ["friend", "친구"]],
+  vids:[{t:"Harry Potter and the Sorcerer’s Stone 🧙‍♂️ | Magical Bedtime Story for Kids 🌟 | Story Tail Trails", ch:"Story Tale Trail", len:"7:42", id:"qUeT_8PpuPI"}, {t:"Harry Potter and the Sorcerer's Stone In One Minute | Harry Potter Explained", ch:"Harry Potter Explained", len:"1:21", id:"ouxbK160HZo"}],
+  talk:"마법 학교에 간다면 어떤 과목을 가장 배우고 싶을까?",
+  mi:"\"Harry Potter learned he was a wizard at eleven.\"",
+  book:"Harry Potter and the Sorcerer's Stone"
+},
+{
+  no:38, id:"pippi", field:"fiction", emo:"🧦", ko:"삐삐 롱스타킹", en:"Pippi Longstocking",
+  story:"삐삐는 어른 없이 ‘빌라 빌레쿨라’라는 집에서 살아요. 얼굴에 주근깨가 있고, 빨간 땋은머리에 옷도 마음대로 입어요. 하지만 말을 번쩍 들어 올릴 만큼 힘이 세고, 무엇이든 자기 방식으로 해내는 씩씩한 아이예요. 옆집 톰미와 애니카는 삐삐 덕분에 신나는 하루를 보내요.",
+  kw:[["strong", "힘센"], ["adventure", "모험"], ["silly", "엉뚱한"], ["free", "자유로운"]],
+  vids:[{t:"Pippi Longstocking#Fairy tales#children's fairy tales", ch:"Uncle K's fairy tale story", len:"", id:"YZGyrgcA77s"}, {t:"Pippi Longstocking by Astrid Lindgren (Book Summary) - Minute Book Report", ch:"Minute Book Reports", len:"", id:"OpFMpf-Zgzw"}],
+  talk:"어른 없이 하루를 보낸다면 무엇을 하고 싶을까?",
+  mi:"\"Pippi is a very strong and free girl.\"",
+  book:"Pippi Longstocking"
+},
+{
+  no:39, id:"numberstars", field:"fiction", emo:"⭐", ko:"별을 헤아리며", en:"Number the Stars",
+  story:"1943년 덴마크, 열 살 안네마리는 나치 병사들이 유대인을 잡아 가는 무서운 시절을 살아요. 가장 친한 친구 엘렌을 가족처럼 숨겨 주고, 별 모양 목걸이를 소중히 지켜요. 보통의 소녀들이 보여 준 용감한 선택이 한 가족을 구하는 이야기예요.",
+  kw:[["brave", "용감한"], ["hide", "숨다"], ["star", "별"], ["war", "전쟁"]],
+  vids:[{t:"Number the Stars by Lois Lowry (Book Summary and Review) - Minute Book Report", ch:"Minute Book Reports", len:"4:23", id:"bXH3wJ5nd2g"}, {t:"NUMBER THE STARS by Lois Lowry | A Quick Summary", ch:"Literary Lane", len:"2:34", id:"PUz2Ai8K2uk"}],
+  talk:"친구에게 큰일이 생겼을 때 내가 할 수 있는 일은 무엇일까?",
+  mi:"\"Annemarie hid her friend Ellen from the soldiers.\"",
+  book:"Number the Stars"
+},
+{
+  no:40, id:"senses", field:"science", emo:"👀", ko:"오감", en:"My Five Senses",
+  story:"우리는 눈으로 보고, 귀로 듣고, 코로 냄새 맡고, 혀의 맛보기로 맛을 알고, 피부로 뜨겁고 차가운 것을 느껴요. 이 다섯 가지를 오감이라고 해요. 눈·귀·코·혀·피부가 모은 정보는 뇌로 가서 ‘이건 무엇이다’라고 알려 줘요.",
+  kw:[["sense", "감각"], ["eyes", "눈"], ["hear", "듣다"], ["brain", "뇌"]],
+  vids:[{t:"ASL The Five Senses for Kids", ch:"Learn Bright", len:"7:33", id:"Tx9lHEtY0nA"}, {t:"The Five Senses | The Dr. Binocs Show | Educational Videos For Kids", ch:"Peekaboo Kidz", len:"4:04", id:"q1xNuU7gaAQ"}],
+  talk:"눈을 감으면 어떤 감각이 더 또렷해질까?",
+  mi:"\"We have five senses: sight, hearing, smell, taste, and touch.\"",
+  book:"My Five Senses (Let's Read and Find Out Science 1)"
+},
+{
+  no:41, id:"body", field:"science", emo:"🦴", ko:"인체와 뼈", en:"The Human Body & Bones",
+  story:"우리 몸속에는 200개가 넘는 뼈가 있어요. 뼈는 몸을 단단하게 세워 주고, 심장·폐·뇌를 안전하게 감싸 줘요. 뼈와 근육이 함께 움직여 걷고 뛸 수 있고, 뼈 속에서는 새 피가 만들어져요.",
+  kw:[["bone", "뼈"], ["skeleton", "골격"], ["muscle", "근육"], ["protect", "보호하다"]],
+  vids:[{t:"Bones for Kids | Learn about the Skeletal System for Kids", ch:"Learn Bright", len:"7:15", id:"3MN-M4gsDX0"}, {t:"Bones | The Dr. Binocs Show | Learn Videos For Kids", ch:"Peekaboo Kidz", len:"4:17", id:"ywDOiNEdJVc"}],
+  talk:"튼튼한 뼈를 만들려면 무엇을 먹어야 할까?",
+  mi:"\"Bones hold up our body and protect our organs.\"",
+  book:"DK findout! Human Body, The Skeleton Inside You"
+},
+{
+  no:42, id:"blood", field:"science", emo:"❤️", ko:"피와 심장", en:"A Drop of Blood",
+  story:"심장은 주먹만 한 크기인데도 하루 종일 쉬지 않고 뛰어요. 심장이 피를 보내면 피가 온몸을 돌며 산소와 영양을 나눠 주고, 이산화탄소를 가져와요. 피가 빨간 것은 적혈구에 철이 들어 있기 때문이에요.",
+  kw:[["blood", "피"], ["heart", "심장"], ["oxygen", "산소"], ["vein", "혈관"]],
+  vids:[{t:"Circulatory System for Kids | Learn all about how blood travels through the body", ch:"Learn Bright", len:"8:14", id:"Dw0WO2XZ5fM"}, {t:"The Human Heart for Kids | Educational video to learn all about how the heart works", ch:"Learn Bright", len:"6:10", id:"rnIUFrx0DjI"}],
+  talk:"운동하면 심장이 빨리 뛰는 까닭은 무엇일까?",
+  mi:"\"The heart pumps blood all around the body.\"",
+  book:"A Drop of Blood (Let's Read and Find Out Science 2)"
+},
+{
+  no:43, id:"germs", field:"science", emo:"🦠", ko:"세균", en:"Germs Make Me Sick",
+  story:"세균은 너무 작아서 눈에 보이지 않는 생물이에요. 나쁜 세균이 몸에 들어오면 열이 나고 배가 아파요. 비누로 딱 20초 동안 손을 씻고, 기침할 때 팔로 입을 가리면 세균이 다른 사람에게 옮겨 가는 것을 막을 수 있어요.",
+  kw:[["germ", "세균"], ["soap", "비누"], ["sick", "아픈"], ["spread", "퍼지다"]],
+  vids:[{t:"Colds, the Flu, and You", ch:"SciShow Kids", len:"", id:"4uzNnKm41W8"}, {t:"How Germs Spread | Explaining the Science for Kids", ch:"Cincinnati Children's", len:"", id:"YBGsoimPXZg"}],
+  talk:"세균을 옮기지 않으려면 학교에서 무엇을 조심해야 할까?",
+  mi:"\"Washing hands stops germs from spreading.\"",
+  book:"Germs Make Me Sick! (Let's Read and Find Out Science 2)"
+},
+{
+  no:44, id:"digestion", field:"science", emo:"🍔", ko:"소화와 이", en:"Digestion & Teeth",
+  story:"햄버거를 먹으면 먼저 이가 음식을 잘게 씹어요. 음식은 식도를 지나 위에 들어가고, 위의 즙이 음식을 죽처럼 만들어요. 그다음 창자에서 몸에 필요한 영양을 빨아들이고, 남은 것은 몸 밖으로 나가요. 이는 음식을 씹는 일뿐 아니라 말할 때 소리를 내는 데도 쓰여요.",
+  kw:[["digest", "소화하다"], ["stomach", "위"], ["teeth", "이"], ["nutrient", "영양소"]],
+  vids:[{t:"Digestive System | The Dr. Binocs Show | Learn Videos For Kids", ch:"Peekaboo Kidz", len:"", id:"ZBZWgrfZFbU"}, {t:"Biology | \"What's In Our Digestive System?\" Explained | Human Body | Science for Kids", ch:"Big Bang Academy Kids", len:"", id:"W55-QiHCYGA"}],
+  talk:"잘게 씹어 먹으면 왜 몸에 더 좋을까?",
+  mi:"\"Food goes from the mouth to the stomach and then the intestines.\"",
+  book:"What Happens to a Hamburger? (Let's Read and Find Out Science 2), How Many Teeth?"
+},
+{
+  no:45, id:"animalgroups", field:"science", emo:"🐋", ko:"동물 분류와 동물의 무리", en:"Animal Groups",
+  story:"동물은 몸의 생김새와 새끼를 낳는 방법에 따라 무리로 나눠요. 털이 있고 젖을 먹이는 동물은 포유류, 깃털이 있고 알을 낳는 동물은 조류예요. 개구리처럼 물과 땅에서 사는 동물은 양서류, 비늘로 덮인 물고기는 어류예요. 고래는 물에 살지만 아기에게 젖을 먹이니까 포유류예요.",
+  kw:[["mammal", "포유류"], ["insect", "곤충"], ["feathers", "깃털"], ["group", "무리"]],
+  vids:[{t:"Amazing Animal Groups | Science for Kids", ch:"SciShow Kids", len:"4:25", id:"gwH8xGmqGmo"}, {t:"Animal Classification for Children: Classifying Vertebrates and Invertebrates for Kids - FreeSchool", ch:"Free School", len:"6:52", id:"mRidGna-V4E"}],
+  talk:"돌고래는 물고기일까, 아닐까? 왜 그럴까?",
+  mi:"\"Whales are mammals, not fish.\"",
+  book:"Baby Whales Drink Milk, Bugs Are Insects"
+},
+{
+  no:46, id:"foodchain", field:"science", emo:"🦊", ko:"먹이사슬", en:"Food Chains",
+  story:"풀은 햇빛으로 스스로 양식을 만들어요. 토끼가 풀을 먹고, 여우가 토끼를 먹지요. 이렇게 ‘누가 누구를 먹는가’가 이어진 것을 먹이사슬이라고 해요. 먹이사슬이 여러 개 얽히면 먹이그물이 되고, 하나가 사라지면 다른 동물도 힘들어져요.",
+  kw:[["food chain", "먹이사슬"], ["producer", "생산자"], ["consumer", "소비자"], ["ecosystem", "생태계"]],
+  vids:[{t:"FOOD CHAINS for Kids 🌱⬅🐝⬅🐦⬅🐺 Trophic Levels 🌼 Episode 1", ch:"Smile and Learn - English", len:"7:09", id:"0DL4AUBe3WA"}, {t:"Fabulous Food Chains: Crash Course Kids #7.1", ch:"Crash Course Kids", len:"3:25", id:"MuKs9o1s8h8"}],
+  talk:"우리 집 밥상에서 먹이사슬을 찾아본다면 무엇이 있을까?",
+  mi:"\"A food chain shows who eats whom.\"",
+  book:"Who Eats What? Food Chains and Food Webs, What's On The Food Chain Menu?"
+},
+{
+  no:47, id:"lifecycle", field:"science", emo:"🐸", ko:"개구리와 나비의 한살이", en:"Frog & Butterfly Life Cycles",
+  story:"개구리는 물속에 알을 낳아요. 알에서 올챙이가 나오고, 올챙이는 아가미로 숨다가 다리가 자라 개구리가 돼요. 나비는 잎에 알을 낳고, 애벌레가 잎을 많이 먹은 뒤 번데기가 되었다가 날개를 펴요. 이렇게 모습이 크게 바뀌는 것을 한살이라고 해요.",
+  kw:[["tadpole", "올챙이"], ["caterpillar", "애벌레"], ["life cycle", "한살이"], ["change", "변하다"]],
+  vids:[{t:"The Life Cycle of a Frog: Metamorphosis from Tadpole to Frog for Kids - FreeSchool", ch:"Free School", len:"3:59", id:"etGmCvIL014"}, {t:"Life Cycle Of A Frog! - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"4:10", id:"F3ElGMVU6SY"}],
+  talk:"우리도 자라면서 무엇이 바뀌었을까?",
+  mi:"\"A tadpole grows into a frog.\"",
+  book:"From Tadpole to Frog, From Caterpillar to Butterfly"
+},
+{
+  no:48, id:"seed", field:"science", emo:"🌱", ko:"씨에서 싹으로", en:"How a Seed Grows",
+  story:"씨앗은 물을 만나면 부풀어 오르고, 단단한 껍질을 밀고 싹이 나와요. 싹은 아래로 뿌리를 내려 물을 마시고, 위로 줄기를 올려 잎을 펼쳐요. 잎이 햇빛을 받으면 식물이 스스로 양식을 만들 수 있어요. 그래서 씨앗에는 새 식물이 될 힘이 들어 있어요.",
+  kw:[["seed", "씨앗"], ["sprout", "싹"], ["root", "뿌리"], ["soil", "흙"]],
+  vids:[{t:"How Does A Seed Become A Plant? | Backyard Science | SciShow Kids", ch:"SciShow Kids", len:"3:47", id:"tkFPyue5X3Q"}, {t:"Watch a Seed Sprout! | Squeaks Grows a Garden! | SciShow Kids", ch:"SciShow Kids", len:"5:33", id:"-rJdVQNy6TY"}],
+  talk:"콩을 물에 담가 두면 어떻게 될까?",
+  mi:"\"A seed needs water and sunlight to grow.\"",
+  book:"How a Seed Grows, From Seed to Plant"
+},
+{
+  no:49, id:"tree", field:"science", emo:"🌳", ko:"나무의 한 살", en:"A Tree Is a Plant",
+  story:"나무는 뿌리로 물을 빨아들이고, 줄기 속 길로 잎까지 올려 보내요. 잎은 햇빛과 공기로 양식을 만들어 나무를 자라게 해요. 나무를 가로로 자르면 동그란 나이테가 보이는데, 한 해에 한 줄씩 생겨 나무의 나이를 알려 줘요.",
+  kw:[["trunk", "줄기"], ["leaf", "잎"], ["ring", "나이테"], ["shade", "그늘"]],
+  vids:[{t:"Guess That Tree! | Science for Kids", ch:"SciShow Kids", len:"3:29", id:"qFVh2fTR2XA"}, {t:"Trees That Never Lose Their Leaves! | Science for Kids", ch:"SciShow Kids", len:"4:33", id:"hwfQEK29Wrg"}],
+  talk:"우리 동네에서 가장 나이 많은 나무는 몇 살일까?",
+  mi:"\"Tree rings tell how old a tree is.\"",
+  book:"A Tree Is a Plant, Be a Friend to Trees"
+},
+{
+  no:50, id:"water", field:"science", emo:"💧", ko:"물의 순환", en:"The Water Cycle",
+  story:"햇빛이 바닷물을 데우면 물이 수증기가 되어 하늘로 올라가요(증발). 높이 올라간 수증기는 차가워져 작은 물방울이 되고, 모여서 구름이 돼요(응결). 구름이 무거워지면 비나 눈이 되어 내려와요(강수). 이 물은 다시 바다와 강으로 모여 계속 돌고 돌아요.",
+  kw:[["evaporate", "증발하다"], ["condensation", "응결"], ["precipitation", "강수"], ["cycle", "순환"]],
+  vids:[{t:"The Water Cycle | The Dr. Binocs Show | Learn Videos For Kids", ch:"Peekaboo Kidz", len:"3:09", id:"ncORPosDrjI"}, {t:"The Water Cycle for Kids | Learn all about the water cycle", ch:"Learn Bright", len:"7:13", id:"TD3XSIE4ymo"}],
+  talk:"비 온 뒤 물웅덩이는 어디로 갔을까?",
+  mi:"\"The water cycle has three steps: evaporation, condensation, and precipitation.\"",
+  book:"The Magic School Bus At the Waterworks, Down Comes the Rain"
+},
+{
+  no:51, id:"photo", field:"science", emo:"🌿", ko:"식물의 광합성", en:"Photosynthesis",
+  story:"식물은 우리처럼 밥을 먹지 않아요. 잎으로 햇빛과 물, 이산화탄소를 모아 스스로 양식을 만들어요. 이 과정을 광합성이라고 하고, 이때 우리가 숨 쉬는 산소를 내놓아요. 잎이 초록색인 것은 엽록소 때문이에요.",
+  kw:[["sunlight", "햇빛"], ["chlorophyll", "엽록소"], ["oxygen", "산소"], ["grow", "자라다"]],
+  vids:[{t:"Photosynthesis | The Dr. Binocs Show | Learn Videos For Kids", ch:"Peekaboo Kidz", len:"3:41", id:"D1Ymc311XS8"}, {t:"Photosynthesis | Educational Video for Kids", ch:"Happy Learning English", len:"4:11", id:"UPBMG5EYydo"}],
+  talk:"우리 집 화분을 햇빛이 잘 드는 곳에 두면 어떻게 될까?",
+  mi:"\"Plants need sunlight and water to make food.\"",
+  book:"Be a Friend to Trees, A Tree Is a Plant"
+},
+{
+  no:52, id:"rocks", field:"science", emo:"🪨", ko:"암석과 화석", en:"Rocks & Fossils",
+  story:"땅속에는 성질이 다른 여러 돌이 있어요. 뜨거운 마그마가 식어서 굳은 돌, 모래와 진흙이 오래 눌려 굳은 돌이 있어요. 돌 속에서 옛날 생물의 모양이 찍힌 것을 화석이라고 하는데, 화석은 아주 오래전 동물과 식물이 살았다는 증거예요.",
+  kw:[["rock", "암석"], ["fossil", "화석"], ["layers", "층"], ["ancient", "아주 오래된"]],
+  vids:[{t:"How Metamorphic Rocks Are Like Butterflies | SciShow Kids", ch:"SciShow Kids", len:"", id:"8ZT9Bt7VZDU"}, {t:"Dig In To Paleontology", ch:"SciShow Kids", len:"", id:"1FjyKmpmQzc"}],
+  talk:"돌 하나를 주우면 그 돌은 어디서 왔을까?",
+  mi:"\"Fossils are the marks of living things from long ago.\"",
+  book:"Let's Go Rock Collecting, Fossils Tell of Long Ago"
+},
+{
+  no:53, id:"forces", field:"science", emo:"🧲", ko:"힘과 중력", en:"Forces & Gravity",
+  story:"물건을 밀거나 당기면 그 물건의 움직임이 달라져요. 이렇게 움직임을 바꾸는 것을 힘이라고 해요. 공을 위로 던져도 다시 떨어지는 것은 지구가 아래로 끌어당기기 때문이고, 이것이 중력이에요. 달에서는 중력이 약해서 같은 몸무게라도 훨씬 가볍게 느껴져요.",
+  kw:[["force", "힘"], ["push", "밀다"], ["gravity", "중력"], ["pull", "당기다"]],
+  vids:[{t:"Defining Gravity: Crash Course Kids #4.1", ch:"Crash Course Kids", len:"", id:"ljRlB6TuMOU"}, {t:"Gravity for Kids | Learn all about how gravitational force works", ch:"Learn Bright", len:"", id:"H9YMgx5T9Sk"}],
+  talk:"무거운 공과 가벼운 공을 동시에 떨어뜨리면 어느 것이 먼저 떨어질까?",
+  mi:"\"Gravity pulls everything down to the ground.\"",
+  book:"Forces Make Things Move, Gravity Is a Mystery"
+},
+{
+  no:54, id:"energy", field:"science", emo:"⚡", ko:"에너지", en:"Energy",
+  story:"우리가 뛰고 말하고 생각하는 데도 에너지가 필요해요. 에너지는 햇빛, 음식, 전기, 바람처럼 여러 모습으로 있어요. 에너지는 없어지지 않고 다른 모습으로 바뀌기만 해요. 석유와 석탄은 오래전 생물에서 온 에너지인데, 쓰면 공기를 더럽히기 때문에 햇빛·바람 에너지가 더 좋아요.",
+  kw:[["energy", "에너지"], ["fuel", "연료"], ["electricity", "전기"], ["change", "바뀌다"]],
+  vids:[{t:"Energy | The Dr. Binocs Show | Educational Videos For Kids", ch:"Peekaboo Kidz", len:"4:14", id:"Q0LBegPWzrg"}, {t:"What Are Sources of Energy? | Energy Explained | The Dr Binocs Show | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"5:43", id:"ViXtT8c4z-c"}],
+  talk:"우리 집에서 에너지를 아끼는 방법은 무엇이 있을까?",
+  mi:"\"Energy can change from one form to another.\"",
+  book:"Energy Makes Things Happen, Energy Resources (National Geographic)"
+},
+{
+  no:55, id:"matter", field:"science", emo:"🧊", ko:"물질의 세 가지 모습", en:"Matter: Solid, Liquid, Gas",
+  story:"세상 모든 물건은 아주 작은 알갱이로 이루어져 있어요. 얼음은 모양이 정해진 고체, 물은 흘러서 그릇 모양을 따르는 액체, 수증기는 눈에 보이지 않고 퍼지는 기체예요. 같은 물도 차가우면 얼음, 따뜻해지면 물, 더 뜨거워지면 수증기가 돼요.",
+  kw:[["solid", "고체"], ["liquid", "액체"], ["gas", "기체"], ["matter", "물질"]],
+  vids:[{t:"What Is Matter? - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"7:19", id:"QQsybALJoew"}, {t:"States of matter for kids - What are the states of matter? Solid, liquid and gas", ch:"Smile and Learn - English", len:"3:13", id:"JQ4WduVp9k4"}],
+  talk:"우리 집 냉장고에서 세 가지 모습을 모두 찾아볼 수 있을까?",
+  mi:"\"Water can be a solid, a liquid, or a gas.\"",
+  book:"What Is the World Made Of?"
+},
+{
+  no:56, id:"solar", field:"science", emo:"🪐", ko:"태양계와 행성", en:"The Solar System",
+  story:"태양 둘레를 8개의 행성이 돌고 있어요. 수성·금성·지구·화성은 작은 바위 행성이고, 목성·토성·천왕성·해왕성은 큰 가스 행성이에요. 지구가 태양을 한 바퀴 도는 데 1년이 걸리고, 스스로 한 바퀴 도는 것이 하루예요.",
+  kw:[["planet", "행성"], ["orbit", "궤도를 돌다"], ["gravity", "중력"], ["solar system", "태양계"]],
+  vids:[{t:"Formation of the Solar System | The Dr. Binocs Show | Learn Videos For Kids", ch:"Peekaboo Kidz", len:"3:54", id:"IRZYMimUET8"}, {t:"SOLAR SYSTEM - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"", id:"w36yxLgwUOc"}],
+  talk:"가장 가 보고 싶은 행성은 어디고, 왜?",
+  mi:"\"Earth goes around the Sun once a year.\"",
+  book:"The Planets in Our Solar System, DK findout! Universe"
+},
+{
+  no:57, id:"moon", field:"science", emo:"🌙", ko:"달", en:"What the Moon Is Like",
+  story:"달은 스스로 빛을 내지 않고 햇빛을 받아 밝게 보여요. 달이 지구 둘레를 돌면서 우리가 보는 밝은 부분이 조금씩 달라지는데, 이것이 달의 위상이에요. 달에는 공기가 거의 없고 분화구가 많아요. 1969년부터 지금까지 열두 명이 달을 걸었어요.",
+  kw:[["moon", "달"], ["crater", "분화구"], ["reflect", "반사하다"], ["astronaut", "우주비행사"]],
+  vids:[{t:"Phases Of The Moon | Why Does The Moon Change Its Shape? | Space | Dr Binocs Show | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"6:00", id:"BQvo7vyCmuE"}, {t:"🌚 Moon Phases for Kids | Astronomy for Kids | All About Moon Phases | Twinkl USA", ch:"Twinkl Teaching Resources - United States", len:"2:50", id:"2Xz3KPG5s7U"}],
+  talk:"달이 낮에도 보일 때가 있는데 왜 그럴까?",
+  mi:"\"The Moon reflects light from the Sun.\"",
+  book:"Our Universe: Mars! Earthlings Welcome, What the Moon Is Like"
+},
+{
+  no:58, id:"mars", field:"science", emo:"🔴", ko:"화성과 우주 탐사", en:"Mars & Space Exploration",
+  story:"화성은 붉은 흙과 돌로 덮인 행성이에요. 지구처럼 계절이 있고, 아주 오래전에는 강이 흘렀던 자국도 남아 있어요. 그래서 사람은 로봇 탐사선을 보내 화성의 돌과 공기를 조사하며 살 수 있는 곳인지 알아보고 있어요.",
+  kw:[["Mars", "화성"], ["rover", "탐사 로봇"], ["planet", "행성"], ["explore", "탐사하다"]],
+  vids:[{t:"Meet the Mars Rovers! | Let's Explore Mars! | SciShow Kids", ch:"SciShow Kids", len:"6:48", id:"ujh-dtEvyIw"}, {t:"How Will We Get To Mars? | Let's Explore Mars! | SciShow Kids", ch:"SciShow Kids", len:"6:48", id:"FVRwP3FmUeI"}],
+  talk:"화성에 사람이 산다면 어떤 집이 필요할까?",
+  mi:"\"Scientists send robots to explore Mars.\"",
+  book:"Our Universe: Mars! Earthlings Welcome, Magic Tree House Fact Tracker: Space"
+},
+{
+  no:59, id:"weather", field:"science", emo:"🌦️", ko:"비와 계절", en:"Rain & Seasons",
+  story:"구름 속 작은 물방울이 많이 모여 무거워지면 비가 내려요. 기온이 아주 낮으면 물방울이 눈으로 내려요. 지구는 기울어진 채 태양 둘레를 돌기 때문에, 햇빛을 비스듬히 받는 곳은 추워지고 곧게 받는 곳은 더워져요. 이렇게 봄·여름·가을·겨울이 생겨요.",
+  kw:[["season", "계절"], ["cloud", "구름"], ["tilt", "기울기"], ["weather", "날씨"]],
+  vids:[{t:"Seasons and the Sun: Crash Course Kids 11.1", ch:"Crash Course Kids", len:"3:57", id:"b25g4nZTHvM"}, {t:"The Four Seasons for Kids | Learn about the four seasons throughout the year", ch:"Learn Bright", len:"6:49", id:"4HeeCYVqf3U"}],
+  talk:"우리나라에서 여름과 겨울의 햇빛은 어떻게 다를까?",
+  mi:"\"Earth's tilt gives us four seasons.\"",
+  book:"Down Comes the Rain, The Sun and the Moon"
+},
+{
+  no:60, id:"climate", field:"science", emo:"🌡️", ko:"기후 변화와 오염", en:"Climate Change & Pollution",
+  story:"오늘 비가 오는 것은 날씨이고, 30년 동안의 평균을 보는 것은 기후예요. 석유와 석탄을 태우면 이산화탄소가 늘어 지구가 천천히 더워져요. 기후가 바뀌면 얼음이 녹고 폭풍과 가뭄이 심해져요. 쓰레기를 줄이고 덜 태우면 공기가 깨끗해져요.",
+  kw:[["climate", "기후"], ["pollution", "오염"], ["recycle", "재활용하다"], ["protect", "지키다"]],
+  vids:[{t:"Global Warming - The End Game | The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz", ch:"Peekaboo Kidz", len:"", id:"Y3gqoDUtmt4"}, {t:"Climate Change | Educational Video for Kids", ch:"Happy Learning English", len:"", id:"YsvABLmrpX4"}],
+  talk:"우리 집에서 쓰레기를 줄이는 가장 쉬운 방법은 무엇일까?",
+  mi:"\"Burning fuel makes the Earth warmer.\"",
+  book:"What Is Climate?, Climate Change (National Geographic), Pollution (National Geographic), DK findout! Garbage"
+},
+{
+  no:61, id:"biomes", field:"science", emo:"🐻‍❄️", ko:"열대우림과 극지방", en:"Rain Forests & the Polar Regions",
+  story:"적도 근처의 열대우림은 1년 내내 덥고 비가 많이 와서 나무가 빽빽해요. 많은 동물이 나뭇잎과 나무 높은 곳을 집으로 삼아요. 반대로 북극과 남극은 아주 추워서 북극곰과 펭귄이 살아요. 썰매개·눈·얼음이 오래 남는 곳이라 몸을 두껍게 감싸는 지방이 필요해요.",
+  kw:[["rain forest", "열대우림"], ["polar", "극지방"], ["habitat", "서식지"], ["protect", "보호하다"]],
+  vids:[{t:"Explore the Rainforest! | Ecology for Kids", ch:"SciShow Kids", len:"", id:"KMdD6TTDZ_g"}, {t:"Polar Bears for Kids | Arctic Animals", ch:"Homeschool Pop", len:"", id:"sVGazL-1qSM"}],
+  talk:"열대우림과 북극, 어느 곳 사람·동물이 더 다른 점을 느낄까?",
+  mi:"\"Rain forests are hot and wet all year long.\"",
+  book:"Rain Forests (Magic Tree House Fact Tracker), Polar Bears and the Arctic, dk findout! Arctic and Antarctic"
+},
+{
+  no:62, id:"maps", field:"society", emo:"🗺️", ko:"지도·대륙·대양", en:"Maps, Continents & Oceans",
+  story:"지구에는 큰 땅 7개(대륙)와 큰 바다 5개(대양)가 있어요. 우리나라는 아시아에 있고, 아시아는 가장 큰 대륙이에요. 지도 가운데를 가로지르는 선이 적도이고, 적도 근처는 1년 내내 덥고 극지방은 아주 추워요. 지도에는 위쪽이 북쪽이 되도록 어떤 방향을 먼저 정해 두었어요.",
+  kw:[["continent", "대륙"], ["ocean", "대양"], ["map", "지도"], ["equator", "적도"]],
+  vids:[{t:"OCEANS for Kids - Geography for Kids", ch:"Smile and Learn - English", len:"5:21", id:"zGtemTLAjCw"}, {t:"How to Remember the Seven Continents! ...for Kids!", ch:"Mr. DeMaio", len:"6:54", id:"rCYERpZ4Ujc"}],
+  talk:"지구본을 보며 우리 집에서 가장 가까운 바다를 찾아보자.",
+  mi:"\"Which continent do we live in?\"",
+  book:"Me on the Map, Continents: What You Need to Know"
+},
+{
+  no:63, id:"exploration", field:"society", emo:"🧭", ko:"대항해시대", en:"The Age of Exploration",
+  story:"500년쯤 전 유럽 사람들은 후추 같은 향신료를 아주 비싸게 샀어요. 더 싸게 구하려고 배를 타고 바다로 나가기 시작했는데, 이때를 대항해시대라고 해요. 나침반과 지도가 좋아지면서 콜럼버스, 마젤란 같은 사람들이 먼 바다를 건넜어요. 이 항해로 세계 지도가 크게 바뀌었어요.",
+  kw:[["explore", "탐험하다"], ["compass", "나침반"], ["spice", "향신료"], ["route", "길·항로"]],
+  vids:[{t:"Christopher Columbus for Kids | Bedtime History", ch:"Bedtime History", len:"5:45", id:"kJ5JTJm3rzQ"}, {t:"Vasco da Gama | Age of Exploration Made Easy", ch:"Bedtime History", len:"5:49", id:"K0cBHLAVH30"}],
+  talk:"나침반이 없다면 바다에서 어떻게 방향을 찾을까?",
+  mi:"\"Explorers sailed to find new routes to Asia.\"",
+  book:"What Was the Age of Exploration?, Pepper: The King of Spices"
+},
+{
+  no:64, id:"egypt", field:"society", emo:"🏜️", ko:"이집트 미라와 피라미드", en:"Mummies & Pyramids",
+  story:"이집트 사람들은 나일강 근처에서 살며 계단식 피라미드부터 큰 피라미드까지 만들었어요. 파라오가 죽으면 몸을 약으로 감싸 미라로 만들고, 무덤에 함께 둘 물건도 넣었어요. 큰 피라미드는 지금도 서 있고, 그 안에서 파라오의 보물이 발견되기도 했어요.",
+  kw:[["mummy", "미라"], ["pyramid", "피라미드"], ["pharaoh", "파라오"], ["tomb", "무덤"]],
+  vids:[{t:"Ancient Egypt for Kids", ch:"Homeschool Pop", len:"7:40", id:"lBYmOuajdC8"}, {t:"Ancient Egypt Facts for Kids | Classroom History Video", ch:"Homeschool Pop", len:"7:50", id:"_0DUlp7NOeM"}],
+  talk:"3,000년 전 사람들의 물건을 지금도 만질 수 있는 까닭은 무엇일까?",
+  mi:"\"Ancient Egyptians built pyramids for their kings.\"",
+  book:"Mummies and Pyramids (Magic Tree House Fact Tracker)"
+},
+{
+  no:65, id:"middleages", field:"society", emo:"🏰", ko:"중세 시대", en:"The Middle Ages",
+  story:"유럽의 중세는 1,000년쯤 이어진 긴 시기예요. 왕과 기사, 농부가 따로 살았고, 돌로 지은 커다란 성이 있어야 적으로부터 마을을 지킬 수 있었어요. 기사는 갑옷을 입고 말을 타고 싸웠고, 농부는 땅을 일궈 먹을 것을 만들었어요.",
+  kw:[["knight", "기사"], ["castle", "성"], ["armor", "갑옷"], ["village", "마을"]],
+  vids:[{t:"The Middle Ages for kids - 5 things you should know - History for Kids (Updated Version)", ch:"Smile and Learn - English", len:"4:31", id:"3zqOXN-cuqI"}, {t:"History of Medieval Castles for Kids | Middle Ages | History Made Easy", ch:"Bedtime History", len:"6:45", id:"bbq0l5mYiuc"}],
+  talk:"성 벽을 쌓는다면 어떤 모양이 가장 튼튼할까?",
+  mi:"\"Knights in armor lived in castles in the Middle Ages.\"",
+  book:"Horrible Histories: Mealy Middle Ages"
+},
+{
+  no:66, id:"thanksgiving", field:"society", emo:"🦃", ko:"첫 추수감사절", en:"The First Thanksgiving",
+  story:"1620년, 영국에서 온 필그림들이 메이플라워호를 타고 아메리카에 도착했어요. 첫해 겨울을 아주 힘들게 보낸 뒤, 이웃 원주민들이 옥수수 심는 법과 사냥을 알려 주었어요. 다음 해 가을에 풍성한 수확을 거두자 모두 함께 음식을 나누며 감사했고, 이것이 추수감사절의 시작이 되었어요.",
+  kw:[["harvest", "수확"], ["thankful", "감사하는"], ["settler", "정착민"], ["share", "나누다"]],
+  vids:[{t:"Pilgrims for Kids | History of Pilgrims and the first Thanksgiving", ch:"Learn Bright", len:"6:54", id:"OBjqrKyfRnA"}, {t:"The First Thanksgiving | History | Holidays | Little Fox | Animated Stories for Kids", ch:"Little Fox - Kids Stories and Songs", len:"4:57", id:"Yh_0t4EcsjE"}],
+  talk:"이번 주에 내가 고마웠던 일 세 가지를 말해 보자.",
+  mi:"\"The Pilgrims shared a harvest feast with their neighbors.\"",
+  book:"What Was the First Thanksgiving?, Pilgrims (Magic Tree House Fact Tracker)"
+},
+{
+  no:67, id:"bostontea", field:"society", emo:"☕", ko:"보스턴 차 사건", en:"The Boston Tea Party",
+  story:"영국은 아메리카 식민지 사람들에게 차세를 내라고 했어요. 화가 난 사람들이 1773년 보스턴 항구에 정박한 배에 올라 차 상자들을 바다에 던져 버렸어요. 이 사건 뒤 영국이 더 강하게 나오면서 식민지 사람들의 마음은 독립 쪽으로 기울었어요.",
+  kw:[["tax", "세금"], ["protest", "항의하다"], ["harbor", "항구"], ["colony", "식민지"]],
+  vids:[{t:"The Boston Tea Party for Kids", ch:"Bedtime History - Topic", len:"6:26", id:"MtIKaUCXxZ8"}, {t:"The Boston Tea Party | American Revolution Simple History", ch:"Bedtime History", len:"6:26", id:"ubvM9ixIOjU"}],
+  talk:"세금이 왜 필요하고, 왜 화가 날까?",
+  mi:"\"Colonists threw tea into Boston Harbor to protest taxes.\"",
+  book:"What Was the Boston Tea Party?"
+},
+{
+  no:68, id:"declaration", field:"society", emo:"📜", ko:"독립선언문과 미국 독립", en:"The Declaration of Independence",
+  story:"1776년 7월 4일, 아메리카 13개 식민지 대표들이 독립선언문에 서명했어요. 이 문서에는 “모든 사람은 똑같이 만들어졌고, 살 자유와 행복을 찾을 권리가 있다”고 적혀 있어요. 이 선언으로 미국은 영국과의 전쟁을 이어 갔고, 1783년에 마침내 독립을 인정받았어요.",
+  kw:[["independence", "독립"], ["declare", "선언하다"], ["right", "권리"], ["liberty", "자유"]],
+  vids:[{t:"The Declaration of Independence For Kids | A Quick Crash Course on the Declaration", ch:"Learn Bright", len:"5:09", id:"TiduzZTWFOU"}, {t:"Declaration of Independence For Kids | History Made Easy", ch:"Bedtime History", len:"6:25", id:"qBKotZVmGi8"}],
+  talk:"모든 사람이 가지는 권리에는 무엇이 있을까?",
+  mi:"\"The Declaration of Independence was signed in 1776.\"",
+  book:"What Is the Declaration of Independence?, American Revolution (Magic Tree House Fact Tracker)"
+},
+{
+  no:69, id:"fiftystates", field:"society", emo:"🗽", ko:"미국의 50개 주", en:"The Fifty States",
+  story:"미국은 50개의 주가 모여 만든 나라예요. 주마다 이름, 수도, 깃발, 꽃이 있고 스스로 법을 만드는 힘도 있어요. 가장 큰 주는 알래스카이고, 가장 인구가 많은 주는 캘리포니아예요. 하와이는 미국에서 유일하게 섬으로 된 주예요.",
+  kw:[["state", "주"], ["capital", "수도"], ["flag", "깃발"], ["union", "연합"]],
+  vids:[{t:"Fun Facts for 50 States | Learn an interesting fact for each state of the USA!", ch:"Learn Bright", len:"7:33", id:"gcVAy17O5nE"}, {t:"50 States of America | A history of the 50 U.S. States", ch:"Learn Bright", len:"5:34", id:"mTzN6FVM7fU"}],
+  talk:"50개 주 중 한 곳에 살 수 있다면 어디를 고르고 싶을까?",
+  mi:"\"The United States has fifty states.\"",
+  book:"Smart About the Fifty States"
+},
+{
+  no:70, id:"presidents", field:"society", emo:"🏛️", ko:"미국 대통령과 선거", en:"Presidents & Elections",
+  story:"미국 사람들은 4년마다 투표로 대통령을 뽑아요. 대통령은 백악관에서 일하고, 법을 만들고 고치는 일을 도와요. 처음에는 가난한 사람, 여자, 흑인은 투표를 할 수 없었어요. 오랜 노력 끝에 지금은 18살이 넘은 모든 시민이 투표할 수 있어요.",
+  kw:[["vote", "투표하다"], ["election", "선거"], ["citizen", "시민"], ["term", "임기"]],
+  vids:[{t:"Election day. Voting for Kids. Why Voting is Important?", ch:"Kids Academy", len:"2:44", id:"GrG7zBUDiqQ"}, {t:"🇺🇸 Election Day for Kids | 4 November | Voting Process | Democracy for Kids | Twinkl USA", ch:"Twinkl Teaching Resources - United States", len:"5:06", id:"uPRBUru3_0M"}],
+  talk:"우리 반에서 결정을 투표로 한다면 무엇을 정하고 싶을까?",
+  mi:"\"Americans vote for a president every four years.\"",
+  book:"Smart About the Presidents, What Is the Declaration of Independence?"
+},
+{
+  no:71, id:"monuments", field:"society", emo:"🗿", ko:"미국의 기념물과 엘리스섬", en:"US Monuments & Ellis Island",
+  story:"미국에는 나라의 역사를 기억하는 큰 조형물이 많아요. 자유의 여신상은 1886년 프랑스가 선물한 것이고, 러시모어산 바위에는 대통령 네 명의 얼굴이 새겨져 있어요. 워싱턴 기념탑은 첫 대통령을 기억하는 아주 높은 탑이에요. 엘리스섬은 1892년부터 많은 이민자가 미국에 들어오며 처음 심사를 받은 곳이에요.",
+  kw:[["monument", "기념물"], ["statue", "조각상"], ["immigrant", "이민자"], ["memory", "기억"]],
+  vids:[{t:"The Statue of Liberty for Kids: Famous World Landmarks for Children - FreeSchool", ch:"Free School", len:"", id:"usHRc7G0gVo"}, {t:"The Story of Ellis Island | New York | History Made Easy", ch:"Bedtime History", len:"", id:"7vRFY8I_Nfo"}],
+  talk:"우리 동네에서 오래 기억하고 싶은 곳은 어디일까?",
+  mi:"\"The Statue of Liberty was a gift from France.\"",
+  book:"What Is the Statue of Liberty?, The Washington Monument, Mount Rushmore, Ellis Island (National Geographic Kids Readers)"
+},
+{
+  no:72, id:"ww1", field:"society", emo:"🪖", ko:"1차 세계대전", en:"World War I",
+  story:"1914년, 유럽의 여러 나라가 편을 갈라 크게 싸우기 시작했어요. 군인들은 참호라는 긴 도랑에서 지내며 싸웠고, 비행기가 처음으로 전쟁에 쓰였어요. 4년 뒤 1918년에 전쟁이 끝났지만 많은 사람이 목숨을 잃고 나라들의 지도가 바뀌었어요.",
+  kw:[["war", "전쟁"], ["trench", "참호"], ["soldier", "군인"], ["peace", "평화"]],
+  vids:[{t:"World War I for Kids | History Made Easy", ch:"Bedtime History", len:"5:54", id:"RBtyaelrgmg"}, {t:"The Sinking of the Lusitania | World War I History for Kids", ch:"Bedtime History", len:"5:24", id:"ME3H0hURaEI"}],
+  talk:"전쟁을 막으려면 나라들 사이에 무엇이 필요할까?",
+  mi:"\"World War I lasted from 1914 to 1918.\"",
+  book:"What Was World War I?"
+},
+{
+  no:73, id:"ww2", field:"society", emo:"🕊️", ko:"2차 세계대전", en:"World War II",
+  story:"1939년, 독일의 히틀러가 이웃 나라를 침략하며 2차 세계대전이 시작되었어요. 미국·영국·소련 같은 나라들이 손을 잡고 맞섰고, 1945년에 전쟁이 끝났어요. 이 전쟁에서 나치가 유대인을 비롯한 많은 사람을 괴롭힌 일은 세계가 오래 기억해야 할 큰 상처로 남았어요.",
+  kw:[["war", "전쟁"], ["ally", "동맹국"], ["invade", "침략하다"], ["remember", "기억하다"]],
+  vids:[{t:"World War II for Kids | A world war 2 crash course for kids", ch:"Learn Bright", len:"", id:"KS40lAdqAVY"}, {t:"A Brief Overview of World War II", ch:"Simple History", len:"", id:"HUqy-OQvVtI"}],
+  talk:"다시 이런 일이 생기지 않으려면 우리는 무엇을 기억해야 할까?",
+  mi:"\"World War II ended in 1945.\"",
+  book:"World War II (Magic Tree House Fact Tracker), DK findout! World War II"
+},
+{
+  no:74, id:"industrial", field:"society", emo:"🏭", ko:"산업혁명", en:"The Industrial Revolution",
+  story:"1700년대 영국에서 증기기관이 발명되면서 일하는 방법이 크게 바뀌었어요. 사람들은 집에서 손으로 만들던 물건을 큰 공장에서 기계로 만들기 시작했어요. 기차와 배가 더 빠르게 움직이자 물건도 사람도 멀리까지 갈 수 있게 되었어요.",
+  kw:[["machine", "기계"], ["factory", "공장"], ["steam", "증기"], ["invent", "발명하다"]],
+  vids:[{t:"The Industrial Revolution - 5 things you should know - History for children", ch:"Smile and Learn - English", len:"3:13", id:"vItGE697NXM"}, {t:"⚙️ Discover the Industrial Revolution | Educational Videos for Children | @HappyLearningENG", ch:"Happy Learning English", len:"3:32", id:"HfpufyFNSMw"}],
+  talk:"기계가 대신해 준다면 우리는 남은 시간에 무엇을 하고 싶을까?",
+  mi:"\"The industrial revolution brought factories and steam engines.\"",
+  book:"What Was the Industrial Revolution?, Energy Sources: The Pros and Cons"
+},
+{
+  no:75, id:"titanic", field:"society", emo:"🚢", ko:"타이타닉", en:"The Titanic",
+  story:"1912년, 타이타닉은 세계에서 가장 크고 멋진 배로 첫 항해를 시작했어요. “침몰하지 않는 배”라고 불렸지만 4월 14일 밤, 대서양에서 빙산에 부딪혔어요. 구명보트가 모든 사람을 태우기에 모자랐고, 배는 새벽에 가라앉았어요. 이 사건 뒤로는 배마다 모든 사람이 탈 수 있는 구명보트를 꼭 갖추게 되었어요.",
+  kw:[["ship", "배"], ["iceberg", "빙산"], ["lifeboat", "구명보트"], ["sink", "가라앉다"]],
+  vids:[{t:"Lost Treasures of The Titanic | For Kids", ch:"Bedtime History", len:"8:28", id:"256AAtEtcLU"}, {t:"The Titanic: Stories of Survival | For Kids", ch:"Bedtime History", len:"4:29", id:"eP4Gc0-frQA"}],
+  talk:"배를 만들 때 무엇을 가장 먼저 확인해야 할까?",
+  mi:"\"The Titanic hit an iceberg and sank in 1912.\"",
+  book:"What Was Built to Be a Ship of Dreams? The Titanic"
 }
 ];
 
-var BG_FIELD = {person:{em:'👤', name:'인물'}, society:{em:'🏛️', name:'사회'}, science:{em:'🔬', name:'과학'}};
-/* 인물 → 사회 → 과학 순으로 한 바퀴 도는 순서 (BG 배열 인덱스) */
-var BG_ORDER = [0,5,10,1,6,11,2,7,12,3,8,13,4,9,14];
-var BG_BASE = '2026-12-16';
+var BG_FIELD = {person:{em:'👤', name:'인물'}, fiction:{em:'📖', name:'소설·신화'}, science:{em:'🔬', name:'과학'}, society:{em:'🏛️', name:'사회·역사'}};
+/* 필독 리스트 143 순서 그대로: 인물(1~29) → 소설·신화(30~39) → 과학(40~61) → 사회·역사(62~75).
+   2026-12-17에 1번, 2027-03-01(시험 전날)에 75번이 열려요. */
+var BG_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+var BG_BASE = '2026-12-17';
 function bgDayNo(k){
   return Math.round((parseKey(k || todayKey()).getTime() - parseKey(BG_BASE).getTime()) / 86400000);
 }
