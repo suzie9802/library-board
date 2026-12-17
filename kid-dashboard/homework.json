@@ -22,6 +22,11 @@
   ],
   "2026-12-17": [
     { "id": "hw1", "text": "Spectrum Test Practice Pg 115~116" },
-    { "id": "hw2", "text": "Bricks Reading Dictation 1페이지 (앞표지 QR 듣기)" }
+    {
+      "id": "hw2",
+      "text": "Bricks Reading Dictation 한 페이지 (Unit 3 · In Your Neighborhood)",
+      "audioUrl": "https://mp3.ebricks.co.kr/updata/goods/20181018/89691400153984253375.mp3",
+      "audioLabel": "Unit 3: In Your Neighborhood"
+    }
   ]
 }

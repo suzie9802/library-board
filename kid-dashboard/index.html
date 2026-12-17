@@ -124,6 +124,25 @@
 
   /* ---------- rows ---------- */
   .rows{display:grid; gap:9px}
+  /* ---------- 숙제 딕테이션 오디오 ---------- */
+  .rowbox{display:flex; flex-direction:column; gap:6px; min-width:0}
+  .hwaudio{
+    display:flex; flex-direction:column; gap:4px; min-width:0; margin:0 2px;
+    padding:7px 10px 8px; border-radius:14px; border:1.5px solid #bfe3fa;
+    background:linear-gradient(180deg,#f1f9ff,#dff2ff);
+  }
+  .hwaudio-head{display:flex; align-items:center; gap:6px; min-width:0}
+  .hwaudio-ico{font-size:15px; line-height:1; flex:0 0 auto}
+  .hwaudio-label{font-size:13px; font-weight:800; color:#1f5f83; line-height:1.3; min-width:0; overflow-wrap:anywhere}
+  .hwaudio-hint{margin-left:auto; flex:0 0 auto; font-size:11px; font-weight:800; color:#5e9cbc; white-space:nowrap}
+  .hwaudio audio{display:block; width:100%; max-width:100%; height:36px; min-width:0}
+  @media (prefers-color-scheme: dark){
+    .hwaudio{background:linear-gradient(180deg,#1b3140,#162733); border-color:#2c5470}
+    .hwaudio-label{color:#a9d9f6}
+    .hwaudio-hint{color:#7db1cd}
+  }
+  .blist .rowbox{margin-bottom:5px}
+  .blist .rowbox .bitem{margin-bottom:0}
   .row{
     display:flex; align-items:flex-start; gap:11px; padding:11px 12px; border-radius:18px;
     background:var(--paper); border:2px solid var(--line); cursor:pointer; min-width:0;
@@ -2459,6 +2478,22 @@ function praiseFor(uid){
   return PRAISE[h % PRAISE.length];
 }
 
+/* 숙제 딕테이션 음원: 공개 웹은 외부 audioUrl 을 우선 쓰고, 없으면 로컬 audio 로 폴백 */
+function audioSrcOf(it){
+  if(!it) return '';
+  var src = String(it.audioUrl || it.audio || '').trim();
+  if(!src || !/^(https?:\/\/|(?:\.\/)?[A-Za-z0-9_\-]+\/)/.test(src)) return '';
+  return src;
+}
+function audioBoxHtml(it){
+  var src = audioSrcOf(it);
+  if(!src) return '';
+  var label = it.audioLabel ? String(it.audioLabel) : 'Bricks Reading 딕테이션';
+  return '<div class="hwaudio" data-hwaudio="1">'
+    + '<div class="hwaudio-head"><span class="hwaudio-ico" aria-hidden="true">🎧</span><span class="hwaudio-label">' + esc(label) + '</span><span class="hwaudio-hint">눌러서 듣기</span></div>'
+    + '<audio controls preload="metadata" playsinline src="' + esc(src) + '"></audio>'
+    + '</div>';
+}
 function rowHtml(opts){
   var cls = 'row ' + opts.color + (opts.done ? ' done' : '');
   var h = '<div class="' + cls + '" data-toggle="' + esc(opts.uid) + '" role="button" tabindex="0" aria-pressed="' + (opts.done?'true':'false') + '">';
@@ -2477,6 +2512,8 @@ function rowHtml(opts){
     h += '</div>';
   }
   h += '</div></div>';
+  var ab = audioBoxHtml(opts);
+  if(ab) h = '<div class="rowbox">' + h + ab + '</div>';
   return h;
 }
 function isSubOn(uid, i){ return isChk(uid + ':s' + i); }
@@ -2873,7 +2910,7 @@ function renderMain(){
     html += '<div class="empty">오늘은 숙제가 없어요 🎉</div>';
   } else {
     html += rowsWithDone(m.hw, function(x){
-      return rowHtml({uid:'h:'+x.it.id, color:'sky', emoji:'✏️', name:x.it.text, done:x.done, subs:[], praise:true});
+      return rowHtml({uid:'h:'+x.it.id, color:'sky', emoji:'✏️', name:x.it.text, done:x.done, subs:[], praise:true, audio:x.it.audio, audioUrl:x.it.audioUrl, audioLabel:x.it.audioLabel});
     }, '오늘은 숙제가 없어요 🎉', '오늘 숙제 다 끝냈어요! 🎉');
   }
   html += '</section>';
@@ -3627,6 +3664,8 @@ document.addEventListener('click', function(e){
 
 /* row taps on main */
 mainEl.addEventListener('click', function(e){
+  /* 오디오 플레이어를 만지다 숙제 체크가 토글되지 않도록 여기서 멈춘다 */
+  if(e.target.closest('.hwaudio')){ e.stopPropagation(); return; }
   var sub = e.target.closest('[data-sub]');
   if(sub){
     e.preventDefault();
@@ -3637,6 +3676,7 @@ mainEl.addEventListener('click', function(e){
   if(row){ toggleItem(row.getAttribute('data-toggle'), ptOf(e, row)); return; }
 });
 mainEl.addEventListener('keydown', function(e){
+  if(e.target.closest('.hwaudio')) return;
   if(e.key !== 'Enter' && e.key !== ' ') return;
   var row = e.target.closest('[data-toggle]');
   if(row){ e.preventDefault(); toggleItem(row.getAttribute('data-toggle'), ptOf(null, row)); }
@@ -4652,11 +4692,28 @@ function applyHomeworkJson(data){
       if(!it) return;
       var text = String(it.text == null ? '' : it.text).trim();
       if(!text) return;
-      var id = 'j' + String(it.id || i).replace(/[^A-Za-z0-9_-]/g, '');
+      var rawId = String(it.id || i).replace(/[^A-Za-z0-9_-]/g, '');
+      var id = 'j' + rawId;
       var before = null;
       for(var k = 0; k < cur.length; k++){ if(cur[k].id === id) before = cur[k]; }
-      if(!before || before.text !== text) changed = true;
-      merged.push({id:id, text:text, src:'json'});
+      var item = {id:id, text:text, src:'json'};
+      if(it.audio) item.audio = String(it.audio);
+      if(it.audioUrl) item.audioUrl = String(it.audioUrl);
+      if(it.audioLabel) item.audioLabel = String(it.audioLabel);
+      /* 같은 숙제가 수동 등록 항목(hw2 등)으로 이미 있으면 json 항목을 겹쳐 쌓지 않고 그 항목을 갱신 */
+      var dup = null;
+      for(var d = 0; d < merged.length; d++){
+        if(String(merged[d].id || '').replace(/^j/, '') === rawId){ dup = merged[d]; break; }
+      }
+      if(dup){
+        if(dup.text !== text) { dup.text = text; changed = true; }
+        if(item.audio && dup.audio !== item.audio){ dup.audio = item.audio; changed = true; }
+        if(item.audioUrl && dup.audioUrl !== item.audioUrl){ dup.audioUrl = item.audioUrl; changed = true; }
+        if(item.audioLabel && dup.audioLabel !== item.audioLabel){ dup.audioLabel = item.audioLabel; changed = true; }
+        return;
+      }
+      if(!before || before.text !== text || before.audio !== item.audio || before.audioUrl !== item.audioUrl || before.audioLabel !== item.audioLabel) changed = true;
+      merged.push(item);
     });
     if(merged.length !== cur.length) changed = true;
     setHW(date, merged);
