@@ -1,0 +1,1873 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>넘버블럭스 초등수학 계통도</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   넘버블럭스 초등수학 계통도 — 이 화면이 무엇인지
+   1) 교실 벽에 붙은 큰 수학 계통도 포스터 (종이, 접힌 자리)
+   2) 넘버랜드의 블록 탑 — 색깔 큐브를 한 칸씩 쌓아 올린 장면
+   3) 지하철 노선도 — 네 색 노선이 학년 역을 차례로 지나감
+   고른 것: 2) 넘버블럭스는 블록이고, 계통도는 블록이 쌓이는 순서다.
+   바닥은 블록 놀이 매트(연한 회록색 + 작은 스터드 점). 단원은 매트 위에
+   놓인 흰 큐브(모서리가 살짝 도드라진 네모), 영역 색은 큐브의 숫자 배지와
+   계통도 선로에만 쓴다. 다크모드는 매트의 불을 끈 저녁.
+   ───────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --mat:#E8EFE5; --dot:rgba(18,28,24,.055);
+  --card:#FFFFFF; --card-2:#F6F9F4;
+  --ink:#131C26; --ink2:#4B5966; --line:rgba(19,28,38,.13);
+  --cube:0 2px 0 rgba(28,40,52,.10), 0 1px 2px rgba(28,40,52,.06);
+  --radius:6px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --mat:#121A23; --dot:rgba(255,255,255,.05);
+    --card:#1B2530; --card-2:#212D3A;
+    --ink:#EAF1F8; --ink2:#A9B9C7; --line:rgba(255,255,255,.14);
+    --cube:0 2px 0 rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.3);
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--mat); color:var(--ink); word-break:keep-all;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:16px; line-height:1.5;
+  background-image:radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+  background-size:14px 14px;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+h1,h2,h3,.jua{font-family:Jua,Pretenard,sans-serif;font-weight:400;letter-spacing:-.01em}
+
+/* ── 상단 ── */
+header.top{padding:18px 0 6px}
+h1{font-size:23px;line-height:1.25;margin:0 0 3px}
+.sub{margin:0 0 11px;color:var(--ink2);font-size:13.5px}
+
+.prog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--cube);padding:12px 14px;margin-bottom:12px}
+.prog-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.prog-num{font-family:Jua,sans-serif;font-size:20px}
+.prog-num b{font-size:26px;color:var(--ink)}
+.prog-pct{color:var(--ink2);font-size:13px}
+.track{height:18px;border-radius:4px;background:var(--card-2);border:1px solid var(--line);
+  overflow:hidden;position:relative}
+.fill{height:100%;width:0%;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#CF3A21 0 10px,#17794E 10px 20px,#1A62C9 20px 30px,#6B3FD1 30px 40px);
+  transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.prog-note{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+
+/* ── 칩 ── */
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
+  border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip .glyph{width:16px;height:16px}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.chip .dotc{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.chip.area[data-area="calc"]{--c:#CF3A21}
+.chip.area[data-area="pattern"]{--c:#17794E}
+.chip.area[data-area="shape"]{--c:#1A62C9}
+.chip.area[data-area="data"]{--c:#6B3FD1}
+.chip .cnt{color:var(--ink2);font-weight:500;font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.vtoggle{display:flex;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;
+  background:var(--card);margin:8px 0 14px;width:max-content;max-width:100%}
+.vtoggle button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink2);
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.vtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--mat)}
+
+/* ── 영역 ── */
+.area{margin:0 0 26px}
+.area-head{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:22px;color:var(--ink)}
+.area-head .sq{width:20px;height:20px;border-radius:4px;background:var(--c);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.3)}
+.area-head .n{font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--ink2)}
+.area[data-area="calc"]{--c:#CF3A21}
+.area[data-area="pattern"]{--c:#17794E}
+.area[data-area="shape"]{--c:#1A62C9}
+.area[data-area="data"]{--c:#6B3FD1}
+
+.lane{display:block}
+.stop{margin:0}
+.stop-label{display:none}
+.stop-units{display:grid;grid-template-columns:1fr;gap:12px}
+
+/* ── 단원 큐브 ── */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--cube);padding:14px;min-width:0}
+.unit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.unit h3{margin:0;font-size:19px;line-height:1.3;flex:1}
+.grade-tag{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--c);
+  border-radius:4px;padding:4px 8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.unit.is-complete h3::after{content:" ✓";color:var(--c)}
+.concept{margin:6px 0 4px;color:var(--ink2);font-size:14px}
+.eps{list-style:none;margin:8px 0 0;padding:0}
+.ep{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:10px;row-gap:0;padding:12px 0;
+  border-top:1px dashed var(--line)}
+.eps .ep:first-child{border-top:0;padding-top:4px}
+.badge{width:46px;height:46px;display:grid;place-items:center;color:#fff;background:var(--c);
+  border-radius:5px;font-family:Jua,sans-serif;line-height:1;
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.3)}
+.ep-body{min-width:0}
+.ep-title{margin:0;font-size:15.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ep-note{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.ep-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;grid-column:1 / -1}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 128px;
+  min-height:46px;padding:0 14px;border-radius:5px;background:var(--c);color:#fff;
+  font-size:15px;font-weight:700;text-decoration:none;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.play:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
+.play .glyph{width:18px;height:18px}
+.done{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
+  min-height:46px;min-width:92px;padding:0 11px;border-radius:5px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:700}
+.done .glyph{width:17px;height:17px;opacity:.45}
+.done[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--mat)}
+.done[aria-pressed="true"] .glyph{opacity:1}
+.ep.is-done .ep-title{color:var(--ink2)}
+.no-video{margin:10px 0 0;padding:12px;border:1.5px dashed var(--line);border-radius:5px;
+  color:var(--ink2);font-size:14px}
+.no-video b{color:var(--ink)}
+.empty{margin:36px 0;text-align:center;color:var(--ink2)}
+footer{margin-top:10px;color:var(--ink2);font-size:13px;line-height:1.6}
+
+/* ── 계통도(흐름) 보기 ── */
+body.flow .stop-label{display:inline-flex;align-items:center;gap:8px;
+  font-family:Jua,sans-serif;font-size:16px;color:#fff;background:var(--c);
+  border-radius:5px;padding:6px 12px;margin:0 0 10px;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+body.flow .lane{position:relative;padding-left:24px}
+body.flow .lane::before{content:"";position:absolute;left:7px;top:20px;bottom:16px;width:4px;
+  border-radius:2px;background:var(--c);opacity:.55}
+body.flow .stop{position:relative;padding-bottom:16px}
+body.flow .stop::before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;
+  border-radius:3px;background:var(--c);box-shadow:0 0 0 3px var(--mat)}
+body.flow .stop::after{content:"";position:absolute;left:-18px;bottom:2px;width:0;height:0;
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:7px solid var(--c);opacity:.75}
+body.flow .stop:last-child::after{display:none}
+body.flow .grade-tag{display:none}
+body.flow .stop-units{grid-template-columns:1fr}
+body.flow .unit{padding:12px 13px}
+
+/* ── 넓은 화면 ── */
+@media (min-width:760px){
+  .wrap{padding:0 20px}
+  h1{font-size:28px}
+  .stop-units{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .ep{grid-template-columns:50px minmax(0,1fr)}
+  .badge{width:50px;height:50px}
+}
+@media (min-width:1120px){
+  .stop-units{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>넘버블럭스 초등수학 계통도</h1>
+  <p class="sub">초등 1학년부터 6학년까지 · 영상으로 만나는 수학</p>
+
+  <div class="prog">
+    <div class="prog-row">
+      <span class="prog-num"><b id="doneNum">0</b> / 85편</span>
+      <span class="prog-pct" id="pct">0%</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <p class="prog-note" id="progNote">아직 본 영상이 없어요. 아래에서 재미있는 것부터 골라 보세요!</p>
+  </div>
+
+  <div class="chiprow">
+  <button class="chip area" data-area="calc" data-set="area" data-val="calc" aria-pressed="false"><span class="dotc"></span>수와 연산 <span class="cnt">0/0</span></button>
+  <button class="chip area" data-area="pattern" data-set="area" data-val="pattern" aria-pressed="false"><span class="dotc"></span>변화와 관계 <span class="cnt">0/0</span></button>
+  <button class="chip area" data-area="shape" data-set="area" data-val="shape" aria-pressed="false"><span class="dotc"></span>도형과 측정 <span class="cnt">0/0</span></button>
+  <button class="chip area" data-area="data" data-set="area" data-val="data" aria-pressed="false"><span class="dotc"></span>자료와 가능성 <span class="cnt">0/0</span></button>
+  </div>
+
+  <div class="filters">
+  <button class="chip" data-set="grade" data-val="all" aria-pressed="true">전체 학년</button>
+  <button class="chip" data-set="grade" data-val="g1" aria-pressed="false">예비초·1학년</button>
+  <button class="chip" data-set="grade" data-val="g2" aria-pressed="false">2학년</button>
+  <button class="chip" data-set="grade" data-val="g3" aria-pressed="false">3학년</button>
+  <button class="chip" data-set="grade" data-val="g456" aria-pressed="false">4~6학년</button>
+  </div>
+
+  <div class="vtoggle" role="group" aria-label="보기 방식">
+    <button type="button" data-set="view" data-val="area" aria-pressed="true">영역별로 보기</button>
+    <button type="button" data-set="view" data-val="flow" aria-pressed="false">계통도로 보기</button>
+  </div>
+</header>
+
+<main>
+<section class="area" data-area="calc">
+  <h2 class="area-head"><span class="sq"></span>수와 연산<span class="n">23단원 · 46편</span></h2>
+  <div class="lane">
+  <div class="stop" data-grade="1">
+    <span class="stop-label">1학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="1" data-id="u11">
+    <div class="unit-head">
+      <h3>9까지의 수</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">1부터 9까지 수를 세고 읽어요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="jjU3LhKD0C4">
+        <span class="badge" style="font-size:17px">5</span>
+        <div class="ep-body">
+          <p class="ep-title">Count to 5</p>
+          <p class="ep-note">다섯까지 하나씩 세어 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=jjU3LhKD0C4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="jjU3LhKD0C4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="jXvM-f5JY_s">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">Learn to read numbers 1 to 10</p>
+          <p class="ep-note">1부터 10까지 숫자를 읽어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=jXvM-f5JY_s" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="jXvM-f5JY_s" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="CK9z6yH5sew">
+        <span class="badge" style="font-size:17px">5</span>
+        <div class="ep-body">
+          <p class="ep-title">Numbers 1 to 5</p>
+          <p class="ep-note">1부터 5까지 모양과 이름을 익혀요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=CK9z6yH5sew" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="CK9z6yH5sew" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="1" data-id="u12">
+    <div class="unit-head">
+      <h3>50까지의 수</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">10씩 묶어 50까지 세어요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="cZO74TaoOWs">
+        <span class="badge" style="font-size:17px">50</span>
+        <div class="ep-body">
+          <p class="ep-title">Fifty Sing-along</p>
+          <p class="ep-note">5씩 뛰어서 50까지 노래로 세요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=cZO74TaoOWs" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="cZO74TaoOWs" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="jGNT5COTozY">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">Learn Your Tens in Order</p>
+          <p class="ep-note">10, 20, 30… 십씩 묶어 세요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=jGNT5COTozY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="jGNT5COTozY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="1" data-id="u13">
+    <div class="unit-head">
+      <h3>100까지의 수</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">100이 얼마나 큰 수인지 알아요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="eHFsbZU2xlg">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">One Hundred</p>
+          <p class="ep-note">100이 어떻게 만들어지는지 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=eHFsbZU2xlg" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="eHFsbZU2xlg" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="hM1h9oCgClk">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">Counting Numbers Up to 100</p>
+          <p class="ep-note">100까지 이어서 세어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=hM1h9oCgClk" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="hM1h9oCgClk" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="1" data-id="u14">
+    <div class="unit-head">
+      <h3>한 자리 수의 덧셈과 뺄셈</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">수를 합치고 덜어 내요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="jft6MQeq9sY">
+        <span class="badge" style="font-size:17px">5</span>
+        <div class="ep-body">
+          <p class="ep-title">Learn to Add!</p>
+          <p class="ep-note">둘을 합쳐서 몇이 되는지 더해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=jft6MQeq9sY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="jft6MQeq9sY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="t9mCBYXM7Dg">
+        <span class="badge" style="font-size:17px">5</span>
+        <div class="ep-body">
+          <p class="ep-title">Simple Sums 1 to 5</p>
+          <p class="ep-note">1~5로 쉬운 덧셈·뺄셈 놀이</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=t9mCBYXM7Dg" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="t9mCBYXM7Dg" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="1" data-id="u15">
+    <div class="unit-head">
+      <h3>세 수의 덧셈·뺄셈</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">수를 여러 번 더하고 빼요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="0KPT5EaXUcA">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">All the Sums</p>
+          <p class="ep-note">여러 수를 붙여서 더하고 빼요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=0KPT5EaXUcA" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="0KPT5EaXUcA" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="3AZoC5uUbEk">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">30 Minutes of Addition</p>
+          <p class="ep-note">덧셈을 계속 이어서 연습해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=3AZoC5uUbEk" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="3AZoC5uUbEk" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="1" data-id="u16">
+    <div class="unit-head">
+      <h3>받아올림·받아내림 없는 두 자리 수의 덧셈·뺄셈</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">10하고 몇, 두 자리 수</p>
+    <ul class="eps">
+      <li class="ep" data-vid="sL76_VtvtgQ">
+        <span class="badge" style="font-size:17px">13</span>
+        <div class="ep-body">
+          <p class="ep-title">Teen Numbers</p>
+          <p class="ep-note">10과 몇으로 두 자리 수를 만들어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=sL76_VtvtgQ" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="sL76_VtvtgQ" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="2">
+    <span class="stop-label">2학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="2" data-id="u21">
+    <div class="unit-head">
+      <h3>세 자리 수</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">100보다 큰 수를 읽어요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="EeddUZrPKdM">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">Land of Big Numbers</p>
+          <p class="ep-note">100보다 큰 수의 나라로 가요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=EeddUZrPKdM" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="EeddUZrPKdM" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="G9deKN3VAv4">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">Counting Level 3</p>
+          <p class="ep-note">100까지 세기를 이어가요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=G9deKN3VAv4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="G9deKN3VAv4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="2" data-id="u22">
+    <div class="unit-head">
+      <h3>네 자리 수</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">1000은 얼마나 클까요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="GQ6B7hwlJio">
+        <span class="badge" style="font-size:12px">1000</span>
+        <div class="ep-body">
+          <p class="ep-title">One Thousand and One</p>
+          <p class="ep-note">1000과 1001을 만나요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=GQ6B7hwlJio" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="GQ6B7hwlJio" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="2" data-id="u23">
+    <div class="unit-head">
+      <h3>받아올림·받아내림 있는 두 자리 수의 덧셈·뺄셈</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">십의 자리와 일의 자리</p>
+    <ul class="eps">
+      <li class="ep" data-vid="pjdfEsqbPi0">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">Ten&#x27;s Place</p>
+          <p class="ep-note">십의 자리와 일의 자리를 나눠 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=pjdfEsqbPi0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="pjdfEsqbPi0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="1IHyTSk0hfo">
+        <span class="badge" style="font-size:17px">20</span>
+        <div class="ep-body">
+          <p class="ep-title">Addition Special Level 3</p>
+          <p class="ep-note">두 자리 수를 받아올림하며 더해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=1IHyTSk0hfo" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="1IHyTSk0hfo" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="5R7F9rjgGG4">
+        <span class="badge" style="font-size:17px">20</span>
+        <div class="ep-body">
+          <p class="ep-title">Subtracting Down</p>
+          <p class="ep-note">큰 수에서 빼 내려가요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=5R7F9rjgGG4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="5R7F9rjgGG4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="2" data-id="u24">
+    <div class="unit-head">
+      <h3>곱셈, 곱셈구구</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">같은 수를 묶어 세요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="ySWnCWlF5TA">
+        <span class="badge" style="font-size:17px">2</span>
+        <div class="ep-body">
+          <p class="ep-title">Multiplication for Kids Level 2</p>
+          <p class="ep-note">2씩 묶어 세면 2단이 돼요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=ySWnCWlF5TA" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="ySWnCWlF5TA" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="AXU_r2WM59Q">
+        <span class="badge" style="font-size:17px">2</span>
+        <div class="ep-body">
+          <p class="ep-title">Twoland</p>
+          <p class="ep-note">둘씩 짝지어 세는 나라</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=AXU_r2WM59Q" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="AXU_r2WM59Q" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="aO5X7KqExDM">
+        <span class="badge" style="font-size:17px">4</span>
+        <div class="ep-body">
+          <p class="ep-title">Mischievous Doubles</p>
+          <p class="ep-note">같은 수를 두 번 더하면 두 배</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=aO5X7KqExDM" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="aO5X7KqExDM" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="3">
+    <span class="stop-label">3학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="3" data-id="u31">
+    <div class="unit-head">
+      <h3>세 자리 수 덧셈·뺄셈</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">백의 자리까지 계산해요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="1kiF3ZLcSK0">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">Defeating More Difficult Sums</p>
+          <p class="ep-note">어려운 덧셈·뺄셈에 도전해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=1kiF3ZLcSK0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="1kiF3ZLcSK0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="XI6vDDO0-j4">
+        <span class="badge" style="font-size:14px">100</span>
+        <div class="ep-body">
+          <p class="ep-title">Addition Special Level 5</p>
+          <p class="ep-note">세 자리 수를 더해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=XI6vDDO0-j4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="XI6vDDO0-j4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="3" data-id="u32">
+    <div class="unit-head">
+      <h3>두 자리 수 곱셈, (세 자리)×(한 자리)</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">곱셈을 더 크게</p>
+    <ul class="eps">
+      <li class="ep" data-vid="TshrzF0uQJ0">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">Easy Multiplication</p>
+          <p class="ep-note">곱셈을 쉽게 하는 방법</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=TshrzF0uQJ0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="TshrzF0uQJ0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="8BYvZlBtIWw">
+        <span class="badge" style="font-size:17px">10</span>
+        <div class="ep-body">
+          <p class="ep-title">Multiplication Magic</p>
+          <p class="ep-note">곱셈 마술처럼 빠르게 계산해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=8BYvZlBtIWw" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="8BYvZlBtIWw" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="3" data-id="u33">
+    <div class="unit-head">
+      <h3>나눗셈의 의미, (두 자리·세 자리)÷(한 자리)</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">똑같이 나누는 것</p>
+    <ul class="eps">
+      <li class="ep" data-vid="P_ud9J7otBQ">
+        <span class="badge" style="font-size:17px">8</span>
+        <div class="ep-body">
+          <p class="ep-title">Divide and Drive</p>
+          <p class="ep-note">똑같이 나누는 것이 나눗셈이에요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=P_ud9J7otBQ" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="P_ud9J7otBQ" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="qZ2R1tbUZaw">
+        <span class="badge" style="font-size:17px">8</span>
+        <div class="ep-body">
+          <p class="ep-title">Learn Division</p>
+          <p class="ep-note">나눗셈 40분 모음</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=qZ2R1tbUZaw" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="qZ2R1tbUZaw" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="SufzFzPR3NA">
+        <span class="badge" style="font-size:17px">6</span>
+        <div class="ep-body">
+          <p class="ep-title">Division Made Easy</p>
+          <p class="ep-note">나누기를 쉽게 해 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=SufzFzPR3NA" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="SufzFzPR3NA" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="3" data-id="u34">
+    <div class="unit-head">
+      <h3>분수와 소수</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">하나를 여러 조각으로</p>
+    <ul class="eps">
+      <li class="ep" data-vid="znL9An29uis">
+        <span class="badge" style="font-size:17px">½</span>
+        <div class="ep-body">
+          <p class="ep-title">My First Fractions</p>
+          <p class="ep-note">처음 만나는 분수</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=znL9An29uis" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="znL9An29uis" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="I4-m-mtNeuw">
+        <span class="badge" style="font-size:17px">½</span>
+        <div class="ep-body">
+          <p class="ep-title">A Guide to Fractions</p>
+          <p class="ep-note">분수 한 조각씩 알아봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=I4-m-mtNeuw" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="I4-m-mtNeuw" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="4">
+    <span class="stop-label">4학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="4" data-id="u41">
+    <div class="unit-head">
+      <h3>다섯 자리 수~억·조</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">아주아주 큰 수</p>
+    <ul class="eps">
+      <li class="ep" data-vid="bBPzXRw1JJI">
+        <span class="badge" style="font-size:17px">백만</span>
+        <div class="ep-body">
+          <p class="ep-title">Count Numbers 0 to 1,000,000</p>
+          <p class="ep-note">백만까지 세어 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=bBPzXRw1JJI" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="bBPzXRw1JJI" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="_pjA7_SY21E">
+        <span class="badge" style="font-size:17px">큰수</span>
+        <div class="ep-body">
+          <p class="ep-title">Land of the Giants</p>
+          <p class="ep-note">억, 조처럼 아주 큰 수</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=_pjA7_SY21E" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="_pjA7_SY21E" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="4" data-id="u42">
+    <div class="unit-head">
+      <h3>큰 수 곱셈·나눗셈</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">구구단을 모두 익히면 큰 수도</p>
+    <ul class="eps">
+      <li class="ep" data-vid="MBEIxIxZ-zY">
+        <span class="badge" style="font-size:14px">9×9</span>
+        <div class="ep-body">
+          <p class="ep-title">Every Times Table Song Ever</p>
+          <p class="ep-note">모든 구구단 노래 한 번에</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=MBEIxIxZ-zY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="MBEIxIxZ-zY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="PjcEiXPdN9w">
+        <span class="badge" style="font-size:17px">÷</span>
+        <div class="ep-body">
+          <p class="ep-title">Number Magic Division</p>
+          <p class="ep-note">큰 수도 나눌 수 있어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=PjcEiXPdN9w" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="PjcEiXPdN9w" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="4" data-id="u43">
+    <div class="unit-head">
+      <h3>분모가 같은 분수 덧셈·뺄셈, 소수</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">같은 크기 조각끼리 더해요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="wsnJtCloGf0">
+        <span class="badge" style="font-size:17px">½</span>
+        <div class="ep-body">
+          <p class="ep-title">Fractions Are a Piece of Cake</p>
+          <p class="ep-note">케이크를 나눠 분수를 더해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=wsnJtCloGf0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="wsnJtCloGf0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="jOvfTvSIF9k">
+        <span class="badge" style="font-size:17px">¼</span>
+        <div class="ep-body">
+          <p class="ep-title">The Great Outdoors Fraction Picnic</p>
+          <p class="ep-note">소풍 음식으로 분수 계산</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=jOvfTvSIF9k" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="jOvfTvSIF9k" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="5">
+    <span class="stop-label">5학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="5" data-id="u51">
+    <div class="unit-head">
+      <h3>수의 범위·어림하기</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">더 큰 수, 더 작은 수</p>
+    <ul class="eps">
+      <li class="ep" data-vid="d-zXSPKP8n4">
+        <span class="badge" style="font-size:17px">&gt;&lt;</span>
+        <div class="ep-body">
+          <p class="ep-title">Biggest, Smallest and Tallest Numbers</p>
+          <p class="ep-note">가장 크고 작은 수 찾기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=d-zXSPKP8n4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="d-zXSPKP8n4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="0Kg1IK3IpjE">
+        <span class="badge" style="font-size:17px">&gt;&lt;</span>
+        <div class="ep-body">
+          <p class="ep-title">The Best of Blockzee</p>
+          <p class="ep-note">더 큰 수·더 작은 수 비교</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=0Kg1IK3IpjE" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="0Kg1IK3IpjE" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="5" data-id="u52">
+    <div class="unit-head">
+      <h3>혼합 계산</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">여러 계산을 한 번에</p>
+    <ul class="eps">
+      <li class="ep" data-vid="p298BD9XEJs">
+        <span class="badge" style="font-size:17px">+</span>
+        <div class="ep-body">
+          <p class="ep-title">Speedy Sums</p>
+          <p class="ep-note">여러 계산을 한 번에 빠르게</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=p298BD9XEJs" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="p298BD9XEJs" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="5" data-id="u53">
+    <div class="unit-head">
+      <h3>약수와 배수, 약분과 통분</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">수를 나누고 곱해서 맞추기</p>
+    <ul class="eps">
+      <li class="ep" data-vid="b8qe06QXi1Q">
+        <span class="badge" style="font-size:17px">약수</span>
+        <div class="ep-body">
+          <p class="ep-title">The Team Factor</p>
+          <p class="ep-note">수를 팀으로 나누는 약수를 찾아요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=b8qe06QXi1Q" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="b8qe06QXi1Q" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="WYDFwDlopOY">
+        <span class="badge" style="font-size:17px">□</span>
+        <div class="ep-body">
+          <p class="ep-title">How Rectangly!</p>
+          <p class="ep-note">직사각형을 몇 개나 만들 수 있을까요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=WYDFwDlopOY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="WYDFwDlopOY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="MctMpuLexEE">
+        <span class="badge" style="font-size:17px">4²</span>
+        <div class="ep-body">
+          <p class="ep-title">Square Club and Square Numbers</p>
+          <p class="ep-note">같은 수를 두 번 곱하면 제곱수</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=MctMpuLexEE" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="MctMpuLexEE" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="5" data-id="u54">
+    <div class="unit-head">
+      <h3>분모(크기)가 다른 분수 덧셈·뺄셈</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">조각 크기를 맞춰야 더해요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="UY_ao-mrSRw">
+        <span class="badge" style="font-size:17px">½</span>
+        <div class="ep-body">
+          <p class="ep-title">The Mystery of Fraction Island</p>
+          <p class="ep-note">분수 섬의 비밀을 풀어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=UY_ao-mrSRw" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="UY_ao-mrSRw" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="JC-YYFXol1k">
+        <span class="badge" style="font-size:17px">¼</span>
+        <div class="ep-body">
+          <p class="ep-title">Octonaughty and the Fractionator</p>
+          <p class="ep-note">분수 기계로 분수를 바꿔요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=JC-YYFXol1k" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="JC-YYFXol1k" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="calc" data-grade="5" data-id="u55">
+    <div class="unit-head">
+      <h3>분수·소수의 곱셈</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">조각을 또 곱하면 더 작아져요</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="6">
+    <span class="stop-label">6학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="calc" data-grade="6" data-id="u61">
+    <div class="unit-head">
+      <h3>분수의 나눗셈, 소수의 나눗셈</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">나눗셈의 마지막 단계</p>
+    <ul class="eps">
+      <li class="ep" data-vid="S5zjj8FWW04">
+        <span class="badge" style="font-size:17px">÷</span>
+        <div class="ep-body">
+          <p class="ep-title">Space Division</p>
+          <p class="ep-note">우주에서 나눗셈 하기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=S5zjj8FWW04" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="S5zjj8FWW04" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="KMkXlCwETx0">
+        <span class="badge" style="font-size:17px">÷</span>
+        <div class="ep-body">
+          <p class="ep-title">Division Number Magic Quiz</p>
+          <p class="ep-note">나눗셈 퀴즈로 확인해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=KMkXlCwETx0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="KMkXlCwETx0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="area" data-area="pattern">
+  <h2 class="area-head"><span class="sq"></span>변화와 관계<span class="n">5단원 · 9편</span></h2>
+  <div class="lane">
+  <div class="stop" data-grade="1">
+    <span class="stop-label">1학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="pattern" data-grade="1" data-id="p11">
+    <div class="unit-head">
+      <h3>규칙 찾기</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">물건·무늬·수의 배열에서 규칙을 찾아요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="Ev0TbEfkMCU">
+        <span class="badge" style="font-size:14px">123</span>
+        <div class="ep-body">
+          <p class="ep-title">Pattern Palace</p>
+          <p class="ep-note">규칙의 궁전에서 규칙을 찾아요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=Ev0TbEfkMCU" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="Ev0TbEfkMCU" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="eEV_z7kXO6c">
+        <span class="badge" style="font-size:17px">?</span>
+        <div class="ep-body">
+          <p class="ep-title">Can You Solve The Pattern?</p>
+          <p class="ep-note">다음에 올 모양을 맞혀요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=eEV_z7kXO6c" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="eEV_z7kXO6c" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="TcPV4k8tRUc">
+        <span class="badge" style="font-size:17px">수</span>
+        <div class="ep-body">
+          <p class="ep-title">Can You Guess the Number Patterns?</p>
+          <p class="ep-note">수 배열에서 규칙을 찾아요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=TcPV4k8tRUc" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="TcPV4k8tRUc" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="2">
+    <span class="stop-label">2학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="pattern" data-grade="2" data-id="p21">
+    <div class="unit-head">
+      <h3>여러 무늬와 모양, 덧셈표·곱셈표, 생활에서 규칙 찾기</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">규칙을 만들고 이어요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="r7emwN5bszA">
+        <span class="badge" style="font-size:17px">무늬</span>
+        <div class="ep-body">
+          <p class="ep-title">Making Patterns</p>
+          <p class="ep-note">무늬와 모양으로 규칙 만들기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=r7emwN5bszA" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="r7emwN5bszA" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="6DDbzqYKNh0">
+        <span class="badge" style="font-size:17px">다음</span>
+        <div class="ep-body">
+          <p class="ep-title">Finish the Sequence?</p>
+          <p class="ep-note">빈칸에 올 것을 생각해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=6DDbzqYKNh0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="6DDbzqYKNh0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="4">
+    <span class="stop-label">4학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="pattern" data-grade="4" data-id="p41">
+    <div class="unit-head">
+      <h3>수·도형 배열, 계산식에서 규칙 찾기, 등호의 의미</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">= 는 양쪽이 같다는 표시</p>
+    <ul class="eps">
+      <li class="ep" data-vid="hnMkf3ZtFfU">
+        <span class="badge" style="font-size:17px">=</span>
+        <div class="ep-body">
+          <p class="ep-title">Your Turn (Differences)</p>
+          <p class="ep-note">두 수의 차이를 살펴봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=hnMkf3ZtFfU" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="hnMkf3ZtFfU" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="6gX1p2ayT4c">
+        <span class="badge" style="font-size:17px">9</span>
+        <div class="ep-body">
+          <p class="ep-title">The Amazing Nine Enders</p>
+          <p class="ep-note">끝자리가 9인 수의 규칙</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=6gX1p2ayT4c" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="6gX1p2ayT4c" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="5">
+    <span class="stop-label">5학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="pattern" data-grade="5" data-id="p51">
+    <div class="unit-head">
+      <h3>규칙과 대응</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">짝이 되는 규칙을 찾아요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="o-ZcwRcbrZ0">
+        <span class="badge" style="font-size:17px">규칙</span>
+        <div class="ep-body">
+          <p class="ep-title">Patterns and Sequences</p>
+          <p class="ep-note">규칙과 수열을 찾아요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=o-ZcwRcbrZ0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="o-ZcwRcbrZ0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="11L5j-z2sd8">
+        <span class="badge" style="font-size:17px">암호</span>
+        <div class="ep-body">
+          <p class="ep-title">Patterns, Sequences and Code Cracking</p>
+          <p class="ep-note">규칙으로 암호를 풀어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=11L5j-z2sd8" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="11L5j-z2sd8" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="6">
+    <span class="stop-label">6학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="pattern" data-grade="6" data-id="p61">
+    <div class="unit-head">
+      <h3>비와 비율, 비례식과 비례배분</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">두 수를 견주어 비교해요</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="area" data-area="shape">
+  <h2 class="area-head"><span class="sq"></span>도형과 측정<span class="n">21단원 · 25편</span></h2>
+  <div class="lane">
+  <div class="stop" data-grade="1">
+    <span class="stop-label">1학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="1" data-id="s11">
+    <div class="unit-head">
+      <h3>평면 모양 (□△○)</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">네모·세모·동그라미를 알아봐요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="IrLp-EMR8ds">
+        <span class="badge" style="font-size:17px">□</span>
+        <div class="ep-body">
+          <p class="ep-title">Four Sides Make a Square</p>
+          <p class="ep-note">네 변이 같으면 정사각형</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=IrLp-EMR8ds" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="IrLp-EMR8ds" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="5sdK4GjjW-8">
+        <span class="badge" style="font-size:17px">△○</span>
+        <div class="ep-body">
+          <p class="ep-title">Different Shapes</p>
+          <p class="ep-note">여러 가지 모양을 만나요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=5sdK4GjjW-8" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="5sdK4GjjW-8" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="1" data-id="s12">
+    <div class="unit-head">
+      <h3>입체 모양 (상자·기둥·공)</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">높이가 있는 모양</p>
+    <ul class="eps">
+      <li class="ep" data-vid="cWQ5qSSyqX0">
+        <span class="badge" style="font-size:17px">2D</span>
+        <div class="ep-body">
+          <p class="ep-title">2D and 3D Numberblocks Compared</p>
+          <p class="ep-note">평평한 모양과 입체 모양 비교</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=cWQ5qSSyqX0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="cWQ5qSSyqX0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="7tAKG9Cospg">
+        <span class="badge" style="font-size:17px">3D</span>
+        <div class="ep-body">
+          <p class="ep-title">I&#x27;m a 3-D Shape Living in a 2-D World</p>
+          <p class="ep-note">상자·기둥·공 같은 입체</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=7tAKG9Cospg" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="7tAKG9Cospg" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="1" data-id="s13">
+    <div class="unit-head">
+      <h3>길이·무게·넓이·들이 비교</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">어느 것이 더 길고 무거울까요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="kzEsgShEzz4">
+        <span class="badge" style="font-size:17px">길이</span>
+        <div class="ep-body">
+          <p class="ep-title">Standing Tall</p>
+          <p class="ep-note">누가 더 높이 서 있는지 견주어 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=kzEsgShEzz4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="kzEsgShEzz4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="1" data-id="s14">
+    <div class="unit-head">
+      <h3>몇 시, 몇 시 30분</h3>
+      <span class="grade-tag">1학년</span>
+    </div>
+    <p class="concept">시계를 보고 시각을 읽어요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="oyaDS_C3mOQ">
+        <span class="badge" style="font-size:17px">시계</span>
+        <div class="ep-body">
+          <p class="ep-title">About Time!</p>
+          <p class="ep-note">시계를 보고 시각을 읽어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=oyaDS_C3mOQ" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="oyaDS_C3mOQ" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="6PIMATLRo_U">
+        <span class="badge" style="font-size:17px">시</span>
+        <div class="ep-body">
+          <p class="ep-title">Learn How to Tell the Time</p>
+          <p class="ep-note">몇 시, 몇 시 30분 알아보기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=6PIMATLRo_U" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="6PIMATLRo_U" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="2">
+    <span class="stop-label">2학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="2" data-id="s21">
+    <div class="unit-head">
+      <h3>삼각형·사각형·원</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">도형 친구들을 알아봐요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="__OFFA-wRdY">
+        <span class="badge" style="font-size:17px">○</span>
+        <div class="ep-body">
+          <p class="ep-title">Shape Party</p>
+          <p class="ep-note">도형 친구들의 파티</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=__OFFA-wRdY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="__OFFA-wRdY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="zsoHcvAHyvM">
+        <span class="badge" style="font-size:14px">△□○</span>
+        <div class="ep-body">
+          <p class="ep-title">Shapes for Kids</p>
+          <p class="ep-note">세모·네모·동그라미</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=zsoHcvAHyvM" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="zsoHcvAHyvM" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="2" data-id="s22">
+    <div class="unit-head">
+      <h3>여러 가지 모양으로 쌓기</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">모양을 맞춰 쌓아요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="pgDEUlQ4J2Q">
+        <span class="badge" style="font-size:17px">퍼즐</span>
+        <div class="ep-body">
+          <p class="ep-title">Puzzle Square</p>
+          <p class="ep-note">퍼즐 조각을 맞춰 네모를 만들어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=pgDEUlQ4J2Q" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="pgDEUlQ4J2Q" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="2" data-id="s23">
+    <div class="unit-head">
+      <h3>길이(cm, m)</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">자로 길이를 재요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="5q3Hohwm_gM">
+        <span class="badge" style="font-size:17px">cm</span>
+        <div class="ep-body">
+          <p class="ep-title">As tall as the sun</p>
+          <p class="ep-note">긴 길이를 재어 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=5q3Hohwm_gM" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="5q3Hohwm_gM" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="2" data-id="s24">
+    <div class="unit-head">
+      <h3>시각과 시간(시, 분), 달력</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">몇 시 몇 분일까요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="Cu_05_29IZk">
+        <span class="badge" style="font-size:17px">분</span>
+        <div class="ep-body">
+          <p class="ep-title">Time Squad</p>
+          <p class="ep-note">몇 시 몇 분인지 알아봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=Cu_05_29IZk" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="Cu_05_29IZk" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="3">
+    <span class="stop-label">3학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="3" data-id="s31">
+    <div class="unit-head">
+      <h3>선분·직선·각·직각·직사각형·정사각형</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">곧은 선과 직각</p>
+    <ul class="eps">
+      <li class="ep" data-vid="PcCXuqmvfWM">
+        <span class="badge" style="font-size:17px">직각</span>
+        <div class="ep-body">
+          <p class="ep-title">The Way of the Rectangle</p>
+          <p class="ep-note">직사각형은 네 각이 직각</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=PcCXuqmvfWM" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="PcCXuqmvfWM" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="XnMPuxDtrbE">
+        <span class="badge" style="font-size:17px">□</span>
+        <div class="ep-body">
+          <p class="ep-title">Ride the Rays!</p>
+          <p class="ep-note">직사각형 모양 레이를 타고 올라가요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=XnMPuxDtrbE" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="XnMPuxDtrbE" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="3" data-id="s32">
+    <div class="unit-head">
+      <h3>원의 구성 요소</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">중심, 반지름, 지름</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+  <article class="unit" data-area="shape" data-grade="3" data-id="s33">
+    <div class="unit-head">
+      <h3>길이(mm, km)·들이(L, mL)·무게(kg, g, t)</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">여러 가지 단위로 재요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="E_zTmPPEzQk">
+        <span class="badge" style="font-size:17px">L</span>
+        <div class="ep-body">
+          <p class="ep-title">Capacity for Magic</p>
+          <p class="ep-note">들이(양)를 비교해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=E_zTmPPEzQk" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="E_zTmPPEzQk" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="3" data-id="s34">
+    <div class="unit-head">
+      <h3>시간(초)</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">1초는 얼마나 짧을까요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="1d4xWnmQ7MA">
+        <span class="badge" style="font-size:17px">초</span>
+        <div class="ep-body">
+          <p class="ep-title">Race Against the Clock!</p>
+          <p class="ep-note">1초는 얼마나 짧을까요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=1d4xWnmQ7MA" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="1d4xWnmQ7MA" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="4">
+    <span class="stop-label">4학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="4" data-id="s41">
+    <div class="unit-head">
+      <h3>여러 가지 삼각형·사각형·다각형</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">변이 많은 도형</p>
+    <ul class="eps">
+      <li class="ep" data-vid="SVWo8e0E0ks">
+        <span class="badge" style="font-size:17px">육각</span>
+        <div class="ep-body">
+          <p class="ep-title">The Treasure of Hexagon Island</p>
+          <p class="ep-note">육각형 보물을 찾아요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=SVWo8e0E0ks" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="SVWo8e0E0ks" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="cXclqZG393E">
+        <span class="badge" style="font-size:17px">△</span>
+        <div class="ep-body">
+          <p class="ep-title">The Pyramid of Puzzles</p>
+          <p class="ep-note">여러 도형으로 퍼즐 맞추기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=cXclqZG393E" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="cXclqZG393E" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="4" data-id="s42">
+    <div class="unit-head">
+      <h3>평면도형의 이동</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">밀고, 뒤집고, 돌려요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="D-w6zSAAlkk">
+        <span class="badge" style="font-size:17px">거울</span>
+        <div class="ep-body">
+          <p class="ep-title">Mirror, Mirror</p>
+          <p class="ep-note">거울처럼 도형을 뒤집어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=D-w6zSAAlkk" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="D-w6zSAAlkk" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="4" data-id="s43">
+    <div class="unit-head">
+      <h3>각도</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">벌어진 정도를 재요</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="5">
+    <span class="stop-label">5학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="5" data-id="s51">
+    <div class="unit-head">
+      <h3>합동과 대칭</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">접으면 겹치는 모양</p>
+    <ul class="eps">
+      <li class="ep" data-vid="GlgN5B9hfrQ">
+        <span class="badge" style="font-size:17px">대칭</span>
+        <div class="ep-body">
+          <p class="ep-title">Mirror Mirror on the Wall</p>
+          <p class="ep-note">접으면 겹치는 대칭 찾기</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=GlgN5B9hfrQ" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="GlgN5B9hfrQ" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="5" data-id="s52">
+    <div class="unit-head">
+      <h3>직육면체</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">상자 모양을 알아봐요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="oBJbE4X8Xpo">
+        <span class="badge" style="font-size:17px">□</span>
+        <div class="ep-body">
+          <p class="ep-title">Cuboid Castle</p>
+          <p class="ep-note">직육면체로 성을 지어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=oBJbE4X8Xpo" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="oBJbE4X8Xpo" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="5" data-id="s53">
+    <div class="unit-head">
+      <h3>다각형의 둘레와 넓이</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">둘레와 넓이 구하기</p>
+    <ul class="eps">
+      <li class="ep" data-vid="DFXx5nVIz_w">
+        <span class="badge" style="font-size:17px">넓이</span>
+        <div class="ep-body">
+          <p class="ep-title">Square on the Moon</p>
+          <p class="ep-note">네모를 세어 넓이를 구해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=DFXx5nVIz_w" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="DFXx5nVIz_w" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="JV-0iSyc7F0">
+        <span class="badge" style="font-size:17px">구멍</span>
+        <div class="ep-body">
+          <p class="ep-title">Square with Holes Club</p>
+          <p class="ep-note">구멍이 있어도 넓이를 셀 수 있어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=JV-0iSyc7F0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="JV-0iSyc7F0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="6">
+    <span class="stop-label">6학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="shape" data-grade="6" data-id="s61">
+    <div class="unit-head">
+      <h3>각기둥·각뿔, 원기둥·원뿔·구, 공간과 입체</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">여러 가지 입체 도형</p>
+    <ul class="eps">
+      <li class="ep" data-vid="RxreRd6fDxE">
+        <span class="badge" style="font-size:17px">3D</span>
+        <div class="ep-body">
+          <p class="ep-title">Different Dimensions Shapes and Heroes</p>
+          <p class="ep-note">여러 가지 입체 도형 여행</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=RxreRd6fDxE" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="RxreRd6fDxE" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+  <article class="unit" data-area="shape" data-grade="6" data-id="s62">
+    <div class="unit-head">
+      <h3>원의 넓이</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">동그라미의 넓이</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+  <article class="unit" data-area="shape" data-grade="6" data-id="s63">
+    <div class="unit-head">
+      <h3>직육면체의 부피와 겉넓이</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">차지하는 공간의 크기</p>
+    <ul class="eps">
+      <li class="ep" data-vid="yOAQerbePx8">
+        <span class="badge" style="font-size:17px">부피</span>
+        <div class="ep-body">
+          <p class="ep-title">Cube Club</p>
+          <p class="ep-note">블록을 모아 정육면체를 만들어요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=yOAQerbePx8" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="yOAQerbePx8" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="area" data-area="data">
+  <h2 class="area-head"><span class="sq"></span>자료와 가능성<span class="n">5단원 · 5편</span></h2>
+  <div class="lane">
+  <div class="stop" data-grade="2">
+    <span class="stop-label">2학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="data" data-grade="2" data-id="d21">
+    <div class="unit-head">
+      <h3>분류하기, 표와 그래프</h3>
+      <span class="grade-tag">2학년</span>
+    </div>
+    <p class="concept">같은 것끼리 모아요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="m8qOqzSk0n0">
+        <span class="badge" style="font-size:17px">분류</span>
+        <div class="ep-body">
+          <p class="ep-title">Sort it Out!</p>
+          <p class="ep-note">같은 것끼리 모아 분류해요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=m8qOqzSk0n0" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="m8qOqzSk0n0" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="GVY8Ee1e_Fw">
+        <span class="badge" style="font-size:17px">정리</span>
+        <div class="ep-body">
+          <p class="ep-title">Sorty&#x27;s Sorting Adventure</p>
+          <p class="ep-note">정리하기 모험</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=GVY8Ee1e_Fw" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="GVY8Ee1e_Fw" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="3">
+    <span class="stop-label">3학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="data" data-grade="3" data-id="d31">
+    <div class="unit-head">
+      <h3>그림그래프</h3>
+      <span class="grade-tag">3학년</span>
+    </div>
+    <p class="concept">그림으로 수를 나타내요</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="4">
+    <span class="stop-label">4학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="data" data-grade="4" data-id="d41">
+    <div class="unit-head">
+      <h3>막대그래프, 꺾은선그래프</h3>
+      <span class="grade-tag">4학년</span>
+    </div>
+    <p class="concept">그래프로 수를 보여요</p>
+    <ul class="eps">
+      <li class="ep" data-vid="OtLhiGda0BY">
+        <span class="badge" style="font-size:14px">그래프</span>
+        <div class="ep-body">
+          <p class="ep-title">Super Statistics for Kids</p>
+          <p class="ep-note">통계와 그래프로 수를 보여줘요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=OtLhiGda0BY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="OtLhiGda0BY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="5">
+    <span class="stop-label">5학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="data" data-grade="5" data-id="d51">
+    <div class="unit-head">
+      <h3>평균, 일이 일어날 가능성</h3>
+      <span class="grade-tag">5학년</span>
+    </div>
+    <p class="concept">될 것 같다? 안 될 것 같다?</p>
+    <ul class="eps">
+      <li class="ep" data-vid="37tDml65-z4">
+        <span class="badge" style="font-size:14px">주사위</span>
+        <div class="ep-body">
+          <p class="ep-title">Ice and Dice</p>
+          <p class="ep-note">주사위로 가능성을 알아봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=37tDml65-z4" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="37tDml65-z4" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+      <li class="ep" data-vid="YKU_taBZUvY">
+        <span class="badge" style="font-size:17px">확률</span>
+        <div class="ep-body">
+          <p class="ep-title">Ice and Dice and More Probability</p>
+          <p class="ep-note">일어날 가능성을 말해 봐요</p>
+        </div>
+        <div class="ep-actions">
+          <a class="play" href="https://www.youtube.com/watch?v=YKU_taBZUvY" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>유튜브로 보기</a>
+          <button class="done" type="button" data-vid="YKU_taBZUvY" aria-pressed="false">다 봤어요</button>
+        </div>
+      </li>
+    </ul>
+  </article>
+    </div>
+  </div>
+  <div class="stop" data-grade="6">
+    <span class="stop-label">6학년</span>
+    <div class="stop-units">
+  <article class="unit" data-area="data" data-grade="6" data-id="d61">
+    <div class="unit-head">
+      <h3>띠그래프, 원그래프</h3>
+      <span class="grade-tag">6학년</span>
+    </div>
+    <p class="concept">전체에서 차지하는 몫</p>
+    <p class="no-video"><b>영상 없음</b> · 고학년 개념이라 넘버블럭스 영상이 없어요. 학교에서 배우는 단원이에요.</p>
+  </article>
+    </div>
+  </div>
+  </div>
+</section>
+<p class="empty" id="empty" hidden>이 조건에 맞는 단원이 없어요. 다른 학년이나 영역을 골라 보세요.</p>
+</main>
+
+<footer>
+  영상은 넘버블럭스 공식 유튜브 채널(@Numberblocks) 영상만 골랐고, 2026년 12월 18일 기준으로 하나씩 주소가 열리는지 확인했어요.<br>
+  영상이 없는 단원은 넘버블럭스가 다루지 않는 고학년 개념이라 비워 두었어요.
+</footer>
+</div>
+<script>
+(function(){
+  var P='nb.done.';
+  function lsKeys(p){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)out.push(k);}return out;}
+  var done={};
+  lsKeys(P).forEach(function(k){ if(localStorage.getItem(k)==='1') done[k.slice(P.length)]=1; });
+
+  var eps=[].slice.call(document.querySelectorAll('.ep'));
+  var units=[].slice.call(document.querySelectorAll('.unit'));
+  var total=eps.length;
+  var fill=document.getElementById('fill'), numEl=document.getElementById('doneNum'),
+      pctEl=document.getElementById('pct'), noteEl=document.getElementById('progNote');
+
+  var CHECK='<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+
+  function paint(){
+    var n=0;
+    eps.forEach(function(li){
+      var v=li.dataset.vid, on=!!done[v];
+      if(on)n++;
+      li.classList.toggle('is-done',on);
+      var b=li.querySelector('.done');
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.innerHTML=(on?CHECK+'봤어요':'다 봤어요');
+      li.querySelector('.play').setAttribute('aria-label',
+        (on?'봤어요 · ':'')+li.querySelector('.ep-title').textContent+' 유튜브로 보기');
+    });
+    units.forEach(function(u){
+      var list=[].slice.call(u.querySelectorAll('.ep'));
+      var all=list.length>0 && list.every(function(li){return !!done[li.dataset.vid];});
+      u.classList.toggle('is-complete',all);
+    });
+    var pct=total?Math.round(n/total*100):0;
+    numEl.textContent=n; pctEl.textContent=pct+'%';
+    fill.style.width=pct+'%';
+    noteEl.textContent = n===0 ? '아직 본 영상이 없어요. 아래에서 재미있는 것부터 골라 보세요!'
+      : (n>=total ? '모든 영상을 다 봤어요! 정말 대단해요 🎉' : (total-n)+'편 남았어요. 오늘 한 편 어때요?');
+    paintCounts();
+  }
+  function paintCounts(){
+    var seen={}, mid={};
+    eps.forEach(function(li){
+      var u=li.closest('.unit'), a=u.dataset.area;
+      mid[a]=mid[a]||{t:0,d:0};
+      mid[a].t++; if(done[li.dataset.vid])mid[a].d++;
+    });
+    document.querySelectorAll('.chip.area').forEach(function(c){
+      var k=c.dataset.area, s=mid[k]||{t:0,d:0};
+      var el=c.querySelector('.cnt'); if(el)el.textContent=s.d+'/'+s.t;
+    });
+  }
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.done'); if(!b)return;
+    var v=b.dataset.vid;
+    if(done[v]){ delete done[v]; localStorage.removeItem(P+v); }
+    else { done[v]=1; localStorage.setItem(P+v,'1'); }
+    paint();
+  });
+
+  /* ── 고르기 ── */
+  var S={area:'all',grade:'all',view:'area'};
+  try{ ['area','grade','view'].forEach(function(k){
+        var v=sessionStorage.getItem('nb.ui.'+k); if(v)S[k]=v; }); }catch(err){}
+
+  function save(){ try{ sessionStorage.setItem('nb.ui.area',S.area);
+      sessionStorage.setItem('nb.ui.grade',S.grade);
+      sessionStorage.setItem('nb.ui.view',S.view); }catch(err){} }
+
+  function gradeOk(g,f){
+    if(f==='all')return true;
+    if(f==='g456')return g==='4'||g==='5'||g==='6';
+    return g===f.slice(1);
+  }
+  function apply(){
+    var any=false;
+    units.forEach(function(u){
+      var ok=(S.area==='all'||u.dataset.area===S.area)&&gradeOk(u.dataset.grade,S.grade);
+      u.hidden=!ok; if(ok)any=true;
+    });
+    document.querySelectorAll('.stop').forEach(function(s){
+      var vis=[].slice.call(s.querySelectorAll('.unit')).some(function(u){return !u.hidden;});
+      s.hidden=!vis;
+    });
+    document.querySelectorAll('section.area').forEach(function(a){
+      var vis=[].slice.call(a.querySelectorAll('.unit')).some(function(u){return !u.hidden;});
+      a.hidden=!vis;
+    });
+    document.getElementById('empty').hidden=any;
+    document.body.classList.toggle('flow',S.view==='flow');
+    document.querySelectorAll('[data-set]').forEach(function(b){
+      var k=b.dataset.set, v=b.dataset.val;
+      b.setAttribute('aria-pressed', S[k]===v?'true':'false');
+    });
+    save();
+  }
+  document.querySelectorAll('[data-set]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.set, v=b.dataset.val;
+      if(k==='area' && S.area===v && v!=='all') v='all';
+      S[k]=v; apply();
+    });
+  });
+
+  paint(); apply();
+})();
+</script>
+</body>
+</html>
