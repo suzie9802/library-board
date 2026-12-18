@@ -1630,6 +1630,103 @@ button.hc:active{transform:translateY(1px)}
   .hcatcard .cc-foot{font-size:11.5px; margin-top:4px}
   .hcatcard .cc-go{font-size:11.5px}
 }
+
+/* ---------- 📚 영어도서관 예약 ---------- */
+.hc-lib{grid-column:1 / -1; background:linear-gradient(160deg,#f1f7ff,var(--hcard) 60%); border-color:#d8e6f5}
+@media (prefers-color-scheme: dark){ .hc-lib{background:linear-gradient(160deg,#121b25,var(--hcard) 60%); border-color:#293846} }
+.libtop{display:grid; gap:9px}
+@media (min-width:720px){ .libtop{grid-template-columns:minmax(0,560px)} }
+.libopen{
+  display:flex; align-items:center; gap:11px; padding:12px 15px; border-radius:16px; min-height:62px;
+  background:linear-gradient(135deg,#2c5282,#3f7cb8); color:#fff; text-decoration:none;
+  border:1.5px solid #274a73; box-shadow:0 10px 22px -15px rgba(20,50,90,.95);
+}
+.libopen:active{transform:translateY(1px)}
+.libopen .lo-ic{font-size:25px; line-height:1; flex:0 0 auto}
+.libopen .lo-tx{display:block; min-width:0}
+.libopen b{display:block; font-family:Jua,Pretendard,sans-serif; font-size:19px; font-weight:400; line-height:1.2}
+.libopen small{display:block; font-size:12px; font-weight:800; opacity:.85; margin-top:2px}
+.libopen .lo-go{margin-left:auto; flex:0 0 auto; font-size:20px; font-weight:900; opacity:.92}
+.libask{
+  display:flex; align-items:center; justify-content:center; gap:7px; min-height:48px; padding:10px 13px;
+  border-radius:14px; border:1.5px solid #cfe0f2; background:var(--hcard); color:var(--hblue);
+  text-decoration:none; font-size:14px; font-weight:900; text-align:center;
+}
+.libask:active{background:var(--hbsoft)}
+@media (prefers-color-scheme: dark){ .libask{border-color:#2d4358} }
+.liblist{display:grid; gap:7px}
+.llib{
+  display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:13px;
+  background:var(--hbg); border:1px solid var(--hline); min-width:0;
+}
+.llib.done{opacity:.62}
+.llib .ldday{
+  flex:0 0 auto; min-width:52px; text-align:center; font-size:12px; font-weight:900; color:#fff;
+  background:linear-gradient(135deg,#2c5282,#4a86c4); border-radius:9px; padding:5px 6px; line-height:1.2;
+}
+.llib.done .ldday{background:#9db2c7}
+.llib .ldmain{flex:1 1 auto; min-width:0}
+.llib .ldt{display:block; font-size:15px; font-weight:900; color:var(--hink); line-height:1.3}
+.llib.done .ldt{text-decoration:line-through; color:var(--hmute)}
+.llib .lds{display:block; font-size:12.5px; font-weight:700; color:var(--hmute); line-height:1.4}
+.llib .lbtn{
+  flex:0 0 auto; width:44px; height:44px; border-radius:11px; border:1.5px solid var(--hline);
+  background:var(--hcard); color:var(--hink2); font:inherit; font-size:15px; font-weight:900; cursor:pointer; line-height:1;
+}
+.llib .lbtn.ck{border-color:#bfe0cc; color:var(--hgreen)}
+.llib.done .lbtn.ck{background:var(--hgreen); border-color:var(--hgreen); color:#fff}
+.llib .lbtn.dl{color:var(--hmute)}
+.llib .lbtn.dl:active{color:#d9534f}
+.libempty{font-size:13.5px; font-weight:700; color:var(--hmute); padding:4px 2px; line-height:1.5}
+.libpurge{
+  justify-self:start; border:0; background:transparent; color:var(--hmute); font:inherit; font-size:12px;
+  font-weight:800; padding:4px 2px; cursor:pointer; text-decoration:underline;
+}
+.libform{padding:12px 13px 13px; border-radius:15px; border:1.5px dashed #cfdfef; background:rgba(44,82,130,.035)}
+@media (prefers-color-scheme: dark){ .libform{border-color:#2c4054; background:rgba(255,255,255,.03)} }
+.libnote{font-size:13px; font-weight:700; color:var(--hmute); margin:0 0 9px; line-height:1.45}
+.libnote b{color:var(--hblue); font-weight:900}
+.lfrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.lfrow + .lfrow{margin-top:8px}
+.libin{
+  font:inherit; font-size:15px; font-weight:800; color:var(--hink); background:var(--hcard);
+  border:1.5px solid var(--hline); border-radius:11px; padding:9px 11px; min-height:48px; min-width:0;
+}
+.libin:focus{outline:none; border-color:var(--hblue); box-shadow:0 0 0 3px rgba(44,82,130,.13)}
+.libin::placeholder{color:var(--hmute); font-weight:700}
+#libDate{flex:1 1 180px}
+#libTime{width:110px; flex:0 0 auto; text-align:center}
+#libMemo{flex:1 1 200px}
+.libchips{gap:8px}
+.libchip{
+  flex:0 0 auto; min-height:44px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--hline);
+  background:var(--hcard); color:var(--hink2); font:inherit; font-size:14px; font-weight:900; cursor:pointer;
+}
+.libchip.on{background:var(--hblue); border-color:var(--hblue); color:#fff}
+@media (prefers-color-scheme: dark){ .libchip.on{color:#0d131a} }
+.libaddbtn{
+  flex:0 0 auto; min-height:48px; padding:9px 16px; border-radius:12px; border:1.5px solid var(--hblue);
+  background:var(--hblue); color:#fff; font:inherit; font-size:15px; font-weight:900; cursor:pointer;
+}
+.libaddbtn:active{transform:translateY(1px)}
+@media (prefers-color-scheme: dark){ .libaddbtn{color:#0d131a} }
+/* 소식 카드 위 예약 배지 */
+.nlib{display:flex; gap:7px; flex-wrap:wrap; margin:0 0 10px}
+.nlib:empty{display:none}
+.nlb{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px;
+  background:#e8f1fb; border:1px solid #cadef2; font-size:13px; font-weight:900; color:#2b6cb0;
+}
+.nlb b{font-weight:900}
+.nlb .nbd{color:#c53030}
+.nlb .nx{border:0; background:transparent; color:#5b7fa8; font-size:12px; font-weight:900; cursor:pointer; padding:0 1px; line-height:1}
+@media (prefers-color-scheme: dark){
+  .nlb{background:#1f344d; border-color:#2d4a68; color:#9cc7f0}
+  .nlb .nbd{color:#ff8a8a}
+  .nlb .nx{color:#8fb4d8}
+}
+/* 이번 주 계획의 예약 표시 */
+.hc-day .hlib{font-size:12px; line-height:1.1; margin-top:1px; height:16px}
 </style>
 </head>
 <body class="hv-home">
@@ -4294,6 +4391,7 @@ function measureNav(){
    ================================================================ */
 var HK = {
   events:'home.events', memos:'home.memos', supplies:'home.supplies', notices:'home.notices',
+  libs:'home.lib.bookings',
   weather:'home.weather', photo:'home.photo', caption:'home.photoCaption', xmas:'home.xmas'
 };
 
@@ -4336,6 +4434,47 @@ function eventsOn(dstr){
   });
 }
 
+/* ---------------- 📚 영어도서관 예약 ---------------- */
+var LIB_SITE = 'https://wingsdasan.co.kr/apps';
+var libDraft = { date:'', time:'', memo:'' };
+function getHLibs(){
+  var v = lsJSON(HK.libs, []);
+  if(!Array.isArray(v)) return [];
+  return v.filter(function(b){ return b && b.date; });
+}
+function saveHLibs(v){
+  v.sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var x = a.time || '99:99', y = b.time || '99:99';
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
+  lsSetJSON(HK.libs, v);
+}
+function hLibDays(dstr){
+  return Math.round((parseKey(dstr).getTime() - parseKey(todayKey()).getTime()) / 86400000);
+}
+function hLibDday(dstr){
+  var n = hLibDays(dstr);
+  if(n < 0) return '지남';
+  if(n === 0) return 'D-DAY';
+  return 'D-' + n;
+}
+function hLibWhen(dstr){
+  var d = parseKey(dstr);
+  return (d.getMonth()+1) + '/' + d.getDate() + '(' + DOW_KR[d.getDay()] + ')';
+}
+function libOn(dstr){
+  return getHLibs().filter(function(b){ return b.date === dstr; });
+}
+function hLibUpcoming(){
+  var t = todayKey();
+  return getHLibs().filter(function(b){ return b.date >= t; }).sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var x = a.time || '99:99', y = b.time || '99:99';
+    return x < y ? -1 : (x > y ? 1 : 0);
+  });
+}
+
 /* ---------------- 위젯: 대시보드 ---------------- */
 function hAreaRow(em, name, ok, cnt){
   return '<div class="harow' + (ok ? ' ok' : '') + '">'
@@ -4343,6 +4482,100 @@ function hAreaRow(em, name, ok, cnt){
     + '<span class="hanm">' + esc(name) + '</span>'
     + (cnt ? '<span class="hacnt">' + esc(cnt) + '</span>' : '')
     + '<span class="haok">' + (ok ? '⭐' : '○') + '</span></div>';
+}
+function syncLibChips(){
+  var tEl = document.getElementById('libTime');
+  var v = tEl ? String(tEl.value || '').trim() : '';
+  var chips = document.querySelectorAll('.libchip');
+  for(var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle('on', chips[i].getAttribute('data-time') === v);
+  }
+}
+function hLibRowHtml(b){
+  var done = !!b.done;
+  return '<div class="llib' + (done ? ' done' : '') + '">'
+    + '<span class="ldday">' + esc(hLibDday(b.date)) + '</span>'
+    + '<span class="ldmain">'
+    + '<span class="ldt">' + esc(hLibWhen(b.date)) + (b.time ? ' · ' + esc(b.time) : '') + '</span>'
+    + '<span class="lds">영어도서관' + (b.memo ? ' · ' + esc(b.memo) : '') + '</span>'
+    + '</span>'
+    + '<button class="lbtn ck" type="button" data-hact="libdone" data-id="' + esc(b.id) + '" aria-label="' + (done ? '완료 취소' : '다녀왔어요') + '">✓</button>'
+    + '<button class="lbtn dl" type="button" data-hact="libdel" data-id="' + esc(b.id) + '" aria-label="예약 지우기">✕</button>'
+    + '</div>';
+}
+function libraryCardHtml(){
+  var up = hLibUpcoming(), t = todayKey();
+  var past = getHLibs().filter(function(b){ return b.date < t; });
+  var nx = up.filter(function(b){ return !b.done; })[0];
+  var tag = nx ? ('다음 예약 ' + hLibWhen(nx.date) + (nx.time ? ' ' + nx.time : '')) : 'Wings 영어도서관';
+  var h = '<div class="hcard hc hc-lib">'
+    + '<div class="hc-head"><span class="hci">📚</span><b>영어도서관 예약</b><span class="hc-tag">' + esc(tag) + '</span></div>'
+    + '<div class="libtop"><a class="libopen" href="https://wingsdasan.co.kr/apps" target="_blank" rel="noopener">'
+    + '<span class="lo-tx"><b>영어도서관 예약 열기</b><small>wingsdasan.co.kr/apps</small></span>'
+    + '<span class="lo-go" aria-hidden="true">↗</span></a></div>';
+  h += '<div class="liblist">';
+  if(!up.length){
+    h += '<div class="libempty">아직 기록한 예약이 없어요. 예약을 마치면 아래에 날짜와 시간만 넣어 주세요.</div>';
+  } else {
+    up.slice(0, 4).forEach(function(b){ h += hLibRowHtml(b); });
+    if(up.length > 4) h += '<div class="libempty">외 ' + (up.length - 4) + '건 더 있어요</div>';
+  }
+  if(past.length) h += '<button class="libpurge" type="button" data-hact="libpurge">지난 예약 ' + past.length + '건 지우기</button>';
+  h += '</div>';
+  h += '<div class="libform">'
+    + '<div class="libnote">예약을 마치고 날짜·시간을 넣으면 <b>주요 일정</b>·이번 주 계획·소식 카드에 바로 떠요.</div>'
+    + '<div class="lfrow">'
+    + '<input class="libin" id="libDate" type="date" value="' + esc(libDraft.date || '') + '" aria-label="예약한 날짜">'
+    + '<input class="libin" id="libTime" placeholder="시간" inputmode="numeric" value="' + esc(libDraft.time || '') + '" aria-label="예약 시간">'
+    + '</div>'
+    + '<div class="lfrow libchips">'
+    + '<button class="libchip' + (libDraft.time === '16:00' ? ' on' : '') + '" type="button" data-hact="libtime" data-time="16:00">16:00</button>'
+    + '<button class="libchip' + (libDraft.time === '17:00' ? ' on' : '') + '" type="button" data-hact="libtime" data-time="17:00">17:00</button>'
+    + '<button class="libchip' + (libDraft.time === '17:30' ? ' on' : '') + '" type="button" data-hact="libtime" data-time="17:30">17:30</button>'
+    + '</div>'
+    + '<div class="lfrow">'
+    + '<input class="libin" id="libMemo" placeholder="메모 (선택)" value="' + esc(libDraft.memo || '') + '" aria-label="메모">'
+    + '<button class="libaddbtn" type="button" data-hact="libadd">＋ 일정에 추가</button>'
+    + '</div></div></div>';
+  return h;
+}
+function libStripHtml(){
+  var up = hLibUpcoming().filter(function(b){ return !b.done; }).slice(0, 3);
+  if(!up.length) return '';
+  var h = '<div class="nlib">';
+  up.forEach(function(b){
+    h += '<span class="nlb">📚 <b>' + esc(hLibWhen(b.date)) + (b.time ? ' ' + esc(b.time) : '') + '</b> 영어도서관'
+       + ' <span class="nbd">' + esc(hLibDday(b.date)) + '</span>'
+       + '<button class="nx" type="button" data-hact="libdel" data-id="' + esc(b.id) + '" aria-label="예약 지우기">✕</button></span>';
+  });
+  return h + '</div>';
+}
+function addHLib(){
+  var dEl = document.getElementById('libDate');
+  var tEl = document.getElementById('libTime');
+  var mEl = document.getElementById('libMemo');
+  var date = dEl ? String(dEl.value || '').trim() : '';
+  var time = tEl ? String(tEl.value || '').trim() : '';
+  var memo = mEl ? String(mEl.value || '').trim() : '';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+    toast('예약한 날짜를 골라 주세요');
+    if(dEl) dEl.focus();
+    return;
+  }
+  if(time){
+    var m = time.match(/^(\d{1,2})\s*[:시.]?\s*(\d{2})?$/);
+    if(m) time = pad2(Number(m[1])) + ':' + (m[2] || '00');
+    else { toast('시간은 16:00 처럼 넣어 주세요'); if(tEl) tEl.focus(); return; }
+  }
+  var list = getHLibs();
+  var dup = null;
+  list.forEach(function(b){ if(b.date === date && String(b.time || '') === time) dup = b; });
+  if(dup){ toast('같은 날 같은 시간 예약이 이미 있어요'); return; }
+  list.push({id:'lb' + Date.now(), date:date, time:time, memo:memo, done:false});
+  saveHLibs(list);
+  libDraft = {date:date, time:'', memo:''};
+  renderHome();
+  toast('주요 일정에 넣었어요 📚');
 }
 function renderHomeBody(){
   var box = document.getElementById('homeBody');
@@ -4406,9 +4639,11 @@ function renderHomeBody(){
     var ds = dateKey(d), dw = d.getDay();
     var ok = lsGet(K.day(ds), '0') === '1';
     var isT = (ds === t);
+    var lbl = libOn(ds).length;
     h += '<div class="hc-day' + (isT ? ' now' : '') + (ok ? ' ok' : '') + '">'
        + '<div class="hdw">' + DOW_KR[dw] + '</div>'
        + '<div class="hdd">' + d.getDate() + '</div>'
+       + (lbl ? '<div class="hlib" title="영어도서관 예약">📚</div>' : '')
        + '<div class="hmk">' + (ok ? '⭐' : ((dw === 0 || dw === 6) ? '쉼' : '')) + '</div></div>';
   });
   h += '</div>'
@@ -4417,7 +4652,10 @@ function renderHomeBody(){
      + '<button class="hc-btn ghost" type="button" data-act="parent">부모 관리</button>'
      + '</div></div>';
 
-  /* 5) 오늘의 배경지식 */
+  /* 5) 📚 영어도서관 예약 */
+  h += libraryCardHtml();
+
+  /* 6) 오늘의 배경지식 */
   var bgx = bgToday();
   h += '<div class="hcard hc hc-bg">'
      + '<div class="hc-head"><span class="hci">🌍</span><b>오늘의 배경지식</b><span class="hc-tag">' + (aSt.bg ? '읽었어요 ✅' : '별 ⭐+1') + '</span></div>'
@@ -4451,6 +4689,7 @@ function noticesCardHtml(){
 
   var h = '<div class="hcard hc hc-notices">'
         + '<div class="hc-head"><span class="hci">📌</span><b>유치원 · 초등학교 소식 한눈에</b><span class="hc-tag">' + esc(tag) + '</span></div>'
+        + libStripHtml()
         + '<div class="ncols">';
 
   h += '<div class="ncol"><div class="ncol-head"><span>🎒 유치원 중요사항 · 준비물</span><span class="ncnt">' + (kn.length + sup.length) + '건</span></div>';
@@ -5236,6 +5475,43 @@ document.addEventListener('click', function(e){
   if(act === 'view'){ switchView(el.getAttribute('data-view')); return; }
   if(act === 'gotoTodo'){ switchView('todo'); return; }
   if(act === 'catbook'){ openCatBook(); return; }
+  if(act === 'libtime'){
+    var tv = el.getAttribute('data-time') || '';
+    var ti = document.getElementById('libTime');
+    if(ti) ti.value = tv;
+    libDraft.time = tv;
+    syncLibChips();
+    return;
+  }
+  if(act === 'libadd'){ addHLib(); return; }
+  if(act === 'libdone'){
+    var lbId = el.getAttribute('data-id');
+    var got = getHLibs();
+    got.forEach(function(b){ if(b.id === lbId) b.done = !b.done; });
+    saveHLibs(got);
+    renderHome();
+    return;
+  }
+  if(act === 'libdel'){
+    var lbDel = el.getAttribute('data-id');
+    askModal('이 예약을 지울까요?', '주요 일정과 이번 주 계획에서도 사라져요.', function(ok){
+      if(!ok) return;
+      saveHLibs(getHLibs().filter(function(b){ return b.id !== lbDel; }));
+      renderHome();
+      toast('예약을 지웠어요');
+    });
+    return;
+  }
+  if(act === 'libpurge'){
+    askModal('지난 예약을 지울까요?', '오늘보다 앞선 예약 기록을 모두 지워요.', function(ok){
+      if(!ok) return;
+      var tk = todayKey();
+      saveHLibs(getHLibs().filter(function(b){ return b.date >= tk; }));
+      renderHome();
+      toast('지난 예약을 지웠어요');
+    });
+    return;
+  }
   if(act === 'bt'){
     var kind = el.getAttribute('data-kind'), id = el.getAttribute('data-id');
     if(kind === 'nt'){
@@ -5247,6 +5523,21 @@ document.addEventListener('click', function(e){
       renderHome(); return;
     }
   }
+});
+
+/* 영어도서관 예약 폼: 다시 그려도 입력값이 남도록 libDraft 에 담아 둔다 */
+function libKeepDraft(t){
+  var id = t && t.id;
+  if(id === 'libDate') libDraft.date = t.value || '';
+  else if(id === 'libTime'){ libDraft.time = t.value || ''; syncLibChips(); }
+  else if(id === 'libMemo') libDraft.memo = t.value || '';
+}
+document.addEventListener('input', function(e){ libKeepDraft(e.target); });
+document.addEventListener('change', function(e){ libKeepDraft(e.target); });
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  var id = e.target && e.target.id;
+  if(id === 'libTime' || id === 'libMemo'){ e.preventDefault(); addHLib(); }
 });
 
 /* ---------------- 오늘의 숙제: homework.json 자동 연동 ---------------- */
