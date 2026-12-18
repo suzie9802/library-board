@@ -28,5 +28,9 @@
       "audioUrl": "https://mp3.ebricks.co.kr/updata/goods/20181018/89691400153984253375.mp3",
       "audioLabel": "Unit 3: In Your Neighborhood"
     }
+  ],
+  "2026-12-18": [
+    { "id": "hw1", "text": "Spectrum Test Practice Pg 117~118" },
+    { "id": "hw2", "text": "Weekend Diary" }
   ]
 }
