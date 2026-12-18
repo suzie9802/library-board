@@ -523,51 +523,6 @@ button.hcard{font:inherit; text-align:left; cursor:pointer; display:block; width
 }
 .hcol-left, .hcol-right{display:grid; gap:11px; min-width:0}
 
-/* 달력 */
-.cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; flex-wrap:wrap}
-.cal-title{margin:0; font-family:Jua,Pretendard,sans-serif; font-size:19px; font-weight:400}
-.calnav{display:flex; gap:5px}
-.cbtn{
-  border:1.5px solid var(--hline); background:var(--hcard); color:var(--hink2); font:inherit; font-size:12.5px;
-  font-weight:900; border-radius:10px; padding:5px 10px; min-height:32px; cursor:pointer; line-height:1;
-}
-.cbtn:active{background:var(--hbsoft)}
-.cal-dows, .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
-.cal-dow{text-align:center; font-size:11px; font-weight:900; color:var(--hmute); padding:2px 0 5px}
-.cal-dow.sun{color:#d9534f}
-.cal-dow.sat{color:#3b82c4}
-.cal-cell{
-  position:relative; min-height:50px; border-radius:12px; padding:4px 3px 3px; background:rgba(0,0,0,.022);
-  border:1.5px solid transparent; cursor:pointer; text-align:left; font:inherit; color:inherit; min-width:0;
-  display:flex; flex-direction:column; align-items:flex-start; gap:2px; overflow:hidden;
-}
-@media (prefers-color-scheme: dark){ .cal-cell{background:rgba(255,255,255,.045)} }
-.cal-cell:active{background:var(--hbsoft)}
-.cal-cell.out{opacity:.36}
-.cal-cell.today{background:var(--hbsoft); border-color:#9fc4e8}
-.cal-cell.range{background:rgba(44,82,130,.075)}
-@media (prefers-color-scheme: dark){ .cal-cell.range{background:rgba(143,192,234,.13)} }
-.cal-cell .cn{
-  font-size:12px; font-weight:900; color:var(--hink2); min-width:19px; height:19px; border-radius:50%;
-  display:inline-flex; align-items:center; justify-content:center; line-height:1;
-}
-.cal-cell.sun .cn{color:#d9534f}
-.cal-cell.sat .cn{color:#3b82c4}
-.cal-cell.today .cn{background:#2c5282; color:#fff}
-.cal-dots{display:flex; gap:2px; padding-left:2px}
-.cal-dots i{width:4px; height:4px; border-radius:50%; background:var(--hgold); display:block}
-.cal-ev{display:none}
-@media (min-width:880px){
-  .cal-cell{min-height:62px; padding:5px 4px}
-  .cal-dots{display:none}
-  .cal-ev{
-    display:block; font-size:10px; font-weight:800; line-height:1.25; color:var(--hblue);
-    background:var(--hbsoft); border-radius:5px; padding:1.5px 3px; max-width:100%;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  .cal-ev.more{background:transparent; color:var(--hmute); padding-left:1px}
-}
-
 /* 미니 카드 줄 */
 .minigrid{display:grid; gap:10px; grid-template-columns:1fr 1fr}
 .minigrid .charcard{grid-column:1 / -1}
