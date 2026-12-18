@@ -1679,8 +1679,8 @@ button.hc:active{transform:translateY(1px)}
 .llib .lbtn.dl:active{color:#d9534f}
 .libempty{font-size:13.5px; font-weight:700; color:var(--hmute); padding:4px 2px; line-height:1.5}
 .libpurge{
-  justify-self:start; border:0; background:transparent; color:var(--hmute); font:inherit; font-size:12px;
-  font-weight:800; padding:4px 2px; cursor:pointer; text-decoration:underline;
+  justify-self:start; border:0; background:transparent; color:var(--hmute); font:inherit; font-size:13px;
+  font-weight:800; padding:8px 2px; min-height:44px; cursor:pointer; text-decoration:underline;
 }
 .libform{padding:12px 13px 13px; border-radius:15px; border:1.5px dashed #cfdfef; background:rgba(44,82,130,.035)}
 @media (prefers-color-scheme: dark){ .libform{border-color:#2c4054; background:rgba(255,255,255,.03)} }
@@ -1714,12 +1714,16 @@ button.hc:active{transform:translateY(1px)}
 .nlib{display:flex; gap:7px; flex-wrap:wrap; margin:0 0 10px}
 .nlib:empty{display:none}
 .nlb{
-  display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:6px; padding:4px 6px 4px 12px; border-radius:999px; min-height:36px;
   background:#e8f1fb; border:1px solid #cadef2; font-size:13px; font-weight:900; color:#2b6cb0;
 }
 .nlb b{font-weight:900}
 .nlb .nbd{color:#c53030}
-.nlb .nx{border:0; background:transparent; color:#5b7fa8; font-size:12px; font-weight:900; cursor:pointer; padding:0 1px; line-height:1}
+.nlb .nx{
+  border:0; background:transparent; color:#5b7fa8; font-size:13px; font-weight:900; cursor:pointer;
+  width:30px; height:30px; border-radius:50%; line-height:1; padding:0;
+}
+.nlb .nx:active{background:rgba(44,82,130,.12)}
 @media (prefers-color-scheme: dark){
   .nlb{background:#1f344d; border-color:#2d4a68; color:#9cc7f0}
   .nlb .nbd{color:#ff8a8a}
