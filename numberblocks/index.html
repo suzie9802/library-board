@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>넘버블럭스 초등수학 계통도</title>
-<style>
-/* ─────────────────────────────────────────────────────────────
+<style>/* ─────────────────────────────────────────────────────────────
    넘버블럭스 초등수학 계통도 — 이 화면이 무엇인지
    1) 교실 벽에 붙은 큰 수학 계통도 포스터 (종이, 접힌 자리)
    2) 넘버랜드의 블록 탑 — 색깔 큐브를 한 칸씩 쌓아 올린 장면
@@ -15,6 +14,8 @@
    바닥은 블록 놀이 매트(연한 회록색 + 작은 스터드 점). 단원은 매트 위에
    놓인 흰 큐브(모서리가 살짝 도드라진 네모), 영역 색은 큐브의 숫자 배지와
    계통도 선로에만 쓴다. 다크모드는 매트의 불을 끈 저녁.
+   긴 스크롤 대신 네 영역을 탭으로 골라 한 장씩 넘기는 '단원 카드 놀이책' —
+   위아래 페이지 넘김 단추와 단원 번호 바가 책장을 넘긴다.
    ───────────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -47,28 +48,31 @@ body{
 h1,h2,h3,.jua{font-family:Jua,Pretenard,sans-serif;font-weight:400;letter-spacing:-.01em}
 
 /* ── 상단 ── */
-header.top{padding:18px 0 6px}
-h1{font-size:23px;line-height:1.25;margin:0 0 3px}
-.sub{margin:0 0 11px;color:var(--ink2);font-size:13.5px}
+header.top{padding:12px 0 2px}
+h1{font-size:21px;line-height:1.25;margin:0 0 2px}
+.sub{margin:0 0 8px;color:var(--ink2);font-size:12.5px}
 
 .prog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--cube);padding:12px 14px;margin-bottom:12px}
-.prog-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
-.prog-num{font-family:Jua,sans-serif;font-size:20px}
-.prog-num b{font-size:26px;color:var(--ink)}
-.prog-pct{color:var(--ink2);font-size:13px}
-.track{height:18px;border-radius:4px;background:var(--card-2);border:1px solid var(--line);
+  box-shadow:var(--cube);padding:7px 12px 8px;margin-bottom:8px;
+  display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 12px}
+.prog-row{display:contents}
+.prog-num{font-family:Jua,sans-serif;font-size:16px;white-space:nowrap}
+.prog-num b{font-size:22px;color:var(--ink)}
+.prog-pct{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.track{height:10px;border-radius:4px;background:var(--card-2);border:1px solid var(--line);
   overflow:hidden;position:relative}
 .fill{height:100%;width:0%;border-radius:3px;
   background:repeating-linear-gradient(90deg,#CF3A21 0 10px,#17794E 10px 20px,#1A62C9 20px 30px,#6B3FD1 30px 40px);
   transition:width .45s cubic-bezier(.2,.7,.3,1)}
-.prog-note{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.prog-note{grid-column:1 / -1;margin:0;font-size:12.5px;line-height:1.35;color:var(--ink2)}
 
-/* ── 칩 ── */
-.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
+/* ── 칩 · 도구줄 ── */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 8px}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;margin:0;
   border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip:active{transform:translateY(1px)}
 .chip .glyph{width:16px;height:16px}
 .chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
 .chip .dotc{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
@@ -77,28 +81,61 @@ h1{font-size:23px;line-height:1.25;margin:0 0 3px}
 .chip.area[data-area="shape"]{--c:#1A62C9}
 .chip.area[data-area="data"]{--c:#6B3FD1}
 .chip .cnt{color:var(--ink2);font-weight:500;font-size:12px}
-.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
 .vtoggle{display:flex;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;
-  background:var(--card);margin:8px 0 14px;width:max-content;max-width:100%}
-.vtoggle button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink2);
-  font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  background:var(--card);margin:0;width:max-content;max-width:100%}
+.vtoggle button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink2);
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--mat)}
 
 /* ── 영역 ── */
-.area{margin:0 0 26px}
-.area-head{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:22px;color:var(--ink)}
+section.area{margin:0}
+.area-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px}
+.area-head{display:flex;align-items:center;gap:9px;margin:0;font-size:19px;color:var(--ink)}
 .area-head .sq{width:20px;height:20px;border-radius:4px;background:var(--c);
   box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.3)}
-.area-head .n{font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--ink2)}
-.area[data-area="calc"]{--c:#CF3A21}
-.area[data-area="pattern"]{--c:#17794E}
-.area[data-area="shape"]{--c:#1A62C9}
-.area[data-area="data"]{--c:#6B3FD1}
+.area-head .n{font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:var(--ink2)}
+section.area[data-area="calc"]{--c:#CF3A21}
+section.area[data-area="pattern"]{--c:#17794E}
+section.area[data-area="shape"]{--c:#1A62C9}
+section.area[data-area="data"]{--c:#6B3FD1}
 
-.lane{display:block}
-.stop{margin:0}
+/* 영역별 보기: 학년 칸을 허물어 모든 단원을 한 격자에 놓는다(페이지가 학년을 넘어도 한 줄) */
+.lane{display:grid;grid-template-columns:1fr;gap:12px}
+.stop,.stop-units{display:contents}
 .stop-label{display:none}
-.stop-units{display:grid;grid-template-columns:1fr;gap:12px}
+
+/* ── 페이지 넘기기 ── */
+.pager{display:flex;align-items:center;gap:5px}
+.pager-top{flex:none}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:46px;min-width:112px;padding:0 16px;border-radius:8px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:var(--cube);
+  -webkit-tap-highlight-color:transparent}
+.pbtn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.pbtn.next{background:var(--c);border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.pbtn:disabled{background:var(--card-2);border-color:var(--line);color:var(--ink2);box-shadow:none;cursor:default}
+.pbtn-icon{min-width:44px;width:44px;padding:0;font-size:13px}
+.pind{font-family:Jua,sans-serif;font-size:16px;line-height:1;min-width:52px;text-align:center;
+  white-space:nowrap;color:var(--ink)}
+.pind .pcur{font-size:19px}
+.pager-bottom{display:block;margin:12px 0 0}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pnums{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:2px 2px 4px;min-width:0;max-width:100%;
+  position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pnums::-webkit-scrollbar{display:none}
+.pnum{flex:none;position:relative;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.pnum:active{transform:translateY(1px)}
+.pnum[aria-current="true"]{background:var(--c);border-color:transparent;color:#fff;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.pnum.is-partial::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;background:var(--c)}
+.pnum.is-full::after{content:"✓";position:absolute;right:3px;top:1px;font-size:11px;line-height:1;color:var(--c)}
+.pnum[aria-current="true"].is-partial::after{background:#fff}
+.pnum[aria-current="true"].is-full::after{color:#fff}
 
 /* ── 단원 큐브 ── */
 .unit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -108,9 +145,9 @@ h1{font-size:23px;line-height:1.25;margin:0 0 3px}
 .grade-tag{flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--c);
   border-radius:4px;padding:4px 8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
 .unit.is-complete h3::after{content:" ✓";color:var(--c)}
-.concept{margin:6px 0 4px;color:var(--ink2);font-size:14px}
+.concept{margin:5px 0 3px;color:var(--ink2);font-size:14px}
 .eps{list-style:none;margin:8px 0 0;padding:0}
-.ep{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:10px;row-gap:0;padding:12px 0;
+.ep{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:10px;row-gap:0;padding:8px 0;
   border-top:1px dashed var(--line)}
 .eps .ep:first-child{border-top:0;padding-top:4px}
 .badge{width:46px;height:46px;display:grid;place-items:center;color:#fff;background:var(--c);
@@ -119,7 +156,7 @@ h1{font-size:23px;line-height:1.25;margin:0 0 3px}
 .ep-body{min-width:0}
 .ep-title{margin:0;font-size:15.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .ep-note{margin:2px 0 0;font-size:14px;color:var(--ink2)}
-.ep-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;grid-column:1 / -1}
+.ep-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px;grid-column:1 / -1}
 .play{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 128px;
   min-height:46px;padding:0 14px;border-radius:5px;background:var(--c);color:#fff;
   font-size:15px;font-weight:700;text-decoration:none;
@@ -141,34 +178,41 @@ h1{font-size:23px;line-height:1.25;margin:0 0 3px}
 footer{margin-top:10px;color:var(--ink2);font-size:13px;line-height:1.6}
 
 /* ── 계통도(흐름) 보기 ── */
+body.flow .lane{display:block;position:relative;padding-left:24px}
+body.flow .lane::before{content:"";position:absolute;left:7px;top:20px;bottom:16px;width:4px;
+  border-radius:2px;background:var(--c);opacity:.55}
+body.flow .stop{display:block;position:relative;padding-bottom:16px}
 body.flow .stop-label{display:inline-flex;align-items:center;gap:8px;
   font-family:Jua,sans-serif;font-size:16px;color:#fff;background:var(--c);
   border-radius:5px;padding:6px 12px;margin:0 0 10px;
   box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
-body.flow .lane{position:relative;padding-left:24px}
-body.flow .lane::before{content:"";position:absolute;left:7px;top:20px;bottom:16px;width:4px;
-  border-radius:2px;background:var(--c);opacity:.55}
-body.flow .stop{position:relative;padding-bottom:16px}
 body.flow .stop::before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;
   border-radius:3px;background:var(--c);box-shadow:0 0 0 3px var(--mat)}
 body.flow .stop::after{content:"";position:absolute;left:-18px;bottom:2px;width:0;height:0;
   border-left:5px solid transparent;border-right:5px solid transparent;
   border-top:7px solid var(--c);opacity:.75}
-body.flow .stop:last-child::after{display:none}
+body.flow .stop:last-child::after,body.flow .stop.is-page-end::after{display:none}
 body.flow .grade-tag{display:none}
-body.flow .stop-units{grid-template-columns:1fr}
+body.flow .stop-units{display:grid;grid-template-columns:1fr;gap:12px}
 body.flow .unit{padding:12px 13px}
 
 /* ── 넓은 화면 ── */
 @media (min-width:760px){
   .wrap{padding:0 20px}
-  h1{font-size:28px}
-  .stop-units{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  h1{font-size:26px}
+  .sub{font-size:13.5px}
+  .chip{font-size:14px;padding:0 13px}
+  .vtoggle button{font-size:14px;padding:0 16px}
+  .area-head{font-size:21px}
+  /* 넓은 화면에서는 진도 상자 여백을 조금 더 줄인다 */
+  .prog{gap:4px 14px}
+  .unit{padding:12px}
+  .lane{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
   .ep{grid-template-columns:50px minmax(0,1fr)}
   .badge{width:50px;height:50px}
 }
 @media (min-width:1120px){
-  .stop-units{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  .lane{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
 }
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
@@ -185,33 +229,38 @@ body.flow .unit{padding:12px 13px}
       <span class="prog-pct" id="pct">0%</span>
     </div>
     <div class="track"><div class="fill" id="fill"></div></div>
-    <p class="prog-note" id="progNote">아직 본 영상이 없어요. 아래에서 재미있는 것부터 골라 보세요!</p>
+    <p class="prog-note" id="progNote">아직 본 영상이 없어요. 재미있는 것부터 골라 보세요!</p>
   </div>
 
-  <div class="chiprow">
+  <div class="toolbar">
+    <div class="chiprow" role="group" aria-label="영역 선택">
   <button class="chip area" data-area="calc" data-set="area" data-val="calc" aria-pressed="false"><span class="dotc"></span>수와 연산 <span class="cnt">0/0</span></button>
   <button class="chip area" data-area="pattern" data-set="area" data-val="pattern" aria-pressed="false"><span class="dotc"></span>변화와 관계 <span class="cnt">0/0</span></button>
   <button class="chip area" data-area="shape" data-set="area" data-val="shape" aria-pressed="false"><span class="dotc"></span>도형과 측정 <span class="cnt">0/0</span></button>
   <button class="chip area" data-area="data" data-set="area" data-val="data" aria-pressed="false"><span class="dotc"></span>자료와 가능성 <span class="cnt">0/0</span></button>
+    </div>
+
+    <div class="vtoggle" role="group" aria-label="보기 방식">
+      <button type="button" data-set="view" data-val="area" aria-pressed="true">영역별로 보기</button>
+      <button type="button" data-set="view" data-val="flow" aria-pressed="false">계통도로 보기</button>
+    </div>
   </div>
 
-  <div class="filters">
+  <div class="filters" role="group" aria-label="학년 선택">
   <button class="chip" data-set="grade" data-val="all" aria-pressed="true">전체 학년</button>
   <button class="chip" data-set="grade" data-val="g1" aria-pressed="false">예비초·1학년</button>
   <button class="chip" data-set="grade" data-val="g2" aria-pressed="false">2학년</button>
   <button class="chip" data-set="grade" data-val="g3" aria-pressed="false">3학년</button>
   <button class="chip" data-set="grade" data-val="g456" aria-pressed="false">4~6학년</button>
   </div>
-
-  <div class="vtoggle" role="group" aria-label="보기 방식">
-    <button type="button" data-set="view" data-val="area" aria-pressed="true">영역별로 보기</button>
-    <button type="button" data-set="view" data-val="flow" aria-pressed="false">계통도로 보기</button>
-  </div>
 </header>
 
 <main>
 <section class="area" data-area="calc">
-  <h2 class="area-head"><span class="sq"></span>수와 연산<span class="n">23단원 · 46편</span></h2>
+  <div class="area-top">
+    <h2 class="area-head"><span class="sq"></span>수와 연산<span class="n">23단원 · 46편</span></h2>
+    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
+  </div>
   <div class="lane">
   <div class="stop" data-grade="1">
     <span class="stop-label">1학년</span>
@@ -956,9 +1005,13 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
+  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="pattern">
-  <h2 class="area-head"><span class="sq"></span>변화와 관계<span class="n">5단원 · 9편</span></h2>
+  <div class="area-top">
+    <h2 class="area-head"><span class="sq"></span>변화와 관계<span class="n">5단원 · 9편</span></h2>
+    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
+  </div>
   <div class="lane">
   <div class="stop" data-grade="1">
     <span class="stop-label">1학년</span>
@@ -1129,9 +1182,13 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
+  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="shape">
-  <h2 class="area-head"><span class="sq"></span>도형과 측정<span class="n">21단원 · 25편</span></h2>
+  <div class="area-top">
+    <h2 class="area-head"><span class="sq"></span>도형과 측정<span class="n">21단원 · 25편</span></h2>
+    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
+  </div>
   <div class="lane">
   <div class="stop" data-grade="1">
     <span class="stop-label">1학년</span>
@@ -1625,9 +1682,13 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
+  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="data">
-  <h2 class="area-head"><span class="sq"></span>자료와 가능성<span class="n">5단원 · 5편</span></h2>
+  <div class="area-top">
+    <h2 class="area-head"><span class="sq"></span>자료와 가능성<span class="n">5단원 · 5편</span></h2>
+    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
+  </div>
   <div class="lane">
   <div class="stop" data-grade="2">
     <span class="stop-label">2학년</span>
@@ -1753,6 +1814,7 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
+  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <p class="empty" id="empty" hidden>이 조건에 맞는 단원이 없어요. 다른 학년이나 영역을 골라 보세요.</p>
 </main>
@@ -1762,8 +1824,7 @@ body.flow .unit{padding:12px 13px}
   영상이 없는 단원은 넘버블럭스가 다루지 않는 고학년 개념이라 비워 두었어요.
 </footer>
 </div>
-<script>
-(function(){
+<script>(function(){
   var P='nb.done.';
   function lsKeys(p){var out=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(p)===0)out.push(k);}return out;}
   var done={};
@@ -1774,8 +1835,17 @@ body.flow .unit{padding:12px 13px}
   var total=eps.length;
   var fill=document.getElementById('fill'), numEl=document.getElementById('doneNum'),
       pctEl=document.getElementById('pct'), noteEl=document.getElementById('progNote');
+  var mainEl=document.querySelector('main');
+  var emptyEl=document.getElementById('empty');
 
   var CHECK='<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+
+  function epsOf(u){ return [].slice.call(u.querySelectorAll('.ep')); }
+  function unitStat(u){
+    var l=epsOf(u), d=0;
+    l.forEach(function(li){ if(done[li.dataset.vid]) d++; });
+    return {t:l.length, d:d};
+  }
 
   function paint(){
     var n=0;
@@ -1790,19 +1860,18 @@ body.flow .unit{padding:12px 13px}
         (on?'봤어요 · ':'')+li.querySelector('.ep-title').textContent+' 유튜브로 보기');
     });
     units.forEach(function(u){
-      var list=[].slice.call(u.querySelectorAll('.ep'));
-      var all=list.length>0 && list.every(function(li){return !!done[li.dataset.vid];});
-      u.classList.toggle('is-complete',all);
+      var st=unitStat(u);
+      u.classList.toggle('is-complete', st.t>0 && st.d===st.t);
     });
     var pct=total?Math.round(n/total*100):0;
     numEl.textContent=n; pctEl.textContent=pct+'%';
     fill.style.width=pct+'%';
-    noteEl.textContent = n===0 ? '아직 본 영상이 없어요. 아래에서 재미있는 것부터 골라 보세요!'
+    noteEl.textContent = n===0 ? '아직 본 영상이 없어요. 재미있는 것부터 골라 보세요!'
       : (n>=total ? '모든 영상을 다 봤어요! 정말 대단해요 🎉' : (total-n)+'편 남았어요. 오늘 한 편 어때요?');
     paintCounts();
   }
   function paintCounts(){
-    var seen={}, mid={};
+    var mid={};
     eps.forEach(function(li){
       var u=li.closest('.unit'), a=u.dataset.area;
       mid[a]=mid[a]||{t:0,d:0};
@@ -1814,59 +1883,246 @@ body.flow .unit{padding:12px 13px}
     });
   }
 
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.done'); if(!b)return;
-    var v=b.dataset.vid;
-    if(done[v]){ delete done[v]; localStorage.removeItem(P+v); }
-    else { done[v]=1; localStorage.setItem(P+v,'1'); }
-    paint();
-  });
+  /* ── 영역 탭 · 학년 필터 · 보기 방식 · 페이지 넘기기 ── */
+  var AREAS=['calc','pattern','shape','data'];
+  var GRADES=['all','g1','g2','g3','g456'];
+  var S={area:'calc',grade:'all',view:'area',page:1};
+  try{
+    var sa=sessionStorage.getItem('nb.ui.area'); if(AREAS.indexOf(sa)>=0)S.area=sa;
+    var sg=sessionStorage.getItem('nb.ui.grade'); if(GRADES.indexOf(sg)>=0)S.grade=sg;
+    var sv=sessionStorage.getItem('nb.ui.view'); if(sv==='area'||sv==='flow')S.view=sv;
+    var sp=parseInt(sessionStorage.getItem('nb.ui.page'),10); if(sp>0)S.page=sp;
+  }catch(err){}
 
-  /* ── 고르기 ── */
-  var S={area:'all',grade:'all',view:'area'};
-  try{ ['area','grade','view'].forEach(function(k){
-        var v=sessionStorage.getItem('nb.ui.'+k); if(v)S[k]=v; }); }catch(err){}
+  function save(){ try{
+    sessionStorage.setItem('nb.ui.area',S.area);
+    sessionStorage.setItem('nb.ui.grade',S.grade);
+    sessionStorage.setItem('nb.ui.view',S.view);
+    sessionStorage.setItem('nb.ui.page',String(S.page));
+  }catch(err){} }
 
-  function save(){ try{ sessionStorage.setItem('nb.ui.area',S.area);
-      sessionStorage.setItem('nb.ui.grade',S.grade);
-      sessionStorage.setItem('nb.ui.view',S.view); }catch(err){} }
+  var sections={};
+  [].slice.call(document.querySelectorAll('section.area')).forEach(function(sec){ sections[sec.dataset.area]=sec; });
 
   function gradeOk(g,f){
     if(f==='all')return true;
     if(f==='g456')return g==='4'||g==='5'||g==='6';
     return g===f.slice(1);
   }
+  function listFor(){
+    return units.filter(function(u){ return u.dataset.area===S.area && gradeOk(u.dataset.grade,S.grade); });
+  }
+  function pageSize(){
+    if(S.view==='flow') return 1;
+    var w=window.innerWidth;
+    if(w>=1024) return 3;
+    if(w>=760) return 2;
+    return 1;
+  }
+
+  var PG={list:[],size:1,pages:1};
+
+  function setupPagers(){
+    [].slice.call(document.querySelectorAll('.pager')).forEach(function(nav){
+      if(nav.dataset.pos==='top'){
+        nav.innerHTML='<button type="button" class="pbtn pbtn-icon prev" aria-label="이전 페이지"><span aria-hidden="true">◀</span></button>'+
+          '<span class="pind" aria-live="polite"><b class="pcur">1</b> / <span class="ptot">1</span></span>'+
+          '<button type="button" class="pbtn pbtn-icon next" aria-label="다음 페이지"><span aria-hidden="true">▶</span></button>';
+      }else{
+        nav.innerHTML='<div class="prow">'+
+          '<button type="button" class="pbtn prev"><span aria-hidden="true">◀</span> 이전</button>'+
+          '<span class="pind"><b class="pcur">1</b> / <span class="ptot">1</span></span>'+
+          '<button type="button" class="pbtn next">다음 <span aria-hidden="true">▶</span></button>'+
+        '</div>'+
+        '<div class="pnums" role="group" aria-label="페이지 번호"></div>';
+      }
+    });
+  }
+
+  function escAttr(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function pageStat(i){
+    var seg=PG.list.slice(i*PG.size,(i+1)*PG.size), t=0, d=0;
+    seg.forEach(function(u){ var st=unitStat(u); t+=st.t; d+=st.d; });
+    return {t:t, d:d};
+  }
+
+  function updatePagers(){
+    var sec=sections[S.area]; if(!sec) return;
+    [].slice.call(sec.querySelectorAll('.pager')).forEach(function(nav){
+      var prev=nav.querySelector('.pbtn.prev'), next=nav.querySelector('.pbtn.next');
+      if(prev) prev.disabled=(S.page<=1);
+      if(next) next.disabled=(S.page>=PG.pages);
+      var cur=nav.querySelector('.pcur'), tot=nav.querySelector('.ptot');
+      if(cur) cur.textContent=S.page;
+      if(tot) tot.textContent=PG.pages;
+      var nums=nav.querySelector('.pnums'); if(!nums) return;
+      var sig=PG.size+'|'+PG.list.map(function(u){return u.dataset.id;}).join(',');
+      if(nums.dataset.sig!==sig){
+        var html='';
+        for(var p=1;p<=PG.pages;p++){
+          var first=PG.list[(p-1)*PG.size];
+          var title=first?first.querySelector('h3').textContent:'';
+          html+='<button type="button" class="pnum" data-page="'+p+'" aria-label="'+escAttr(p+'쪽'+(title?': '+title:''))+'">'+p+'</button>';
+        }
+        nums.innerHTML=html;
+        nums.dataset.sig=sig;
+      }
+      [].slice.call(nums.querySelectorAll('.pnum')).forEach(function(b){
+        var p=+b.dataset.page;
+        if(p===S.page) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+        var st=pageStat(p-1);
+        b.classList.toggle('is-partial', st.d>0 && st.d<st.t);
+        b.classList.toggle('is-full', st.t>0 && st.d===st.t);
+      });
+      var act=nums.querySelector('.pnum[aria-current="true"]');
+      if(act && nums.clientWidth){
+        var left=act.offsetLeft-(nums.clientWidth-act.offsetWidth)/2;
+        nums.scrollLeft=Math.max(0,Math.min(left,nums.scrollWidth-nums.clientWidth));
+      }
+    });
+  }
+
   function apply(){
-    var any=false;
-    units.forEach(function(u){
-      var ok=(S.area==='all'||u.dataset.area===S.area)&&gradeOk(u.dataset.grade,S.grade);
-      u.hidden=!ok; if(ok)any=true;
+    var list=listFor();
+    var size=pageSize();
+    var pages=Math.max(1,Math.ceil(list.length/size));
+    if(S.page>pages)S.page=pages;
+    if(S.page<1)S.page=1;
+    PG.list=list; PG.size=size; PG.pages=pages;
+
+    var start=(S.page-1)*size, show={};
+    list.forEach(function(u,i){ if(i>=start && i<start+size) show[u.dataset.id]=1; });
+    units.forEach(function(u){ u.hidden=!show[u.dataset.id]; });
+
+    document.querySelectorAll('.stop').forEach(function(s){ s.hidden=true; s.classList.remove('is-page-end'); });
+    var sec=sections[S.area];
+    var visStops=[];
+    [].slice.call(sec.querySelectorAll('.stop')).forEach(function(s){
+      var vis=[].slice.call(s.querySelectorAll('.unit')).some(function(u){ return !u.hidden; });
+      s.hidden=!vis; if(vis) visStops.push(s);
     });
-    document.querySelectorAll('.stop').forEach(function(s){
-      var vis=[].slice.call(s.querySelectorAll('.unit')).some(function(u){return !u.hidden;});
-      s.hidden=!vis;
-    });
+    if(visStops.length) visStops[visStops.length-1].classList.add('is-page-end');
+
     document.querySelectorAll('section.area').forEach(function(a){
-      var vis=[].slice.call(a.querySelectorAll('.unit')).some(function(u){return !u.hidden;});
-      a.hidden=!vis;
+      a.hidden=(a.dataset.area!==S.area) || visStops.length===0;
     });
-    document.getElementById('empty').hidden=any;
+    emptyEl.hidden=list.length>0;
     document.body.classList.toggle('flow',S.view==='flow');
     document.querySelectorAll('[data-set]').forEach(function(b){
       var k=b.dataset.set, v=b.dataset.val;
       b.setAttribute('aria-pressed', S[k]===v?'true':'false');
     });
+    updatePagers();
     save();
   }
-  document.querySelectorAll('[data-set]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var k=b.dataset.set, v=b.dataset.val;
-      if(k==='area' && S.area===v && v!=='all') v='all';
-      S[k]=v; apply();
-    });
+
+  function go(n, userAction){
+    n=Math.max(1,Math.min(PG.pages,n));
+    if(n===S.page) return;
+    S.page=n;
+    apply();
+    if(userAction) revealSection();
+  }
+  function revealSection(){
+    var sec=sections[S.area];
+    if(!sec || sec.hidden) return;
+    var r=sec.getBoundingClientRect();
+    if(r.top>=0 && r.bottom<=window.innerHeight) return;
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y=Math.max(0, r.top+window.pageYOffset-8);
+    try{ window.scrollTo({top:y, behavior:reduce?'auto':'smooth'}); }
+    catch(err){ window.scrollTo(0,y); }
+  }
+  function visibleAnchor(){
+    var l=listFor();
+    for(var i=0;i<l.length;i++){ if(!l[i].hidden) return l[i].dataset.id; }
+    return null;
+  }
+
+  document.addEventListener('click',function(e){
+    var d=e.target.closest('.done');
+    if(d){
+      var v=d.dataset.vid;
+      if(done[v]){ delete done[v]; localStorage.removeItem(P+v); }
+      else { done[v]=1; localStorage.setItem(P+v,'1'); }
+      paint(); updatePagers();
+      return;
+    }
+    var btn=e.target.closest('.pbtn');
+    if(btn){
+      if(btn.classList.contains('prev')) go(S.page-1,true);
+      else if(btn.classList.contains('next')) go(S.page+1,true);
+      return;
+    }
+    var num=e.target.closest('.pnum');
+    if(num){ go(parseInt(num.dataset.page,10),true); return; }
+    var set=e.target.closest('[data-set]');
+    if(set){
+      var k=set.dataset.set, val=set.dataset.val;
+      if(k==='area'){
+        if(S.area===val) return;
+        S.area=val; S.page=1; apply();
+      }else if(k==='grade'){
+        if(S.grade===val) return;
+        S.grade=val; S.page=1; apply();
+      }else if(k==='view'){
+        if(S.view===val) return;
+        var anchor=visibleAnchor();
+        S.view=val;
+        var l=listFor(), idx=0, size=pageSize();
+        if(anchor){ for(var i=0;i<l.length;i++){ if(l[i].dataset.id===anchor){ idx=i; break; } } }
+        S.page=Math.floor(idx/size)+1;
+        apply();
+      }
+    }
   });
 
-  paint(); apply();
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
+    if(e.key==='ArrowLeft'||e.key==='Left'){
+      if(S.page>1){ go(S.page-1,true); e.preventDefault(); }
+    }else if(e.key==='ArrowRight'||e.key==='Right'){
+      if(S.page<PG.pages){ go(S.page+1,true); e.preventDefault(); }
+    }
+  });
+
+  var tX=0, tY=0, tT=0, sw=false;
+  mainEl.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){ sw=false; return; }
+    var el=e.target;
+    if(el && el.closest && el.closest('a,button')){ sw=false; return; }
+    var t=e.touches[0]; tX=t.clientX; tY=t.clientY; tT=Date.now(); sw=true;
+  },{passive:true});
+  mainEl.addEventListener('touchend',function(e){
+    if(!sw) return; sw=false;
+    if(Date.now()-tT>900) return;
+    var t=e.changedTouches[0], dx=t.clientX-tX, dy=t.clientY-tY;
+    if(Math.abs(dx)<56 || Math.abs(dx)<Math.abs(dy)*1.6) return;
+    if(dx<0) go(S.page+1,true); else go(S.page-1,true);
+  },{passive:true});
+  mainEl.addEventListener('touchcancel',function(){ sw=false; },{passive:true});
+
+  var lastW=window.innerWidth, rz=null;
+  window.addEventListener('resize',function(){
+    if(window.innerWidth===lastW) return;
+    lastW=window.innerWidth;
+    if(rz) clearTimeout(rz);
+    rz=setTimeout(function(){
+      var anchor=visibleAnchor();
+      var l=listFor(), idx=0, size=pageSize();
+      if(anchor){ for(var i=0;i<l.length;i++){ if(l[i].dataset.id===anchor){ idx=i; break; } } }
+      S.page=Math.floor(idx/size)+1;
+      apply();
+    },140);
+  });
+
+  setupPagers();
+  paint();
+  apply();
 })();
 </script>
 </body>
