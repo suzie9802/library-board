@@ -14,8 +14,8 @@
    바닥은 블록 놀이 매트(연한 회록색 + 작은 스터드 점). 단원은 매트 위에
    놓인 흰 큐브(모서리가 살짝 도드라진 네모), 영역 색은 큐브의 숫자 배지와
    계통도 선로에만 쓴다. 다크모드는 매트의 불을 끈 저녁.
-   긴 스크롤 대신 네 영역을 탭으로 골라 한 장씩 넘기는 '단원 카드 놀이책' —
-   위아래 페이지 넘김 단추와 단원 번호 바가 책장을 넘긴다.
+   영역은 탭으로 하나만 고르고, 고른 영역의 모든 단원을 학년별 묶음(계통도로
+   보기에서는 계통도 선로)으로 한 페이지에 이어서 세로로 스크롤해 본다.
    ───────────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -100,42 +100,15 @@ section.area[data-area="pattern"]{--c:#17794E}
 section.area[data-area="shape"]{--c:#1A62C9}
 section.area[data-area="data"]{--c:#6B3FD1}
 
-/* 영역별 보기: 학년 칸을 허물어 모든 단원을 한 격자에 놓는다(페이지가 학년을 넘어도 한 줄) */
-.lane{display:grid;grid-template-columns:1fr;gap:12px}
-.stop,.stop-units{display:contents}
-.stop-label{display:none}
-
-/* ── 페이지 넘기기 ── */
-.pager{display:flex;align-items:center;gap:5px}
-.pager-top{flex:none}
-.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  min-height:46px;min-width:112px;padding:0 16px;border-radius:8px;
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:var(--cube);
-  -webkit-tap-highlight-color:transparent}
-.pbtn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
-.pbtn.next{background:var(--c);border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
-.pbtn:disabled{background:var(--card-2);border-color:var(--line);color:var(--ink2);box-shadow:none;cursor:default}
-.pbtn-icon{min-width:44px;width:44px;padding:0;font-size:13px}
-.pind{font-family:Jua,sans-serif;font-size:16px;line-height:1;min-width:52px;text-align:center;
-  white-space:nowrap;color:var(--ink)}
-.pind .pcur{font-size:19px}
-.pager-bottom{display:block;margin:12px 0 0}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pnums{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:2px 2px 4px;min-width:0;max-width:100%;
-  position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.pnums::-webkit-scrollbar{display:none}
-.pnum{flex:none;position:relative;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);
-  background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;
-  -webkit-tap-highlight-color:transparent}
-.pnum:active{transform:translateY(1px)}
-.pnum[aria-current="true"]{background:var(--c);border-color:transparent;color:#fff;
-  box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
-.pnum.is-partial::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;
-  border-radius:50%;background:var(--c)}
-.pnum.is-full::after{content:"✓";position:absolute;right:3px;top:1px;font-size:11px;line-height:1;color:var(--c)}
-.pnum[aria-current="true"].is-partial::after{background:#fff}
-.pnum[aria-current="true"].is-full::after{color:#fff}
+/* 영역별 보기: 고른 영역의 단원을 학년별 묶음으로 한 페이지에 세로로 펼친다 */
+.lane{display:block}
+.stop{display:block;margin:0 0 18px}
+.stop:last-child{margin-bottom:0}
+.stop-label{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;padding:4px 11px 5px;
+  border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--cube);
+  font-family:Jua,sans-serif;font-size:15px;line-height:1.2;color:var(--ink)}
+.stop-label::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.stop-units{display:grid;grid-template-columns:1fr;gap:12px}
 
 /* ── 단원 큐브 ── */
 .unit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -181,17 +154,18 @@ footer{margin-top:10px;color:var(--ink2);font-size:13px;line-height:1.6}
 body.flow .lane{display:block;position:relative;padding-left:24px}
 body.flow .lane::before{content:"";position:absolute;left:7px;top:20px;bottom:16px;width:4px;
   border-radius:2px;background:var(--c);opacity:.55}
-body.flow .stop{display:block;position:relative;padding-bottom:16px}
+body.flow .stop{display:block;position:relative;padding-bottom:16px;margin:0}
 body.flow .stop-label{display:inline-flex;align-items:center;gap:8px;
-  font-family:Jua,sans-serif;font-size:16px;color:#fff;background:var(--c);
+  font-family:Jua,sans-serif;font-size:16px;color:#fff;background:var(--c);border:0;
   border-radius:5px;padding:6px 12px;margin:0 0 10px;
   box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+body.flow .stop-label::before{display:none}
 body.flow .stop::before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;
   border-radius:3px;background:var(--c);box-shadow:0 0 0 3px var(--mat)}
 body.flow .stop::after{content:"";position:absolute;left:-18px;bottom:2px;width:0;height:0;
   border-left:5px solid transparent;border-right:5px solid transparent;
   border-top:7px solid var(--c);opacity:.75}
-body.flow .stop:last-child::after,body.flow .stop.is-page-end::after{display:none}
+body.flow .stop:last-child::after{display:none}
 body.flow .grade-tag{display:none}
 body.flow .stop-units{display:grid;grid-template-columns:1fr;gap:12px}
 body.flow .unit{padding:12px 13px}
@@ -207,12 +181,12 @@ body.flow .unit{padding:12px 13px}
   /* 넓은 화면에서는 진도 상자 여백을 조금 더 줄인다 */
   .prog{gap:4px 14px}
   .unit{padding:12px}
-  .lane{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+  .stop-units{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
   .ep{grid-template-columns:50px minmax(0,1fr)}
   .badge{width:50px;height:50px}
 }
 @media (min-width:1120px){
-  .lane{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
+  .stop-units{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
 }
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
@@ -259,7 +233,6 @@ body.flow .unit{padding:12px 13px}
 <section class="area" data-area="calc">
   <div class="area-top">
     <h2 class="area-head"><span class="sq"></span>수와 연산<span class="n">23단원 · 46편</span></h2>
-    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
   </div>
   <div class="lane">
   <div class="stop" data-grade="1">
@@ -1005,12 +978,10 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
-  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="pattern">
   <div class="area-top">
     <h2 class="area-head"><span class="sq"></span>변화와 관계<span class="n">5단원 · 9편</span></h2>
-    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
   </div>
   <div class="lane">
   <div class="stop" data-grade="1">
@@ -1182,12 +1153,10 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
-  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="shape">
   <div class="area-top">
     <h2 class="area-head"><span class="sq"></span>도형과 측정<span class="n">21단원 · 25편</span></h2>
-    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
   </div>
   <div class="lane">
   <div class="stop" data-grade="1">
@@ -1682,12 +1651,10 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
-  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <section class="area" data-area="data">
   <div class="area-top">
     <h2 class="area-head"><span class="sq"></span>자료와 가능성<span class="n">5단원 · 5편</span></h2>
-    <nav class="pager pager-top" data-pos="top" aria-label="위 페이지 넘기기"></nav>
   </div>
   <div class="lane">
   <div class="stop" data-grade="2">
@@ -1814,7 +1781,6 @@ body.flow .unit{padding:12px 13px}
     </div>
   </div>
   </div>
-  <nav class="pager pager-bottom" data-pos="bottom" aria-label="아래 페이지 넘기기"></nav>
 </section>
 <p class="empty" id="empty" hidden>이 조건에 맞는 단원이 없어요. 다른 학년이나 영역을 골라 보세요.</p>
 </main>
@@ -1835,7 +1801,6 @@ body.flow .unit{padding:12px 13px}
   var total=eps.length;
   var fill=document.getElementById('fill'), numEl=document.getElementById('doneNum'),
       pctEl=document.getElementById('pct'), noteEl=document.getElementById('progNote');
-  var mainEl=document.querySelector('main');
   var emptyEl=document.getElementById('empty');
 
   var CHECK='<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>';
@@ -1883,26 +1848,22 @@ body.flow .unit{padding:12px 13px}
     });
   }
 
-  /* ── 영역 탭 · 학년 필터 · 보기 방식 · 페이지 넘기기 ── */
+  /* ── 영역 탭 · 학년 필터 · 보기 방식 (고른 영역의 모든 단원을 한 페이지에 세로로) ── */
   var AREAS=['calc','pattern','shape','data'];
   var GRADES=['all','g1','g2','g3','g456'];
-  var S={area:'calc',grade:'all',view:'area',page:1};
+  var S={area:'calc',grade:'all',view:'area'};
   try{
     var sa=sessionStorage.getItem('nb.ui.area'); if(AREAS.indexOf(sa)>=0)S.area=sa;
     var sg=sessionStorage.getItem('nb.ui.grade'); if(GRADES.indexOf(sg)>=0)S.grade=sg;
     var sv=sessionStorage.getItem('nb.ui.view'); if(sv==='area'||sv==='flow')S.view=sv;
-    var sp=parseInt(sessionStorage.getItem('nb.ui.page'),10); if(sp>0)S.page=sp;
   }catch(err){}
 
   function save(){ try{
     sessionStorage.setItem('nb.ui.area',S.area);
     sessionStorage.setItem('nb.ui.grade',S.grade);
     sessionStorage.setItem('nb.ui.view',S.view);
-    sessionStorage.setItem('nb.ui.page',String(S.page));
+    sessionStorage.removeItem('nb.ui.page');
   }catch(err){} }
-
-  var sections={};
-  [].slice.call(document.querySelectorAll('section.area')).forEach(function(sec){ sections[sec.dataset.area]=sec; });
 
   function gradeOk(g,f){
     if(f==='all')return true;
@@ -1912,101 +1873,19 @@ body.flow .unit{padding:12px 13px}
   function listFor(){
     return units.filter(function(u){ return u.dataset.area===S.area && gradeOk(u.dataset.grade,S.grade); });
   }
-  function pageSize(){
-    if(S.view==='flow') return 1;
-    var w=window.innerWidth;
-    if(w>=1024) return 3;
-    if(w>=760) return 2;
-    return 1;
-  }
-
-  var PG={list:[],size:1,pages:1};
-
-  function setupPagers(){
-    [].slice.call(document.querySelectorAll('.pager')).forEach(function(nav){
-      if(nav.dataset.pos==='top'){
-        nav.innerHTML='<button type="button" class="pbtn pbtn-icon prev" aria-label="이전 페이지"><span aria-hidden="true">◀</span></button>'+
-          '<span class="pind" aria-live="polite"><b class="pcur">1</b> / <span class="ptot">1</span></span>'+
-          '<button type="button" class="pbtn pbtn-icon next" aria-label="다음 페이지"><span aria-hidden="true">▶</span></button>';
-      }else{
-        nav.innerHTML='<div class="prow">'+
-          '<button type="button" class="pbtn prev"><span aria-hidden="true">◀</span> 이전</button>'+
-          '<span class="pind"><b class="pcur">1</b> / <span class="ptot">1</span></span>'+
-          '<button type="button" class="pbtn next">다음 <span aria-hidden="true">▶</span></button>'+
-        '</div>'+
-        '<div class="pnums" role="group" aria-label="페이지 번호"></div>';
-      }
-    });
-  }
-
-  function escAttr(s){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-  function pageStat(i){
-    var seg=PG.list.slice(i*PG.size,(i+1)*PG.size), t=0, d=0;
-    seg.forEach(function(u){ var st=unitStat(u); t+=st.t; d+=st.d; });
-    return {t:t, d:d};
-  }
-
-  function updatePagers(){
-    var sec=sections[S.area]; if(!sec) return;
-    [].slice.call(sec.querySelectorAll('.pager')).forEach(function(nav){
-      var prev=nav.querySelector('.pbtn.prev'), next=nav.querySelector('.pbtn.next');
-      if(prev) prev.disabled=(S.page<=1);
-      if(next) next.disabled=(S.page>=PG.pages);
-      var cur=nav.querySelector('.pcur'), tot=nav.querySelector('.ptot');
-      if(cur) cur.textContent=S.page;
-      if(tot) tot.textContent=PG.pages;
-      var nums=nav.querySelector('.pnums'); if(!nums) return;
-      var sig=PG.size+'|'+PG.list.map(function(u){return u.dataset.id;}).join(',');
-      if(nums.dataset.sig!==sig){
-        var html='';
-        for(var p=1;p<=PG.pages;p++){
-          var first=PG.list[(p-1)*PG.size];
-          var title=first?first.querySelector('h3').textContent:'';
-          html+='<button type="button" class="pnum" data-page="'+p+'" aria-label="'+escAttr(p+'쪽'+(title?': '+title:''))+'">'+p+'</button>';
-        }
-        nums.innerHTML=html;
-        nums.dataset.sig=sig;
-      }
-      [].slice.call(nums.querySelectorAll('.pnum')).forEach(function(b){
-        var p=+b.dataset.page;
-        if(p===S.page) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
-        var st=pageStat(p-1);
-        b.classList.toggle('is-partial', st.d>0 && st.d<st.t);
-        b.classList.toggle('is-full', st.t>0 && st.d===st.t);
-      });
-      var act=nums.querySelector('.pnum[aria-current="true"]');
-      if(act && nums.clientWidth){
-        var left=act.offsetLeft-(nums.clientWidth-act.offsetWidth)/2;
-        nums.scrollLeft=Math.max(0,Math.min(left,nums.scrollWidth-nums.clientWidth));
-      }
-    });
-  }
 
   function apply(){
-    var list=listFor();
-    var size=pageSize();
-    var pages=Math.max(1,Math.ceil(list.length/size));
-    if(S.page>pages)S.page=pages;
-    if(S.page<1)S.page=1;
-    PG.list=list; PG.size=size; PG.pages=pages;
-
-    var start=(S.page-1)*size, show={};
-    list.forEach(function(u,i){ if(i>=start && i<start+size) show[u.dataset.id]=1; });
+    var list=listFor(), show={};
+    list.forEach(function(u){ show[u.dataset.id]=1; });
     units.forEach(function(u){ u.hidden=!show[u.dataset.id]; });
 
-    document.querySelectorAll('.stop').forEach(function(s){ s.hidden=true; s.classList.remove('is-page-end'); });
-    var sec=sections[S.area];
-    var visStops=[];
-    [].slice.call(sec.querySelectorAll('.stop')).forEach(function(s){
-      var vis=[].slice.call(s.querySelectorAll('.unit')).some(function(u){ return !u.hidden; });
-      s.hidden=!vis; if(vis) visStops.push(s);
-    });
-    if(visStops.length) visStops[visStops.length-1].classList.add('is-page-end');
-
-    document.querySelectorAll('section.area').forEach(function(a){
-      a.hidden=(a.dataset.area!==S.area) || visStops.length===0;
+    document.querySelectorAll('section.area').forEach(function(sec){
+      var visStops=0;
+      [].slice.call(sec.querySelectorAll('.stop')).forEach(function(s){
+        var vis=[].slice.call(s.querySelectorAll('.unit')).some(function(u){ return !u.hidden; });
+        s.hidden=!vis; if(vis) visStops++;
+      });
+      sec.hidden=(sec.dataset.area!==S.area) || visStops===0;
     });
     emptyEl.hidden=list.length>0;
     document.body.classList.toggle('flow',S.view==='flow');
@@ -2014,31 +1893,18 @@ body.flow .unit{padding:12px 13px}
       var k=b.dataset.set, v=b.dataset.val;
       b.setAttribute('aria-pressed', S[k]===v?'true':'false');
     });
-    updatePagers();
     save();
   }
 
-  function go(n, userAction){
-    n=Math.max(1,Math.min(PG.pages,n));
-    if(n===S.page) return;
-    S.page=n;
-    apply();
-    if(userAction) revealSection();
-  }
   function revealSection(){
-    var sec=sections[S.area];
+    var sec=document.querySelector('section.area[data-area="'+S.area+'"]');
     if(!sec || sec.hidden) return;
     var r=sec.getBoundingClientRect();
-    if(r.top>=0 && r.bottom<=window.innerHeight) return;
+    if(r.top>=0 && r.top<=window.innerHeight*0.75) return;
     var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var y=Math.max(0, r.top+window.pageYOffset-8);
     try{ window.scrollTo({top:y, behavior:reduce?'auto':'smooth'}); }
     catch(err){ window.scrollTo(0,y); }
-  }
-  function visibleAnchor(){
-    var l=listFor();
-    for(var i=0;i<l.length;i++){ if(!l[i].hidden) return l[i].dataset.id; }
-    return null;
   }
 
   document.addEventListener('click',function(e){
@@ -2047,83 +1913,21 @@ body.flow .unit{padding:12px 13px}
       var v=d.dataset.vid;
       if(done[v]){ delete done[v]; localStorage.removeItem(P+v); }
       else { done[v]=1; localStorage.setItem(P+v,'1'); }
-      paint(); updatePagers();
+      paint();
       return;
     }
-    var btn=e.target.closest('.pbtn');
-    if(btn){
-      if(btn.classList.contains('prev')) go(S.page-1,true);
-      else if(btn.classList.contains('next')) go(S.page+1,true);
-      return;
-    }
-    var num=e.target.closest('.pnum');
-    if(num){ go(parseInt(num.dataset.page,10),true); return; }
     var set=e.target.closest('[data-set]');
     if(set){
       var k=set.dataset.set, val=set.dataset.val;
-      if(k==='area'){
-        if(S.area===val) return;
-        S.area=val; S.page=1; apply();
-      }else if(k==='grade'){
-        if(S.grade===val) return;
-        S.grade=val; S.page=1; apply();
-      }else if(k==='view'){
-        if(S.view===val) return;
-        var anchor=visibleAnchor();
-        S.view=val;
-        var l=listFor(), idx=0, size=pageSize();
-        if(anchor){ for(var i=0;i<l.length;i++){ if(l[i].dataset.id===anchor){ idx=i; break; } } }
-        S.page=Math.floor(idx/size)+1;
-        apply();
-      }
-    }
-  });
-
-  document.addEventListener('keydown',function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey) return;
-    var t=e.target;
-    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
-    if(e.key==='ArrowLeft'||e.key==='Left'){
-      if(S.page>1){ go(S.page-1,true); e.preventDefault(); }
-    }else if(e.key==='ArrowRight'||e.key==='Right'){
-      if(S.page<PG.pages){ go(S.page+1,true); e.preventDefault(); }
-    }
-  });
-
-  var tX=0, tY=0, tT=0, sw=false;
-  mainEl.addEventListener('touchstart',function(e){
-    if(e.touches.length!==1){ sw=false; return; }
-    var el=e.target;
-    if(el && el.closest && el.closest('a,button')){ sw=false; return; }
-    var t=e.touches[0]; tX=t.clientX; tY=t.clientY; tT=Date.now(); sw=true;
-  },{passive:true});
-  mainEl.addEventListener('touchend',function(e){
-    if(!sw) return; sw=false;
-    if(Date.now()-tT>900) return;
-    var t=e.changedTouches[0], dx=t.clientX-tX, dy=t.clientY-tY;
-    if(Math.abs(dx)<56 || Math.abs(dx)<Math.abs(dy)*1.6) return;
-    if(dx<0) go(S.page+1,true); else go(S.page-1,true);
-  },{passive:true});
-  mainEl.addEventListener('touchcancel',function(){ sw=false; },{passive:true});
-
-  var lastW=window.innerWidth, rz=null;
-  window.addEventListener('resize',function(){
-    if(window.innerWidth===lastW) return;
-    lastW=window.innerWidth;
-    if(rz) clearTimeout(rz);
-    rz=setTimeout(function(){
-      var anchor=visibleAnchor();
-      var l=listFor(), idx=0, size=pageSize();
-      if(anchor){ for(var i=0;i<l.length;i++){ if(l[i].dataset.id===anchor){ idx=i; break; } } }
-      S.page=Math.floor(idx/size)+1;
+      if(S[k]===val) return;
+      S[k]=val;
       apply();
-    },140);
+      if(k==='area'||k==='grade') revealSection();
+    }
   });
 
-  setupPagers();
   paint();
   apply();
-})();
-</script>
+})();</script>
 </body>
 </html>
