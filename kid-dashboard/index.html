@@ -2878,7 +2878,7 @@ function idiomCardSection(aSt){
   var h = '<section class="card idiom r-idiom k-' + (isProv ? 'proverb' : 'idiom') + '">';
   h += '<div class="card-head"><h2 class="card-title"><span class="ico">💬</span>오늘의 관용어 · 속담</h2>'
      + '<span class="card-sub idfield ' + (isProv ? 'proverb' : 'idiom') + '">' + badge + '</span>'
-     + areaStarBadge(done, true, starLastArea('idiom')) + '</div>';
+     + areaStarBadge(done, true, starLastArea('idiom'), 'idiom') + '</div>';
   h += '<h3 class="idtitle">' + esc(x.title) + '</h3>';
   h += '<p class="idmean"><b>📖 무슨 뜻일까?</b>' + esc(x.mean) + '</p>';
   h += '<div class="idex"><b>🏫 생활 속 예문</b>' + esc(x.ex) + '</div>';
@@ -2922,7 +2922,7 @@ function bgCardSection(aSt){
   var h = '<section class="card world r-bg">';
   h += '<div class="card-head"><h2 class="card-title"><span class="ico">🌍</span>오늘의 배경지식</h2>'
      + '<span class="card-sub bgfield f-' + x.field + '">' + f.em + ' ' + f.name + '</span>'
-     + areaStarBadge(done, true, starLastArea('bg')) + '</div>';
+     + areaStarBadge(done, true, starLastArea('bg'), 'bg') + '</div>';
   h += '<div class="bgtop"><span class="emo" aria-hidden="true">' + x.emo + '</span>'
      + '<div><h3>' + esc(x.ko) + '</h3><div class="en">' + esc(x.en) + '</div></div></div>';
   h += '<p class="bgstory">' + esc(x.story) + '</p>';
@@ -3067,10 +3067,9 @@ function dayStarAreas(){
   var m = dayModel(), a = areaStatus();
   return [
     {key:'routine', emo:'🌅', name:'아침 루틴', label:'아침 루틴', active:m.routine.length > 0, done:a.routine},
-    {key:'hw', emo:'🎒', name:'오늘의 숙제', label:'숙제', active:m.hw.length > 0, done:a.hw},
-    {key:'wb', emo:'📚', name:'오늘의 워크북', label:'워크북', active:m.wb.length > 0, done:a.wb},
-    {key:'bg', emo:'🌍', name:'오늘의 배경지식', label:'배경지식', active:true, done:a.bg},
-    {key:'idiom', emo:'💬', name:'오늘의 관용어·속담', label:'관용어·속담', active:true, done:a.idiom}
+    {key:'hw', emo:'🎒', name:'영어유치원 숙제', label:'유치원 숙제', active:m.hw.length > 0, done:a.hw},
+    {key:'wb', emo:'📚', name:'워크북 리스트', label:'워크북', active:m.wb.length > 0, done:a.wb},
+    {key:'bgidiom', emo:'🌍', name:'배경지식+관용어', label:'배경지식+관용어', active:true, done:a.bg && a.idiom}
   ];
 }
 function dayStarStatus(){
@@ -3083,14 +3082,16 @@ function dayStarStatus(){
   }
   return {areas:list, need:need, left:left, done:done, total:need.length, ok:need.length > 0 && left.length === 0};
 }
-/* 마지막으로 남은 한 영역인지 (이 영역까지 하면 오늘 별 1개!) */
+/* 이 영역을 끝내면 바로 별 +1이 올라가는지 (배경지식·관용어는 둘이 묶여 별 1개) */
 function starLastArea(key){
-  var st = dayStarStatus();
-  return !st.ok && st.left.length === 1 && st.left[0].key === key;
+  var a = areaStatus();
+  if(key === 'bg') return !a.bg && a.idiom;
+  if(key === 'idiom') return !a.idiom && a.bg;
+  return !a[key];
 }
-/* 오늘 별: 오늘 있는 모든 영역을 끝냈으면 1, 아니면 0 — 체크를 풀면 1개 줄어요 */
+/* 오늘 별: 4개 영역(아침루틴·유치원숙제·워크북·배경지식+관용어)을 끝낸 개수(0~4) — 체크를 풀면 1개 줄어요 */
 function starUnits(){
-  return dayStarStatus().ok ? 1 : 0;
+  return dayStarStatus().done;
 }
 function ensureStars(){
   if(lsHas(K.stars)) return;
@@ -3242,8 +3243,8 @@ function renderHero(m){
   gaugeStarEl.className = 'marker' + (full ? ' full' : '');
   var gaugeNote = document.getElementById('gaugeNote');
   if(gaugeNote){
-    if(full) gaugeNote.innerHTML = '⭐ 오늘 별 1개를 받았어요! 할 일 · 배경지식 · 관용어·속담을 <b>모두</b> 끝냈어요';
-    else gaugeNote.innerHTML = '⭐ 오늘 별 1개까지 <b>' + starSt.left.length + '개 영역</b> 남았어요 · ' + starSt.left.map(function(a){ return a.emo + ' ' + a.label; }).join(' · ');
+    if(full) gaugeNote.innerHTML = '⭐ 오늘 별 <b>' + starSt.done + ' / ' + starSt.total + '개</b> 다 받았어요! 멋져요 🎉';
+    else gaugeNote.innerHTML = '⭐ 오늘 별 <b>' + starSt.done + ' / ' + starSt.total + '개</b> · 남은 영역: ' + starSt.left.map(function(a){ return a.emo + ' ' + a.label; }).join(' · ');
   }
   var unused = getCoupons().filter(function(c){ return !c.used; }).length;
   couponBadgeEl.textContent = String(unused);
@@ -3263,12 +3264,18 @@ var H_DOODLE = {
   star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.4 1.4 6.5-6-3.4-6 3.4 1.4-6.5L2.5 9.5l6.6-.8z" fill="#ffd93d" stroke="#f0b429" stroke-width="1.1" stroke-linejoin="round"/></svg>'
 };
 function doodle(kind){ return '<span class="hdoodle" aria-hidden="true">' + (H_DOODLE[kind] || '') + '</span>'; }
-/* 영역 카드 헤더의 별 뱃지: 오늘의 모든 영역을 끝내야 별 1개 — 이 영역이 끝났는지 / 마지막 남은 영역인지 보여 줘요 */
-function areaStarBadge(done, has, isLast){
+/* 영역 카드 헤더의 별 뱃지: 아침루틴·숙제·워크북은 각 별 1개, 배경지식+관용어는 합쳐서 별 1개 */
+function areaStarBadge(done, has, isLast, key){
   if(has === false) return '';
-  if(done) return '<span class="astar on" title="이 영역은 오늘 별 조건을 채웠어요. 모든 영역을 끝내면 별 1개!">⭐ 조건 완료</span>';
-  if(isLast) return '<span class="astar near" title="이 영역까지 끝내면 오늘 별 1개!">⭐ 마지막 영역!</span>';
-  return '<span class="astar" title="오늘의 모든 영역을 모두 끝내야 별 1개">⭐ 오늘 별 조건</span>';
+  if(key === 'bg' || key === 'idiom'){
+    var a = areaStatus();
+    if(a.bg && a.idiom) return '<span class="astar on" title="배경지식과 관용어·속담을 다 해서 별 1개를 받았어요!">⭐ 별 +1 완료</span>';
+    if(done) return '<span class="astar on" title="짝 영역까지 끝내면 별 1개!">⭐ 절반 완료</span>';
+    if(isLast) return '<span class="astar near" title="이거까지 끝내면 별 1개!">⭐ 이거 하면 별 +1</span>';
+    return '<span class="astar" title="배경지식+관용어·속담을 함께 하면 별 1개">⭐ 둘 다 하면 별 +1</span>';
+  }
+  if(done) return '<span class="astar on" title="이 영역을 다 끝내서 별 1개를 받았어요!">⭐ 별 +1 완료</span>';
+  return '<span class="astar near" title="이 영역을 다 체크하면 별 1개!">⭐ 다 하면 별 +1</span>';
 }
 /* 체크한 항목은 아래 '완료했어요!' 영역으로, 남은 일만 위에 */
 function rowsWithDone(list, makeHtml, emptyMsg, allMsg){
@@ -3682,7 +3689,7 @@ function renderMain(){
   });
   html += '</div></div>';
   if(complete){
-    html += '<p class="hint" style="text-align:center;margin:12px 0 0;font-weight:800;color:var(--leaf-ink)">' + (starSt.ok ? '오늘 할 일·배경지식·관용어·속담까지 모두 끝냈어요! 오늘 별 1개를 받았어요 ⭐' : '오늘 완료! 별 1개까지 ' + starSt.left.length + '개 영역 남았어요 ⭐') + '</p>';
+    html += '<p class="hint" style="text-align:center;margin:12px 0 0;font-weight:800;color:var(--leaf-ink)">' + (starSt.ok ? '오늘 4개 영역 모두 끝! 별 ' + starSt.done + '개를 받았어요 ⭐' : '오늘 별 ' + starSt.done + ' / ' + starSt.total + '개 모았어요! 남은 영역: ' + starSt.left.length + '개 ⭐') + '</p>';
   }
   html += '</section>';
 
@@ -3739,7 +3746,7 @@ function renderCoupons(){
        + '<span class="r-amt">' + (got ? '받았어요 ✓' : '별 ' + ms.at + '개') + '</span></div>';
   }
   h += '</div>';
-  h += '<p class="sc-note">오늘의 할 일(아침 루틴·숙제·워크북)과 오늘의 배경지식·관용어·속담을 <b>모두</b> 끝내면 오늘 별 1개가 쌓여요! 체크를 풀면 별도 1개 줄어요.(하루 1개)<br>별 100개를 모으면 다음 바퀴가 시작되고, 쓴 쿠폰은 아래에 쌓여요.</p>';
+  h += '<p class="sc-note">아침 루틴 · 유치원 숙제 · 워크북 · 배경지식+관용어, 영역마다 다 하면 <b>별 1개</b>씩(하루 최대 4개) 쌓여요! 체크를 풀면 별도 1개 줄어요.<br>별 100개를 모으면 다음 바퀴가 시작되고, 쓴 쿠폰은 아래에 쌓여요.</p>';
   h += '</div>';
 
   h += '<div class="sec-title">🎟 쓸 수 있는 쿠폰 ' + unused.length + '장</div>';
@@ -3873,12 +3880,12 @@ function parentSettingsHtml(){
   var st = getStars(), stProg = starProgOf(st), stRound = starRoundOf(st);
   var h = '';
   h += '<div class="pblock"><h3>⭐ 별 저금통</h3>'
-     + '<p class="hint">아침 루틴 · 오늘의 숙제 · 오늘의 워크북 · 오늘의 배경지식 · 관용어·속담, 이 5개 영역(그날 있는 항목)을 <b>모두 끝낼 때</b> 별 1개가 쌓여요(하루 1개). 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
+     + '<p class="hint">아침 루틴 다 체크 → 별 1개, 영어유치원 숙제 다 체크 → 별 1개, 워크북 리스트 다 체크 → 별 1개, 배경지식+관용어·속담 → 별 1개(하루 최대 4개). 별 30개 → 편의점 2,000원, 50개 → 다이소 3,000원, 100개 → 5,000원 용돈 쿠폰이 자동으로 들어가요.</p>'
      + '<div class="staradmin"><b>' + st + '</b><small>개 · ' + stRound + '회차 (' + stProg + ' / ' + STAR_GOAL + ')</small></div>'
      + '<div class="btnrow"><button class="btn ghost" data-pact="starMinus">− 별 1개</button><button class="btn leaf" data-pact="starPlus">＋ 보너스 별 1개</button></div></div>';
 
   h += '<div class="pblock"><h3>🎯 오늘 완료 목표</h3>'
-     + '<p class="hint">오늘 항목을 몇 개 하면 ‘오늘 완료’로 기록할지 정해요(연속 기록용). 별은 오늘의 할 일과 배경지식·관용어·속담을 모두 끝내야 1개 쌓여요.</p>'
+     + '<p class="hint">오늘 항목을 몇 개 하면 ‘오늘 완료’로 기록할지 정해요(연속 기록용). 별은 4개 영역마다 하나씩(하루 최대 4개) 쌓여요.</p>'
      + '<div class="radiowrap">'
      + '<div class="radiorow' + (!direct?' on':'') + '" data-pact="targetAll"><span class="dot"></span>전체 완료하면 주기</div>'
      + '<div class="radiorow' + (direct?' on':'') + '"><span class="dot"></span>'
@@ -5373,7 +5380,7 @@ function openCatBook(){
       + '</div>';
   }
   h += '</div>';
-  h += '<p class="catbooktip">오늘 할 일과 배경지식·관용어·속담을 모두 끝내면 별 1개! 별이 쌓이면 ' + CAT_NAME + '가 한 단계씩 자라요.</p>';
+  h += '<p class="catbooktip">아침 루틴·숙제·워크북·배경지식+관용어 영역마다 별 1개! 별이 쌓이면 ' + CAT_NAME + '가 한 단계씩 자라요.</p>';
   showModal({title:'🐱 ' + CAT_NAME + ' 성장 도감', body:h, buttons:[{label:'닫기', kind:'primary'}]});
 }
 
