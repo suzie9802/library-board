@@ -391,10 +391,11 @@
     .card.full{grid-column:1 / -1}
     .card.r-bg{grid-column:1 / -1; grid-row:1}
     .card.r-idiom{grid-column:1 / -1; grid-row:2}
-    .card.r-routine{grid-column:1; grid-row:3 / span 2}
-    .card.r-hw{grid-column:2; grid-row:3}
-    .card.r-wb{grid-column:2; grid-row:4}
-    .card.r-done{grid-column:1 / -1; grid-row:5}
+    .card.r-vocab{grid-column:1 / -1; grid-row:3}
+    .card.r-routine{grid-column:1; grid-row:4 / span 2}
+    .card.r-hw{grid-column:2; grid-row:4}
+    .card.r-wb{grid-column:2; grid-row:5}
+    .card.r-done{grid-column:1 / -1; grid-row:6}
     .reward-top{grid-template-columns:1fr 1fr}
     .sheet-body{max-width:860px}
     .mbtns{grid-template-columns:1fr 1fr}
@@ -982,6 +983,66 @@ main{gap:16px}
 .hc-bg .hcbg-tx{min-width:0}
 .hc-bg .hcbg-tx b{display:block; font-family:Jua,Pretendard,sans-serif; font-size:18px; font-weight:400; line-height:1.25}
 .hc-bg .hcbg-tx small{display:block; font-size:12px; font-weight:800; color:var(--hmute); margin-top:1px; overflow-wrap:anywhere}
+
+/* ================= 📘 오늘의 보카 오답 복습 · 5개 ================= */
+.card.vocab{border-color:#cdd8f6; background:linear-gradient(180deg,#f2f5ff,var(--paper) 47%)}
+.card.vocab::before{background:repeating-linear-gradient(45deg, rgba(255,255,255,.62) 0 5px, rgba(255,255,255,.24) 5px 10px), #c9d8ff}
+.card.vocab .card-title .ico{background:linear-gradient(160deg,#fbfcff,#e1e9ff)}
+.card.vocab .card-title{flex-wrap:wrap; row-gap:2px; overflow-wrap:anywhere}
+@media (prefers-color-scheme: dark){
+  .card.vocab{border-color:#3c4a70; background:linear-gradient(180deg,#1c2234,var(--paper) 47%)}
+  .card.vocab::before{background:repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 5px, rgba(255,255,255,.05) 5px 10px), rgba(255,255,255,.08)}
+  .card.vocab .card-title .ico{background:linear-gradient(160deg,#252c43,#1e2437)}
+}
+.card-sub.vbadge{border-style:solid; border-width:2px; background:#eef2ff; color:#3a4ea8; border-color:#c7d2fb}
+@media (prefers-color-scheme: dark){ .card-sub.vbadge{background:#232b47; border-color:#3c4a78; color:#b9c7ff} }
+.vocablist{display:grid; grid-template-columns:1fr; gap:9px}
+@media (min-width:760px){ .vocablist{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
+.vitem{
+  display:flex; align-items:flex-start; gap:10px; min-width:0; padding:9px 10px;
+  border-radius:16px; border:1.5px solid #d4ddf6; background:rgba(255,255,255,.78);
+}
+@media (prefers-color-scheme: dark){ .vitem{border-color:#33405f; background:rgba(255,255,255,.045)} }
+.vpic{
+  flex:0 0 auto; width:70px; height:70px; border-radius:13px; object-fit:cover; display:block;
+  border:2px solid #d4ddf6; background:#fff; box-shadow:0 2px 0 rgba(130,145,200,.16);
+}
+@media (prefers-color-scheme: dark){ .vpic{border-color:#3a486a; background:#1b2233} }
+.vbody{flex:1 1 auto; min-width:0}
+.vhead{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:1px}
+.vword{font-size:18px; font-weight:900; line-height:1.25; color:var(--ink); overflow-wrap:anywhere}
+.vtag{
+  font-size:10.5px; font-weight:900; line-height:1.5; padding:1px 7px; border-radius:999px; white-space:nowrap;
+  color:#3a4ea8; background:#eef2ff; border:1px solid #c7d2fb;
+}
+@media (prefers-color-scheme: dark){ .vtag{color:#b9c7ff; background:#242d4a; border-color:#3e4c7c} }
+.vmean{font-size:14.5px; font-weight:900; line-height:1.4; color:var(--ink); overflow-wrap:anywhere}
+.vex{margin-top:4px; display:flex; flex-direction:column; gap:1px; min-width:0}
+.vex .ven{font-size:13px; font-weight:700; line-height:1.45; color:var(--ink-soft); overflow-wrap:anywhere}
+.vex .vkr{font-size:12.5px; font-weight:600; line-height:1.45; color:var(--ink-soft); overflow-wrap:anywhere}
+.vnote{margin:10px 0 0; text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-soft); line-height:1.4}
+.vocabchk{
+  position:relative; width:100%; margin-top:11px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; row-gap:4px;
+  font:inherit; font-size:17px; font-weight:900; padding:13px 12px; min-height:52px; border-radius:16px; cursor:pointer;
+  border:3px solid #b6c4f2; background:linear-gradient(180deg,#fbfcff,#eef2ff); color:#2f3f86;
+  box-shadow:0 4px 0 #c3cdf0, inset 0 2px 0 #fff;
+}
+.vocabchk .st{font-size:13px; font-weight:900; background:#fff; border-radius:999px; padding:2px 9px; border:1.5px solid #b6c4f2; white-space:nowrap; color:#33479c}
+.vocabchk:active{transform:translateY(3px); box-shadow:0 1px 0 #c3cdf0}
+.vocabchk.done{border-color:#3aa85a; background:linear-gradient(180deg,#8ce79b,#42b95e); color:#fff; box-shadow:0 4px 0 #2f8f45, inset 0 2px 0 rgba(255,255,255,.5)}
+.vocabchk.done .st{background:rgba(255,255,255,.92); color:#1f6b32; border-color:#bfe7c4}
+.vocabchk.just{animation:stampPop .45s cubic-bezier(.2,1.7,.4,1)}
+@media (prefers-color-scheme: dark){
+  .vocabchk{background:linear-gradient(180deg,#242c45,#1d2436); border-color:#3e4c78; color:#c3cfff; box-shadow:0 4px 0 #121826, inset 0 2px 0 rgba(255,255,255,.06)}
+  .vocabchk .st{background:rgba(255,255,255,.12); border-color:#3e4c78; color:#c3cfff}
+  .vocabchk.done{border-color:#2f8f45; background:linear-gradient(180deg,#4fc46a,#2f9a49); color:#fff; box-shadow:0 4px 0 #1f6b32, inset 0 2px 0 rgba(255,255,255,.3)}
+  .vocabchk.done .st{background:rgba(255,255,255,.92); color:#1f6b32}
+}
+@media (max-width:380px){
+  .vpic{width:58px; height:58px}
+  .vword{font-size:17px}
+  .vmean{font-size:14px}
+}
 
 /* 다크 모드 보정 */
 @media (prefers-color-scheme: dark){
@@ -2891,6 +2952,81 @@ function idiomCardSection(aSt){
   return h;
 }
 
+/* =========================================================
+   📘 오늘의 보카 오답 복습 — Test 1·3·4·5 보카 오답노트 26단어를 하루 5개씩 순환
+   2026-12-22를 기준일로 매일 5개씩, ((dayOffset * 5 + i) % 26 + 26) % 26 순서로 끊김 없이 돌아요.
+   그림·뜻·예문만 보여 주고, 체크는 dtk.chk.vocab (날짜가 바뀌면 다른 체크와 함께 초기화).
+   별 적립 4개 영역(아침 루틴·영어유치원 숙제·워크북·배경지식+관용어)과는 따로예요.
+   ========================================================= */
+var VOCAB_REVIEW_LIST = [
+  {w:'bashful', t:'T1 #1', k:'부끄러워하는, 수줍은', img:'vocab-images/bashful.webp', ex:'The bashful little child smiled from behind the big teddy bear.', exKr:'부끄럼 많은 꼬마는 커다란 곰인형 뒤에서 살짝 웃었어요.'},
+  {w:'groom', t:'T1 #10', k:'신랑', img:'vocab-images/groom.webp', ex:'The groom and his bride walked into the chapel and smiled brightly.', exKr:'신랑과 신부는 예배당으로 걸어 들어가며 환하게 웃었어요.'},
+  {w:'sapling', t:'T3 #5 △', k:'어린 나무, 묘목', img:'vocab-images/sapling.webp', ex:'We planted a tiny sapling in the garden and watered it every day.', exKr:'우리는 정원에 작은 묘목을 심고 매일 물을 주었어요.'},
+  {w:'gloomy', t:'T3 #8 △', k:'우울한, 침울한', img:'vocab-images/gloomy.webp', ex:'The little cat felt gloomy under the gray rain cloud.', exKr:'작은 고양이는 회색 비구름 아래에서 마음이 울적했어요.'},
+  {w:'feast', t:'T3 #9 △', k:'성대한 잔치', img:'vocab-images/feast.webp', ex:'The animal friends had a big feast with fruit, cake, and pie.', exKr:'동물 친구들은 과일과 케이크, 파이를 가득 차린 성대한 잔치를 열었어요.'},
+  {w:'boulder', t:'T3 #19', k:'아주 커다란 바위', img:'vocab-images/boulder.webp', ex:'A huge boulder blocked the forest trail, so we walked around it.', exKr:'커다란 바위가 숲길을 막고 있어서 우리는 돌아서 걸었어요.'},
+  {w:'cliff', t:'T3 #20', k:'절벽, 낭떠러지', img:'vocab-images/cliff.webp', ex:'From the top of the cliff, we could see the whole green valley.', exKr:'절벽 위에서 우리는 초록빛 계곡 전체를 내려다볼 수 있었어요.'},
+  {w:'buds', t:'T4 #6', k:'꽃봉오리, 새싹', img:'vocab-images/buds.webp', ex:'Pink buds are opening on the spring branches.', exKr:'봄 나뭇가지에 분홍 꽃봉오리들이 막 돋아나고 있어요.'},
+  {w:'miner', t:'T4 #7', k:'광부', img:'vocab-images/miner.webp', ex:'The miner found a shiny piece of gold in the cave.', exKr:'광부는 동굴에서 반짝이는 금 조각을 찾았어요.'},
+  {w:'antenna', t:'T4 #10 △', k:'안테나', img:'vocab-images/antenna.webp', ex:'The satellite\'s antenna receives signals from space.', exKr:'인공위성의 안테나가 우주에서 오는 신호를 받아요.'},
+  {w:'balance', t:'T4 #11 △', k:'균형', img:'vocab-images/balance.webp', ex:'The gymnast used great balance on the narrow beam.', exKr:'체조 선수는 좁은 평균대 위에서 멋진 균형을 잡았어요.'},
+  {w:'cavern', t:'T4 #13', k:'아주 크고 깊은 동굴', img:'vocab-images/cavern.webp', ex:'The explorers entered a dark cavern filled with ancient stalactites.', exKr:'탐험가들은 종유석이 가득한 어두운 큰 동굴에 들어갔어요.'},
+  {w:'torches', t:'T4 #15 △', k:'횃불들', img:'vocab-images/torches.webp', ex:'The campers lit torches to light their way during the night hike.', exKr:'캠퍼들은 밤 산책길을 밝히려고 횃불을 켰어요.'},
+  {w:'cautious', t:'T4 #17 △', k:'조심하는, 신중한', img:'vocab-images/cautious.webp', ex:'Be cautious when crossing the street and look both ways.', exKr:'길을 건널 때는 좌우를 잘 살피며 조심해요.'},
+  {w:'tower', t:'T4 #19 △', k:'탑, 높은 건축물', img:'vocab-images/tower.webp', ex:'The white lighthouse tower shone its warm light over the sea.', exKr:'하얀 등대 탑은 바다 위로 따뜻한 불빛을 비추었어요.'},
+  {w:'banner', t:'T5 #1', k:'깃발, 현수막', img:'vocab-images/banner.webp', ex:'The colorful banner flew high above the festival street.', exKr:'알록달록한 현수막이 축제 거리 위로 높이 펄럭였어요.'},
+  {w:'tread', t:'T5 #2', k:'밟다, 걷다', img:'vocab-images/tread.webp', ex:'I tread carefully on the soft snow.', exKr:'나는 부드러운 눈 위를 조심조심 밟으며 걸었어요.'},
+  {w:'display', t:'T5 #4', k:'전시하다, 보여 주다', img:'vocab-images/display.webp', ex:'The museum displays shiny treasures in a glass case.', exKr:'박물관은 반짝이는 보물을 유리 진열장에 전시해요.'},
+  {w:'core', t:'T5 #5', k:'중심, 한가운데', img:'vocab-images/core.webp', ex:'The apple\'s core has tiny seeds in it.', exKr:'사과의 중심에는 작은 씨앗들이 들어 있어요.'},
+  {w:'fuse', t:'T5 #7', k:'합치다, 붙이다', img:'vocab-images/fuse.webp', ex:'Heat makes the two pieces of clay fuse into one.', exKr:'열을 가하면 두 찰흙 조각이 하나로 합쳐져요.'},
+  {w:'ape', t:'T5 #8', k:'유인원(꼬리 없는 큰 원숭이)', img:'vocab-images/ape.webp', ex:'The big ape sat on a branch and smiled.', exKr:'커다란 유인원이 나뭇가지에 앉아 웃었어요.'},
+  {w:'blasted', t:'T4#16△·T5#10', k:'폭발했다, 산산조각 났다', img:'vocab-images/blasted.webp', ex:'The firework blasted into a thousand sparkles.', exKr:'폭죽이 쾅 하고 터져 천 개의 반짝이로 흩어졌어요.'},
+  {w:'girder', t:'T5 #12', k:'대들보, 들보', img:'vocab-images/girder.webp', ex:'A strong steel girder holds up the bridge.', exKr:'튼튼한 쇠 대들보가 다리를 받쳐 주고 있어요.'},
+  {w:'stranded', t:'T4#20·T5#14', k:'발이 묶인, 좌초된', img:'vocab-images/stranded.webp', ex:'The little boat was stranded on the sandy island.', exKr:'작은 배가 모래섬에 얹혀 꼼짝 못 하게 되었어요.'},
+  {w:'blast', t:'T5 #16', k:'폭발, 큰 쾅 소리', img:'vocab-images/blast.webp', ex:'The loud blast from the explosion could be heard for miles.', exKr:'그 폭발의 큰 쾅 소리는 몇 마일 밖에서도 들렸어요.'},
+  {w:'aware', t:'T5 #19', k:'알고 있는, 눈치채고 있는', img:'vocab-images/aware.webp', ex:'The students were aware of the upcoming test and studied hard.', exKr:'학생들은 다가오는 시험이 있다는 걸 알고 있어서 열심히 공부했어요.'}
+];
+var VOCAB_REVIEW_BASE = '2026-12-22';
+var VOCAB_REVIEW_PER_DAY = 5;
+function vocabReviewDayNo(k){
+  return Math.round((parseKey(k || todayKey()).getTime() - parseKey(VOCAB_REVIEW_BASE).getTime()) / 86400000);
+}
+function vocabReviewForDay(k){
+  var n = VOCAB_REVIEW_LIST.length, d = vocabReviewDayNo(k), out = [];
+  for(var i = 0; i < VOCAB_REVIEW_PER_DAY; i++){
+    var idx = ((d * VOCAB_REVIEW_PER_DAY + i) % n + n) % n;
+    out.push(VOCAB_REVIEW_LIST[idx]);
+  }
+  return out;
+}
+function vocabReviewToday(){ return vocabReviewForDay(todayKey()); }
+function vocabReviewTomorrow(){ return vocabReviewForDay(dateKey(addDays(new Date(), 1))); }
+function vocabReviewDone(){ return isChk('vocab'); }
+function vocabReviewCardSection(aSt){
+  var list = vocabReviewToday();
+  var done = vocabReviewDone();
+  var h = '<section class="card vocab r-vocab">';
+  h += '<div class="card-head"><h2 class="card-title"><span class="ico">📘</span>오늘의 보카 오답 복습 · 5개</h2>'
+     + '<span class="card-sub vbadge">복습 체크</span></div>';
+  h += '<div class="vocablist">';
+  list.forEach(function(x){
+    h += '<div class="vitem">'
+       + '<img class="vpic" src="' + esc(x.img) + '" alt="' + esc(x.w) + ' 그림" width="70" height="70" loading="lazy">'
+       + '<div class="vbody">'
+       + '<div class="vhead"><b class="vword">' + esc(x.w) + '</b><span class="vtag">' + esc(x.t) + '</span></div>'
+       + '<div class="vmean">' + esc(x.k) + '</div>'
+       + '<div class="vex"><span class="ven">' + esc(x.ex) + '</span><span class="vkr">' + esc(x.exKr) + '</span></div>'
+       + '</div></div>';
+  });
+  h += '</div>';
+  h += '<p class="vnote">📘 그림·유의어·퀴즈는 \'Test 1·3·4·5 보카 오답노트\' 탭에서 복습!</p>';
+  h += '<button class="vocabchk' + (done ? ' done' : '') + '" type="button" data-toggle="vocab" aria-pressed="' + (done ? 'true' : 'false') + '">'
+     + '<span class="bgn">' + (done ? '오늘 5개 복습 완료! ✅' : '오늘 5개 복습 완료!') + '</span>'
+     + '<span class="st">' + (done ? '복습 체크 완료' : '복습 체크') + '</span></button>';
+  h += '</section>';
+  return h;
+}
+
 /* 🌍 유튜브 링크는 HTML 파일에 정적으로 쓴 #bgStaticLinks의 <a>만 사용해요.
    카드를 다시 그리기 전에는 링크를 보관함으로 되돌리고, 오늘 배경지식의 링크만 카드 안으로 옮겨 보여 주고 나머지는 hidden으로 둡니다. */
 function bgStashStaticLinks(){
@@ -3607,6 +3743,9 @@ function renderMain(){
 
   /* 2) 오늘의 관용어 · 속담 — 하루 하나, 다 읽으면 오늘 별 조건 하나 완료 (배경지식 바로 아래) */
   html += idiomCardSection(aSt);
+
+  /* 2-2) 오늘의 보카 오답 복습 — 하루 5개씩 순환, 복습 체크(별 4개 영역과는 따로) */
+  html += vocabReviewCardSection(aSt);
 
   /* 3) routine */
   html += '<section class="card sun r-routine">';
